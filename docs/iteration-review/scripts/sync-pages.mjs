@@ -41,6 +41,7 @@ const definitions = [
   ['welcome', '新手引导', '/demo/welcome', '检查存储和环境，创建第一条视频或文章样例', '必需授权模式下先激活；示例只创建真实本地任务', 'welcome.png'],
   ['setup', '接入向导', '/demo/setup', '检查环境、启动专用 Chrome、连接微信和平台账号', 'Chrome、Playwright、模型、微信及平台本人登录', 'setup.png'],
   ['legacy', '旧版工作台', '/legacy', '保留旧版导航和原任务、账号、发布、设置入口', '原生 JS 与旧接口；数据口径需与新版分开核查', 'legacy.png'],
+  ['material-library', '素材库 Demo', '/demo/library/styles', '按视觉风格、动效白模、运镜光影和个人指纹整理参考并本地组合', '纯前端演示；不调用模型、不写入项目、不持久化', 'material-library.png'],
 ];
 
 function assign(row) {
@@ -49,7 +50,7 @@ function assign(row) {
   if (row.section === '2') {
     if (page.startsWith('行业热点')) return ['industry'];
     if (page.startsWith('抖音 ')) return ['douyin'];
-    if (page.startsWith('小红书 ')) return ['xiaohongshu'];
+    if (page.startsWith('小红书')) return ['xiaohongshu'];
     if (page.startsWith('微信 ')) return ['wechat'];
     if (page === '行业／抖音／小红书') return ['industry', 'douyin', 'xiaohongshu'];
     if (page === '抖音作品卡') return ['douyin'];
@@ -79,6 +80,7 @@ function assign(row) {
   if (row.section === '10') return page.startsWith('离线授权') ? ['activation'] : ['welcome'];
   if (row.section === '11') return ['setup'];
   if (row.section === '12') return ['legacy'];
+  if (row.section === '13') return ['material-library'];
   throw new Error('未分配 ' + JSON.stringify(row));
 }
 
@@ -95,7 +97,11 @@ const technologyBySection = {
   '10': [['前端', 'Activation.tsx、Welcome.tsx'], ['服务', 'LicenseService、licensing/protocol、Workbench'], ['数据', 'license/state.json、installationId、onboarding、项目记录']],
   '11': [['前端', 'Setup.tsx、WechatConnection.tsx、PublishingPanel.tsx'], ['服务', 'accounts/setup、accounts/dedicated_browser、accounts/local_browser、wechat_client'], ['数据', '工作区固定 Chrome Profile、wb_jobs、平台登录结果']],
   '12': [['前端', 'web/index.html、web/app.js、web/workspaces.js'], ['服务', '原 app.py 与旧版接口'], ['数据', '旧 tasks、账号、发布和设置记录']],
+  '13': [['前端', 'MaterialLibrary.tsx、MaterialLibrary.css、AppShell.tsx'], ['服务', '无后端接口；Clipboard API 与普通外链'], ['数据', '本地演示卡与 React 页面状态；不持久化']],
 };
+
+const previousPages = JSON.parse(fs.readFileSync(path.join(root, 'docs/iteration-review/pages.json'), 'utf8'));
+const previousInteractions = new Map(previousPages.pages.flatMap(page => page.cards.flatMap(card => card.rows.map(row => [`${page.id}:${row.id}`, row.interaction]))));
 
 const pages = definitions.map(([id, title, route, purpose, dependencies, screenshot], index) => {
   const own = rows.filter(row => assign(row).includes(id));
@@ -109,13 +115,23 @@ const pages = definitions.map(([id, title, route, purpose, dependencies, screens
     return {
       id: cardId,
       title: cardTitle,
-      rows: items.map((row, rowIndex) => ({ ...row, id: `${cardId}-F${String(rowIndex + 1).padStart(2, '0')}` })),
+      rows: items.map((row, rowIndex) => {
+        const rowId = `${cardId}-F${String(rowIndex + 1).padStart(2, '0')}`;
+        const interaction = previousInteractions.get(`${id}:${rowId}`) || {
+          control: '功能组',
+          action: row.description,
+          precondition: row.section === '13' ? '当前为本地 Demo；少于 2 张参考时不能组合。' : '按当前页面说明操作。',
+          result: row.description,
+          status: row.section === '13' ? '产品 Demo；未接入模型、项目、持久化或视频渲染。' : '以当前源码与验收记录为准。',
+        };
+        return { ...row, id: rowId, interaction };
+      }),
     };
   });
   return {
     id, order: index + 1, title, route, purpose, dependencies,
     screenshot: `assets/screenshots/${screenshot}`,
-    evidence: id === 'original' ? '2026-11-15 已在隔离工作区验证手写与 AI 双路径；AI 使用 Kimi CLI 2.5.1、default_unpinned 当前默认模型，真实生成候选并保存视频号与横屏参数。' : '截图为隔离工作区真实页面；动态卡片和有数据状态按当前源码核对，未在本轮重新执行全部生成、同步或发布。',
+    evidence: id === 'original' ? '2026-11-15 已在隔离工作区验证手写与 AI 双路径；AI 使用 Kimi CLI 2.5.1、default_unpinned 当前默认模型，真实生成候选并保存视频号与横屏参数。' : id === 'material-library' ? '2026-11-23 已在隔离 Demo 中检查桌面与手机页面，实际完成搜索、详情、提示词复制和跨分类本地组合；未接入 AI、项目或持久化。' : '截图为隔离工作区真实页面；动态卡片和有数据状态按当前源码核对，未在本轮重新执行全部生成、同步或发布。',
     overview: cards.map((card, cardIndex) => ({ order: cardIndex + 1, card: card.title, task: card.rows[0]?.description || '查看与操作' })),
     cards,
     states: [

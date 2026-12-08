@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import json
 import subprocess
 import tempfile
@@ -55,9 +56,7 @@ class PublishingCase(unittest.TestCase):
         self.temp.cleanup()
 
     def make_article(self):
-        item = self.wb.create_item(
-            "article", "wechat_official_account", "已批准文章", {"text": "测试需求"}
-        )
+        item = self.wb.create_item("article", "wechat_official_account", "已批准文章", {"text": "测试需求"})
         self.wb.save_revision(
             item["id"],
             "draft",
@@ -66,9 +65,7 @@ class PublishingCase(unittest.TestCase):
         )
         item = self.wb.get_item(item["id"])
         draft = item["active_revisions"]["draft"]
-        item = self.wb.approve(
-            item["id"], draft, item["manifest"]["hash"], kind="article"
-        )
+        item = self.wb.approve(item["id"], draft, item["manifest"]["hash"], kind="article")
         return item
 
     def make_video(self):
@@ -94,9 +91,7 @@ class PublishingCase(unittest.TestCase):
             capture_output=True,
         )
         with connect(self.db) as conn:
-            conn.execute(
-                "INSERT INTO tasks VALUES ('video-1','已批准视频','approved','{}','2026-10-27')"
-            )
+            conn.execute("INSERT INTO tasks VALUES ('video-1','已批准视频','approved','{}','2026-10-27')")
             conn.execute(
                 "INSERT INTO files(content_id,kind,relative_path) VALUES ('video-1','video','renders/test/video.mp4')"
             )
@@ -139,38 +134,26 @@ class PublishingCase(unittest.TestCase):
             batch["id"],
             self.service.bootstrap("video", self.video, str(file_id))["batch"]["id"],
         )
-        self.assertIsNone(
-            self.service.bootstrap("video", self.video, str(file_id + 100))["batch"]
-        )
-        job = self.service.generate_fields(
-            "video", self.video, ["douyin"], source_file_id=file_id
-        )
+        self.assertIsNone(self.service.bootstrap("video", self.video, str(file_id + 100))["batch"])
+        job = self.service.generate_fields("video", self.video, ["douyin"], source_file_id=file_id)
         self.assertEqual(file_id, job["input"]["source_file_id"])
         self.assertEqual(
             job["id"],
-            self.service.bootstrap("video", self.video, str(file_id))["field_jobs"][0][
-                "id"
-            ],
+            self.service.bootstrap("video", self.video, str(file_id))["field_jobs"][0]["id"],
         )
         self.assertEqual(
             [],
-            self.service.bootstrap("video", self.video, str(file_id + 100))[
-                "field_jobs"
-            ],
+            self.service.bootstrap("video", self.video, str(file_id + 100))["field_jobs"],
         )
         with self.assertRaises(DomainError):
             self.service.bootstrap("video", self.video, "invalid")
 
     def test_article_batch_is_independent_and_validates_fields(self):
-        batch = self.service.create_batch(
-            "article", self.article["id"], self.article_targets()
-        )
+        batch = self.service.create_batch("article", self.article["id"], self.article_targets())
         self.assertEqual("draft", batch["status"])
         self.assertEqual(2, len(batch["targets"]))
         with self.assertRaises(DomainError) as caught:
-            self.service.create_batch(
-                "article", self.article["id"], self.video_targets()
-            )
+            self.service.create_batch("article", self.article["id"], self.video_targets())
         self.assertEqual("PUBLISH_CONTENT_PLATFORM_MISMATCH", caught.exception.code)
         invalid = self.article_targets()
         invalid[0]["payload"]["title"] = "长" * 65
@@ -179,9 +162,7 @@ class PublishingCase(unittest.TestCase):
         self.assertEqual("PUBLISH_FIELD_TOO_LONG", caught.exception.code)
 
     def test_prepare_confirm_and_duplicate_protection(self):
-        batch = self.service.create_batch(
-            "article", self.article["id"], self.article_targets()
-        )
+        batch = self.service.create_batch("article", self.article["id"], self.article_targets())
         with self.assertRaises(DomainError):
             self.service.confirm(batch["id"], batch["source_hash"])
         with mock.patch.object(
@@ -195,38 +176,24 @@ class PublishingCase(unittest.TestCase):
             jobs = self.service.prepare(batch["id"], None)
             self.assertEqual(2, len(jobs))
             for target in self.service.get_batch(batch["id"])["targets"]:
-                self.service.set_target_result(
-                    target["id"], "ready", {"fields_verified": ["title", "body"]}
-                )
+                self.service.set_target_result(target["id"], "ready", {"fields_verified": ["title", "body"]})
             jobs = self.service.confirm(batch["id"], batch["source_hash"])
             self.assertEqual(2, len(jobs))
         confirmed = self.service.get_batch(batch["id"])
         self.assertIsNotNone(confirmed["confirmed_at"])
-        self.assertTrue(
-            all(target["status"] == "publishing" for target in confirmed["targets"])
-        )
+        self.assertTrue(all(target["status"] == "publishing" for target in confirmed["targets"]))
         for target in confirmed["targets"]:
-            self.service.set_target_result(
-                target["id"], "published", {"published_evidence": "success"}
-            )
+            self.service.set_target_result(target["id"], "published", {"published_evidence": "success"})
         self.assertEqual("published", self.service.get_batch(batch["id"])["status"])
         with self.assertRaises(DomainError) as caught:
-            self.service.create_batch(
-                "article", self.article["id"], self.article_targets()
-            )
+            self.service.create_batch("article", self.article["id"], self.article_targets())
         self.assertEqual("PUBLISH_ALREADY_RECORDED", caught.exception.code)
 
     def test_content_change_invalidates_old_preview(self):
-        batch = self.service.create_batch(
-            "article", self.article["id"], self.article_targets()
-        )
+        batch = self.service.create_batch("article", self.article["id"], self.article_targets())
         target = batch["targets"][0]
-        self.service.set_target_result(
-            target["id"], "ready", {"fields_verified": ["title"]}
-        )
-        self.wb.save_revision(
-            self.article["id"], "draft", {"text": "新版本"}, self.article["version"]
-        )
+        self.service.set_target_result(target["id"], "ready", {"fields_verified": ["title"]})
+        self.wb.save_revision(self.article["id"], "draft", {"text": "新版本"}, self.article["version"])
         with self.assertRaises(DomainError):
             self.service.confirm(batch["id"], batch["source_hash"])
 
@@ -234,9 +201,7 @@ class PublishingCase(unittest.TestCase):
         batch = self.service.create_batch("video", self.video, self.video_targets())
         target = batch["targets"][0]
         self.assertEqual("video", batch["content_kind"])
-        self.service.set_target_result(
-            target["id"], "unknown_remote", {}, {"code": "UNKNOWN_REMOTE"}
-        )
+        self.service.set_target_result(target["id"], "unknown_remote", {}, {"code": "UNKNOWN_REMOTE"})
         with self.assertRaises(DomainError) as caught:
             self.service.retry(target["id"])
         self.assertEqual("PUBLISH_RETRY_BLOCKED", caught.exception.code)
@@ -247,21 +212,18 @@ class PublishingCase(unittest.TestCase):
         second = self.service.prepare(batch["id"], [])
         self.assertEqual([j["id"] for j in first], [j["id"] for j in second])
         with self.assertRaises(DomainError):
-            self.service.set_target_result(
-                batch["targets"][0]["id"], "ready", job_id="old-job"
-            )
+            self.service.set_target_result(batch["targets"][0]["id"], "ready", job_id="old-job")
 
     def test_failed_executor_updates_target(self):
         batch = self.service.create_batch("video", self.video, self.video_targets())
         job = self.service.prepare(batch["id"], [batch["targets"][0]["platform"]])[0]
         executor = PublishingExecutors(self.service)
-        with mock.patch.object(
-            executor, "run", side_effect=DomainError("OFFLINE", "浏览器离线", 503)
-        ), self.assertRaises(DomainError):
+        with (
+            mock.patch.object(executor, "run", side_effect=DomainError("OFFLINE", "浏览器离线", 503)),
+            self.assertRaises(DomainError),
+        ):
             executor.prepare(job, mock.Mock())
-        self.assertEqual(
-            self.service.get_batch(batch["id"])["targets"][0]["status"], "failed"
-        )
+        self.assertEqual(self.service.get_batch(batch["id"])["targets"][0]["status"], "failed")
 
     def test_manual_retry_never_enqueues(self):
         batch = self.service.create_batch("video", self.video, self.video_targets())
@@ -285,20 +247,15 @@ class PublishingCase(unittest.TestCase):
             original(*args, **kwargs)
             raise RuntimeError("crash before target update")
 
-        with mock.patch.object(self.service.jobs, "enqueue", side_effect=crash):
-            with self.assertRaises(RuntimeError):
-                self.service.prepare(batch["id"], [])
-        self.assertEqual(
-            self.service.get_batch(batch["id"])["targets"][0]["status"], "draft"
-        )
+        with mock.patch.object(self.service.jobs, "enqueue", side_effect=crash), self.assertRaises(RuntimeError):
+            self.service.prepare(batch["id"], [])
+        self.assertEqual(self.service.get_batch(batch["id"])["targets"][0]["status"], "draft")
         self.assertEqual(self.service.jobs.list(), [])
 
     def test_same_batch_is_reused_without_losing_ready_preview(self):
         batch = self.service.create_batch("video", self.video, self.video_targets())
         target = batch["targets"][0]
-        self.service.set_target_result(
-            target["id"], "ready", {"fields_verified": ["title"]}
-        )
+        self.service.set_target_result(target["id"], "ready", {"fields_verified": ["title"]})
         repeated = self.service.create_batch("video", self.video, self.video_targets())
         self.assertEqual(batch["id"], repeated["id"])
         self.assertEqual("ready", repeated["status"])
@@ -307,9 +264,7 @@ class PublishingCase(unittest.TestCase):
     def test_failed_target_can_prepare_again(self):
         batch = self.service.create_batch("video", self.video, self.video_targets())
         target = batch["targets"][0]
-        self.service.set_target_result(
-            target["id"], "failed", {}, {"code": "LOGIN_REQUIRED"}
-        )
+        self.service.set_target_result(target["id"], "failed", {}, {"code": "LOGIN_REQUIRED"})
         with mock.patch.object(
             self.service.jobs,
             "enqueue",
@@ -320,9 +275,7 @@ class PublishingCase(unittest.TestCase):
         self.assertEqual("preparing", self.service.target(target["id"])[1]["status"])
 
     def test_executor_prepare_never_marks_published(self):
-        batch = self.service.create_batch(
-            "article", self.article["id"], self.article_targets()
-        )
+        batch = self.service.create_batch("article", self.article["id"], self.article_targets())
         target = batch["targets"][0]
         executor = PublishingExecutors(self.service)
         with mock.patch.object(
@@ -334,7 +287,11 @@ class PublishingCase(unittest.TestCase):
             },
         ) as run:
             job = self.service.prepare(batch["id"], [target["platform"]])[0]
-            result = executor.prepare(job, mock.Mock())
+            context = mock.Mock()
+            result = executor.prepare(job, context)
+        context.progress.assert_any_call("preview_verified", 0.9)
+        bootstrap = self.service.bootstrap("article", self.article["id"])
+        self.assertEqual(job["id"], bootstrap["target_jobs"][target["id"]]["id"])
         self.assertEqual("ready", result["status"])
         self.assertFalse(result["auto_published"])
         self.assertEqual("prepare", run.call_args.args[1])
@@ -344,20 +301,19 @@ class PublishingCase(unittest.TestCase):
     def test_executor_unknown_remote_requires_manual_reconciliation(self):
         batch = self.service.create_batch("video", self.video, self.video_targets())
         target = batch["targets"][0]
-        self.service.set_target_result(
-            target["id"], "ready", {"fields_verified": ["title"]}
-        )
+        self.service.set_target_result(target["id"], "ready", {"fields_verified": ["title"]})
         confirmed_job = self.service.confirm(batch["id"], batch["source_hash"])[0]
         executor = PublishingExecutors(self.service)
-        with mock.patch.object(
-            executor,
-            "run",
-            return_value={"status": "unknown_remote", "error": "结果未知"},
-        ), self.assertRaises(UnknownRemote):
+        with (
+            mock.patch.object(
+                executor,
+                "run",
+                return_value={"status": "unknown_remote", "error": "结果未知"},
+            ),
+            self.assertRaises(UnknownRemote),
+        ):
             executor.execute(confirmed_job, mock.Mock())
-        self.assertEqual(
-            "unknown_remote", self.service.target(target["id"])[1]["status"]
-        )
+        self.assertEqual("unknown_remote", self.service.target(target["id"])[1]["status"])
         with self.assertRaises(DomainError):
             self.service.reconcile(target["id"], "已发布")
         result = self.service.reconcile(
@@ -387,9 +343,7 @@ class PublishingCase(unittest.TestCase):
         self.assertEqual("published", self.service.target(target["id"])[1]["status"])
 
     def test_retrospective_contains_only_verified_records_and_boundaries(self):
-        article = self.service.create_batch(
-            "article", self.article["id"], self.article_targets()
-        )
+        article = self.service.create_batch("article", self.article["id"], self.article_targets())
         video = self.service.create_batch("video", self.video, self.video_targets())
         published = article["targets"][0]
         self.service.set_target_result(
@@ -412,12 +366,8 @@ class PublishingCase(unittest.TestCase):
         self.assertEqual("article", item["content_kind"])
         self.assertEqual("2026-10-28T01:00:00Z", item["verified_at"])
         self.assertEqual([], data["platforms"]["douyin"]["items"])
-        self.assertIn(
-            "暂不能判断传播效果", data["platforms"]["douyin"]["data_boundary"]
-        )
-        self.assertIn(
-            "不是平台效果结论", data["platforms"]["xiaohongshu"]["suggestion_kind"]
-        )
+        self.assertIn("暂不能判断传播效果", data["platforms"]["douyin"]["data_boundary"])
+        self.assertIn("不是平台效果结论", data["platforms"]["xiaohongshu"]["suggestion_kind"])
 
     def test_field_generation_returns_only_editable_text_without_publishing(self):
         job = self.service.generate_fields(
@@ -431,9 +381,7 @@ class PublishingCase(unittest.TestCase):
         self.assertEqual("cloud_text", job["resource_key"])
         self.assertEqual(
             job["id"],
-            self.service.bootstrap("article", self.article["id"])["field_jobs"][0][
-                "id"
-            ],
+            self.service.bootstrap("article", self.article["id"])["field_jobs"][0]["id"],
         )
         model_fields = {
             "title": "生成标题",
@@ -471,20 +419,17 @@ class PublishingCase(unittest.TestCase):
             ),
         ):
             result = PublishingExecutors(self.service).generate_fields(job, context)
+        context.progress.assert_any_call("fields_validated", 0.95)
         generated = result["platforms"]["wechat_official_account"]
         self.assertEqual("生成标题", generated["title"])
         self.assertNotIn("cover_asset_id", generated)
         self.assertNotIn("original", generated)
         self.assertFalse(result["auto_saved"])
         self.assertFalse(result["auto_published"])
-        self.assertIsNone(
-            self.service.bootstrap("article", self.article["id"])["batch"]
-        )
+        self.assertIsNone(self.service.bootstrap("article", self.article["id"])["batch"])
 
     def test_generated_fields_enforce_platform_limits(self):
-        payload = {
-            "platforms": {"douyin": {"title": "长" * 301, "description": "简介"}}
-        }
+        payload = {"platforms": {"douyin": {"title": "长" * 301, "description": "简介"}}}
         with self.assertRaises(DomainError) as caught:
             PublishingExecutors.validate_generated_fields("video", ["douyin"], payload)
         self.assertEqual("PUBLISH_GENERATED_FIELD_TOO_LONG", caught.exception.code)
@@ -560,17 +505,11 @@ class PublishingCase(unittest.TestCase):
             "cover_asset_id": self.cover,
             "original": True,
         }
-        error = unsupported_payload_field(
-            "wechat_official_account", "article", payload, supported
-        )
+        error = unsupported_payload_field("wechat_official_account", "article", payload, supported)
         self.assertEqual("original", error["field"])
         self.assertIn("不能静默忽略", error["error"])
         payload["original"] = False
-        self.assertIsNone(
-            unsupported_payload_field(
-                "wechat_official_account", "article", payload, supported
-            )
-        )
+        self.assertIsNone(unsupported_payload_field("wechat_official_account", "article", payload, supported))
 
     def test_browser_python_uses_windows_scripts_environment(self):
         from content_workbench.publishing.executors import browser_python
@@ -580,11 +519,20 @@ class PublishingCase(unittest.TestCase):
             linux = root / ".venv-topics/bin/python"
             linux.parent.mkdir(parents=True)
             linux.touch()
-            self.assertEqual(str(linux), browser_python(root))
-            windows = root / ".venv-topics/Scripts/python.exe"
-            windows.parent.mkdir(parents=True)
-            windows.touch()
-            self.assertEqual(str(windows), browser_python(root))
+            linux.chmod(0o755)
+            with (
+                mock.patch.dict("os.environ", {}, clear=True),
+                mock.patch(
+                    "content_workbench.accounts.setup.subprocess.run",
+                    return_value=mock.Mock(returncode=0),
+                ),
+            ):
+                self.assertEqual(str(linux), browser_python(root))
+                windows = root / ".venv-topics/Scripts/python.exe"
+                windows.parent.mkdir(parents=True)
+                windows.touch()
+                windows.chmod(0o755)
+                self.assertEqual(str(windows), browser_python(root))
 
     def test_all_platform_logins_use_existing_webbridge(self):
         executor = PublishingExecutors(self.service)
@@ -595,9 +543,7 @@ class PublishingCase(unittest.TestCase):
             "wechat_official_account": "https://mp.weixin.qq.com/",
         }
         with (
-            mock.patch(
-                "content_workbench.publishing.webbridge_worker.Bridge"
-            ) as bridge_type,
+            mock.patch("content_workbench.publishing.webbridge_worker.Bridge") as bridge_type,
             mock.patch.object(executor, "run") as legacy_run,
         ):
             for platform, url in urls.items():
@@ -610,23 +556,15 @@ class PublishingCase(unittest.TestCase):
             legacy_run.assert_not_called()
 
     def test_publish_knowledge_matches_actual_validation_contract(self):
-        official = publish_knowledge(
-            platform="wechat_official_account", content_kind="article"
-        )["platforms"][0]
-        fields = {
-            field["name"]: field for field in official["content_types"][0]["fields"]
-        }
+        official = publish_knowledge(platform="wechat_official_account", content_kind="article")["platforms"][0]
+        fields = {field["name"]: field for field in official["content_types"][0]["fields"]}
         self.assertEqual(64, fields["title"]["max_length"])
         self.assertIsNone(fields["body"]["max_length"])
         self.assertTrue(fields["cover_asset_id"]["required"])
         self.assertEqual(8, fields["author"]["max_length"])
         self.assertEqual(120, fields["summary"]["max_length"])
-        video = publish_knowledge(platform="douyin", content_kind="video")["platforms"][
-            0
-        ]
-        video_fields = {
-            field["name"]: field for field in video["content_types"][0]["fields"]
-        }
+        video = publish_knowledge(platform="douyin", content_kind="video")["platforms"][0]
+        video_fields = {field["name"]: field for field in video["content_types"][0]["fields"]}
         self.assertEqual(30, video_fields["title"]["max_length"])
         self.assertEqual(1000, video_fields["description"]["max_length"])
         self.assertTrue(video_fields["video_path"]["required"])

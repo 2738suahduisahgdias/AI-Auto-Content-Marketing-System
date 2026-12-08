@@ -1,0 +1,13 @@
+{
+  "path": "/Volumes/EXTERNAL_USB/kimi/storage/YingxuKimiCollectionReview/data/content-agent.db",
+  "exists": true,
+  "bytes": 27004928,
+  "integrity_check": "ok",
+  "job_error": "{\"code\":\"WORKER_ERROR\",\"message\":\"unable to open database file\",\"retryable\":false}",
+  "sync_run": {
+    "id": "sync_5759cb9ba1d549dcad86",
+    "status": "failed",
+    "error_json": "{\"message\":\"unable to open database file\"}",
+    "stats_json": "{\"errors\":[],\"media_downloaded\":0,\"provider\":\"kimi_cli\",\"xhs_competitor\":0,\"xhs_featured\":0,\"xhs_high_praise\":0,\"xhs_hot\":0}"
+  }
+}

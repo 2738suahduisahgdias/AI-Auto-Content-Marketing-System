@@ -1,8 +1,15 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { MemoryRouter } from "react-router-dom";
 import VideoStages from "./VideoStages";
 
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+const mockNavigate = vi.hoisted(() => vi.fn());
+vi.mock("react-router-dom", async importOriginal => {
+  const actual = await importOriginal<typeof import("react-router-dom")>();
+  return { ...actual, useNavigate: () => mockNavigate };
+});
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); mockNavigate.mockReset(); });
 
 const templates = [
   { key: "founder-ip@1.0.0", id: "founder-ip", version: "1.0.0", name: "创始人·口播金句", category: "创始人 IP", description: "深绿商务风", status: "stable", preview_url: "/api/video-templates/founder-ip@1.0.0/preview" },
@@ -20,9 +27,12 @@ function preview(template: string, approved = false) {
   return { id: `vp-${template}`, status: "succeeded", approved, approved_at: approved ? "2026-10-30" : null, video_url: "/api/files/10/media", fingerprint: "a".repeat(64), request: { mode: "remotion", platform: "douyin", template_ids: [template] } };
 }
 
-function setup(group = 2) {
+function setup(group = 2, jobs: Record<string, unknown>[] = []) {
   const fetchMock = vi.fn().mockImplementation(async (url: string, options?: RequestInit) => {
-    if (url.endsWith("/jobs")) return { ok: true, json: async () => ({ jobs: [] }) };
+    if (url.endsWith("/jobs")) return { ok: true, json: async () => ({ jobs }) };
+    if (url.endsWith("/yingxu-handoff")) return { ok: true, json: async () => ({ ...task, source: { yingxu_handoff: { status: "requires_review" } } }) };
+    if (url.includes("/api/review/yingxu/")) return { ok: true, json: async () => ({ id: "review_batch_1", rules: { ai_risk: true, check_ocr: false } }) };
+    if (url.endsWith("/batches/review_batch_1/start")) return { ok: true, json: async () => ({ id: "job_scan" }) };
     if (url.includes("/visual-previews/") && url.endsWith("/approve")) {
       const template = url.includes("enterprise") ? "enterprise-explainer@1.0.0" : "founder-ip@1.0.0";
       return { ok: true, json: async () => ({ preview: preview(template, true), job: null }) };
@@ -36,7 +46,7 @@ function setup(group = 2) {
   vi.stubGlobal("fetch", fetchMock);
   const request = vi.fn().mockResolvedValue(true);
   const action = vi.fn().mockResolvedValue(true);
-  render(<VideoStages group={group} task={task} core={{ render_ai: { ready: true, status: "已连接" }, video_templates: templates }} busy="" request={request} action={action} />);
+  render(<MemoryRouter><VideoStages group={group} task={task} core={{ render_ai: { ready: true, status: "已连接" }, video_templates: templates }} busy="" request={request} action={action} /></MemoryRouter>);
   return { request, action, fetchMock };
 }
 
@@ -65,5 +75,38 @@ describe("Video visual preview workflow", () => {
     setup(2);
     expect(screen.getByText("渲染历史")).toBeInTheDocument();
     expect(screen.getByText("缓存")).toBeInTheDocument();
+  });
+
+  it("does not turn the worker lease value into AI generation progress", async () => {
+    setup(0, [{ id: "job_script", kind: "legacy.scripts", status: "running", stage: "正在调用脚本 Agent；尚未返回结果", progress: 0.05 }]);
+    expect(await screen.findByText(/AI 文稿 · 正在调用脚本 Agent/)).toBeInTheDocument();
+    expect(screen.getByText(/不估算百分比/)).toBeInTheDocument();
+    expect(screen.queryByText(/5%/)).not.toBeInTheDocument();
+  });
+
+  it("shows WhisperX progress from real transcription events", async () => {
+    setup(1, [{ id: "job_srt", kind: "legacy.transcribe", status: "running", stage: "transcribing", progress: 0.42 }]);
+    expect(await screen.findByText(/WhisperX 字幕 · 正在按音频实际完成时长转写/)).toBeInTheDocument();
+    expect(screen.getByText(/真实进度 42%/)).toBeInTheDocument();
+  });
+
+  it("formats persisted production milliseconds as seconds", async () => {
+    setup(2, [{ id: "job_render", kind: "video.produce", status: "succeeded", stage: "succeeded", progress: 1, result: { stage_timings: [{ stage: "render", duration_ms: 1250 }] } }]);
+    expect(await screen.findByText("1.250 秒")).toBeInTheDocument();
+    expect(screen.getByText(/真实渲染进度 100%/)).toBeInTheDocument();
+  });
+
+  it("opens local technical review for the selected file without auto approval", async () => {
+    const { action, fetchMock } = setup();
+    expect(screen.queryByText(/质检Agent · 未接入/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "运行本地技术质检并打开审核" }));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith("/review?batch_id=review_batch_1"));
+    const handoff = fetchMock.mock.calls.find(([url]) => url.endsWith("/yingxu-handoff"));
+    expect(JSON.parse(String(handoff?.[1]?.body))).toEqual({ file_id: 9, revision: 0 });
+    const start = fetchMock.mock.calls.find(([url]) => url.endsWith("/batches/review_batch_1/start"));
+    expect(JSON.parse(String(start?.[1]?.body)).rules.ai_risk).toBe(false);
+    expect(screen.getByText("字幕准确").closest("label")?.querySelector("input")?.checked).toBe(false);
+    expect(screen.getByText("版权合规").closest("label")?.querySelector("input")?.checked).toBe(false);
+    expect(action).not.toHaveBeenCalledWith("approve_final", expect.anything());
   });
 });

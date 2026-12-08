@@ -5,6 +5,7 @@ from pathlib import Path
 from content_workbench.domain.errors import DomainError
 from content_workbench.domain.services import Workbench
 from content_workbench.jobs.store import JobStore
+from content_workbench.media.style_import import writing_prompt
 from content_workbench.storage.db import PROJECT_ROOT, connect, dumps, file_hash, immediate, loads, new_id, payload_hash, utcnow
 from .contracts import contract_fields
 from .schemas import ARTICLE_PLATFORMS, PLATFORM_NAMES, VIDEO_PLATFORMS, prepare_supported, validate_payload, validate_video_source
@@ -91,8 +92,11 @@ class PublishingService:
         if variant and digest != variant["file_sha256"]:
             raise DomainError("PUBLISH_VIDEO_CHANGED", "视频文件与人工批准时不一致", 409, "source_file_id", "重新质检并批准该文件", source_id)
         scripts = loads(task["scripts_json"], {})
+        source_data = loads(task["source_json"], {}) if "source_json" in task.keys() else {}
+        snapshot = source_data.get("yingxu", {}).get("snapshot", {})
         return {"kind": kind, "source_id": source_id, "source_file_id": file["id"], "source_hash": digest,
                 "title": task["title"], "description": scripts.get("douyin") or scripts.get("master") or task["title"],
+                "style_writing": writing_prompt(snapshot),
                 "revision_id": file["id"], "video_path": relative, "absolute_video_path": str(path)}
 
     def resolve_assets(self, payload, platform=None, kind=None):
@@ -298,6 +302,7 @@ class PublishingService:
     def bootstrap(self, kind=None, source_id=None, source_file_id=None):
         batch = None
         field_jobs = []
+        target_jobs = {}
         if kind and source_id:
             with self.conn(readonly=True) as conn:
                 if source_file_id is not None:
@@ -310,10 +315,18 @@ class PublishingService:
                     row = conn.execute("SELECT id FROM publish_batches WHERE content_kind=? AND source_id=? ORDER BY created_at DESC LIMIT 1", (kind, source_id)).fetchone()
             if row:
                 batch = self.get_batch(row[0])
+                target_jobs = {
+                    target["id"]: self.jobs.get(target["job_id"])
+                    for target in batch["targets"] if target.get("job_id")
+                }
             aggregate_id = kind + ":" + source_id
             field_jobs = [job for job in self.jobs.list(200) if job["kind"] == "publish.fields" and job["aggregate_id"] == aggregate_id and (source_file_id is None or str(job.get("input", {}).get("source_file_id")) == str(source_file_id))][:10]
-        return {"batch": batch, "field_jobs": field_jobs, "article_platforms": ARTICLE_PLATFORMS, "video_platforms": VIDEO_PLATFORMS,
-                "platform_names": PLATFORM_NAMES, "prepare_supported": {name: prepare_supported(name) for name in PLATFORM_NAMES}}
+        return {
+            "batch": batch, "field_jobs": field_jobs, "target_jobs": target_jobs,
+            "article_platforms": ARTICLE_PLATFORMS, "video_platforms": VIDEO_PLATFORMS,
+            "platform_names": PLATFORM_NAMES,
+            "prepare_supported": {name: prepare_supported(name) for name in PLATFORM_NAMES},
+        }
 
     def target(self, target_id):
         with self.conn(readonly=True) as conn:

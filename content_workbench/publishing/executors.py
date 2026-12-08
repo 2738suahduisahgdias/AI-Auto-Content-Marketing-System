@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-import importlib.util
 import json
 import os
 import sys
 import tempfile
 from pathlib import Path
 
+from content_workbench.accounts.setup import playwright_python
 from content_workbench.agents.registry import require_agent_enabled
 from content_workbench.domain.errors import DomainError
 from content_workbench.jobs.worker import UnknownRemote
-from content_workbench.media.tools import bundled_python
 from content_workbench.storage.db import PROJECT_ROOT
 
 from .knowledge import publish_knowledge
@@ -17,9 +16,10 @@ from .schemas import PLATFORM_NAMES
 
 
 def browser_python(root):
+    python = playwright_python(Path(root))
+    if python is not None:
+        return str(python)
     if os.environ.get("CONTENT_AGENT_SLIM") == "1":
-        if importlib.util.find_spec("playwright") is not None:
-            return sys.executable
         raise DomainError(
             "BROWSER_RUNTIME_MISSING",
             "精简版缺少主服务浏览器驱动，请更新客户端",
@@ -27,23 +27,12 @@ def browser_python(root):
             "browser",
             "安装包含 Playwright 1.60 驱动的新版客户端",
         )
-    if os.environ.get("CONTENT_AGENT_DESKTOP") == "1":
-        return str(bundled_python())
-    environment = Path(root) / ".venv-topics"
-    windows = environment / "Scripts/python.exe"
-    linux = environment / "bin/python"
-    if windows.is_file():
-        return str(windows)
-    if linux.is_file():
-        return str(linux)
-    if importlib.util.find_spec("playwright") is not None:
-        return sys.executable
     raise DomainError(
         "BROWSER_RUNTIME_MISSING",
         "当前客户端缺少浏览器运行依赖",
         503,
         "browser",
-        "安装包含浏览器依赖的客户端版本",
+        "运行项目安装脚本，修复 Playwright 隔离环境后重试",
     )
 
 
@@ -83,14 +72,8 @@ class PublishingExecutors:
                     platform,
                     "重试生成该平台或人工填写",
                 )
-            contract = publish_knowledge(platform=platform, content_kind=kind)[
-                "platforms"
-            ][0]["content_types"][0]
-            generated_names = {
-                definition["name"]
-                for definition in contract["fields"]
-                if definition["agent_generated"]
-            }
+            contract = publish_knowledge(platform=platform, content_kind=kind)["platforms"][0]["content_types"][0]
+            generated_names = {definition["name"] for definition in contract["fields"] if definition["agent_generated"]}
             output = {}
             for definition in contract["fields"]:
                 name = definition["name"]
@@ -139,9 +122,7 @@ class PublishingExecutors:
             for definition in contract["fields"]:
                 if definition.get("combined_with"):
                     total = (
-                        len(output.get(definition["combined_with"], ""))
-                        + len(output.get(definition["name"], ""))
-                        + 1
+                        len(output.get(definition["combined_with"], "")) + len(output.get(definition["name"], "")) + 1
                     )
                     if total > definition["combined_max"]:
                         raise DomainError(
@@ -166,9 +147,7 @@ class PublishingExecutors:
                 continue
             content = event.get("content")
             if isinstance(content, list):
-                content = "".join(
-                    part.get("text", "") for part in content if isinstance(part, dict)
-                )
+                content = "".join(part.get("text", "") for part in content if isinstance(part, dict))
             elif isinstance(content, dict):
                 content = content.get("text", "")
             if isinstance(content, str) and content.strip():
@@ -197,27 +176,21 @@ class PublishingExecutors:
         data = job["input"]
         kind = data["content_kind"]
         platforms = data["platforms"]
-        source = self.service.source(
-            kind, data["source_id"], data.get("source_file_id")
-        )
+        source = self.service.source(kind, data["source_id"], data.get("source_file_id"))
         contracts = {
-            platform: publish_knowledge(platform=platform, content_kind=kind)[
-                "platforms"
-            ][0]
-            for platform in platforms
+            platform: publish_knowledge(platform=platform, content_kind=kind)["platforms"][0] for platform in platforms
         }
         prompt = json.dumps(
             {
                 "operation": "publish.fields",
                 "source": {
                     "title": source["title"],
-                    "text": source.get("body")
-                    if kind == "article"
-                    else source.get("description"),
+                    "text": source.get("body") if kind == "article" else source.get("description"),
                 },
                 "platforms": platforms,
                 "contracts": contracts,
                 "instructions": data.get("prompt", ""),
+                "style_writing": source.get("style_writing", ""),
                 "agent_supplement": config["prompt"],
             },
             ensure_ascii=False,
@@ -235,7 +208,9 @@ class PublishingExecutors:
             model=config["model"],
         )
         provider = config["engine"]
+        context.progress("model_validate", 0.85)
         fields = self.validate_generated_fields(kind, platforms, payload)
+        context.progress("fields_validated", 0.95)
         return {
             "platforms": fields,
             "provider": provider,
@@ -291,9 +266,7 @@ class PublishingExecutors:
                 arguments += ["--profile", str(self.profile(platform))]
             if payload is not None:
                 path = Path(directory) / "payload.json"
-                path.write_text(
-                    json.dumps(payload, ensure_ascii=False), encoding="utf-8"
-                )
+                path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
                 arguments += ["--payload-file", str(path)]
             stdout, _ = context.run_process(
                 arguments,
@@ -345,15 +318,15 @@ class PublishingExecutors:
                 "核对平台后台",
             )
         platform = target["platform"]
-        payload = self.service.resolve_assets(
-            target["payload"], platform, batch["content_kind"]
-        )
+        payload = self.service.resolve_assets(target["payload"], platform, batch["content_kind"])
+        context.progress("browser_prepare:" + platform, 0.1)
         result = self.run(
             context,
             "prepare",
             platform,
             {"source": source, "payload": payload, "target_id": target["id"]},
         )
+        context.progress("preview_response:" + platform, 0.75)
         if (
             result.get("status") == "preview_ready"
             and (source.get("article_images") or source.get("article_pages"))
@@ -365,9 +338,8 @@ class PublishingExecutors:
                 502,
             )
         if result.get("status") == "preview_ready" and result.get("fields_verified"):
-            self.service.set_target_result(
-                target["id"], "ready", result, job_id=job["id"]
-            )
+            context.progress("preview_verified", 0.9)
+            self.service.set_target_result(target["id"], "ready", result, job_id=job["id"])
             return {
                 "target_id": target["id"],
                 "platform": platform,
@@ -375,9 +347,7 @@ class PublishingExecutors:
                 "auto_published": False,
             }
         error = self.error(platform, "prepare", result)
-        self.service.set_target_result(
-            target["id"], "failed", result, error.as_dict(), job_id=job["id"]
-        )
+        self.service.set_target_result(target["id"], "failed", result, error.as_dict(), job_id=job["id"])
         raise error
 
     def execute(self, job, context):
@@ -396,9 +366,7 @@ class PublishingExecutors:
             )
         source = self.service.assert_current(batch)
         platform = target["platform"]
-        payload = self.service.resolve_assets(
-            target["payload"], platform, batch["content_kind"]
-        )
+        payload = self.service.resolve_assets(target["payload"], platform, batch["content_kind"])
         result = self.run(
             context,
             "execute",
@@ -426,23 +394,17 @@ class PublishingExecutors:
                 "action": "打开平台后台核对，禁止直接重试",
                 "retryable": False,
             }
-            self.service.set_target_result(
-                target["id"], "unknown_remote", result, error, job_id=job["id"]
-            )
+            self.service.set_target_result(target["id"], "unknown_remote", result, error, job_id=job["id"])
             raise UnknownRemote(error["message"])
         error = self.error(platform, "execute", result)
-        self.service.set_target_result(
-            target["id"], "failed", result, error.as_dict(), job_id=job["id"]
-        )
+        self.service.set_target_result(target["id"], "failed", result, error.as_dict(), job_id=job["id"])
         raise error
 
     def verify(self, job, context):
         batch, target = self.service.target(job["input"]["target_id"])
         source = self.service.assert_current(batch)
         platform = target["platform"]
-        payload = self.service.resolve_assets(
-            target["payload"], platform, batch["content_kind"]
-        )
+        payload = self.service.resolve_assets(target["payload"], platform, batch["content_kind"])
         result = self.run(
             context,
             "verify",
@@ -515,9 +477,7 @@ class PublishingExecutors:
     @staticmethod
     def error(platform, stage, result):
         status = result.get("status")
-        message = (
-            result.get("error") or result.get("message") or "浏览器没有完成发布步骤"
-        )
+        message = result.get("error") or result.get("message") or "浏览器没有完成发布步骤"
         code = "LOGIN_REQUIRED" if status == "login_required" else "PUBLISH_STEP_FAILED"
         action = result.get("action") or (
             "在发布中心打开对应平台登录页面，登录后重试"

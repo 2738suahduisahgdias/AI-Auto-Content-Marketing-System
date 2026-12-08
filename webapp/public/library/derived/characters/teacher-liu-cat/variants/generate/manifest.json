@@ -1,0 +1,12 @@
+{
+  "slug": "generate",
+  "name": "刘老师猫 · 内容生成版",
+  "description": "保持温和专注，使用铅笔和渐显文稿；适合文案生成与编辑过程。",
+  "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/generate/portrait.webp",
+  "width": 928,
+  "height": 1152,
+  "status": "confirmed",
+  "origin": "映序原创个人指纹",
+  "render": "gemini-master-plus-painted-accessories",
+  "source": "Gemini 原创角色 + 本地绘制道具"
+}

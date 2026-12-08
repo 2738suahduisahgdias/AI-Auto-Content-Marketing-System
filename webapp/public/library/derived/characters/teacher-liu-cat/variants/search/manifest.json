@@ -1,0 +1,12 @@
+{
+  "slug": "search",
+  "name": "刘老师猫 · 搜索探索版",
+  "description": "视线向结果侧移动，手持酒红放大镜；适合搜索、筛选和资料查找。",
+  "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/search/portrait.webp",
+  "width": 928,
+  "height": 1152,
+  "status": "confirmed",
+  "origin": "映序原创个人指纹",
+  "render": "gemini-master-plus-painted-accessories",
+  "source": "Gemini 原创角色 + 本地绘制道具"
+}

@@ -1,0 +1,33 @@
+{
+  "job_id": "job_e4c00667d46d492ab239",
+  "status": "failed",
+  "stage": "failed",
+  "error": {
+    "action": "检查任务日志后重试",
+    "code": "PROCESS_TIMEOUT",
+    "field": "job",
+    "message": "执行超过 90 秒",
+    "trace_id": "trace_45468c0cd0ee4224"
+  },
+  "result": {},
+  "attempts": [
+    {
+      "id": "attempt_bff6f47db5bc49aa90ed",
+      "job_id": "job_e4c00667d46d492ab239",
+      "attempt_no": 1,
+      "fencing_token": 1,
+      "status": "failed",
+      "provider_id": null,
+      "model_id": null,
+      "submission_intent_json": null,
+      "provider_request_id": null,
+      "provider_job_id": null,
+      "request_fingerprint": null,
+      "usage_json": "{}",
+      "started_at": "2026-11-17T12:48:02.126Z",
+      "finished_at": "2026-11-17T12:49:32.362Z",
+      "error_json": "{\"action\":\"检查任务日志后重试\",\"code\":\"PROCESS_TIMEOUT\",\"field\":\"job\",\"message\":\"执行超过 90 秒\",\"trace_id\":\"trace_45468c0cd0ee4224\"}"
+    }
+  ],
+  "scope": "collect_hot + heartbeat + start/finish sync + upsert only; no favorites and no media download"
+}

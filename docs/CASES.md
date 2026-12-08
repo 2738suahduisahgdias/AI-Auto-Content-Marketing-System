@@ -6,9 +6,9 @@
 
 ### 入口
 
-- 视频：`/demo/tasks/20261103-001`
-- 审核：`/demo/review`
-- 发布：`/demo/publish?kind=video&id=reviewitem_1db92b2b48ed43669083`
+- 视频：`/tasks/20261103-001`
+- 审核：`/review`
+- 发布：`/publish?kind=video&id=reviewitem_1db92b2b48ed43669083`
 
 ### 真实关联
 
@@ -51,8 +51,8 @@ ffprobe -v error -show_entries format=duration,size \
 
 ### 入口
 
-- 文章：`/demo/articles/item_bd6ad93f58e84fc9acea`
-- 发布：`/demo/publish?kind=article&id=item_bd6ad93f58e84fc9acea%3A0`
+- 文章：`/articles/item_bd6ad93f58e84fc9acea`
+- 发布：`/publish?kind=article&id=item_bd6ad93f58e84fc9acea%3A0`
 
 ### 真实关联
 

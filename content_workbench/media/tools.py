@@ -32,9 +32,7 @@ def openvoice_root(root: Path) -> Path:
     return Path(root) / "tools/OpenVoice"
 
 
-def local_python(
-    root: Path, key: str, development_name: str, workspace_name: str
-) -> Path:
+def local_python(root: Path, key: str, development_name: str, workspace_name: str) -> Path:
     configured = config(root).get(key)
     if configured:
         return Path(configured).absolute()
@@ -48,6 +46,10 @@ def local_python(
     project = PROJECT_ROOT / development_name / "bin/python"
     if project.is_file():
         return project
+    if key == "openvoice_python":
+        relocated = Path(root) / "tools/openvoice-venv/bin/python"
+        if relocated.is_file():
+            return relocated
     return Path(root) / "tools" / workspace_name / "bin/python"
 
 
@@ -77,9 +79,7 @@ def save(root: Path, values: dict) -> dict:
         path = Path(value).expanduser().absolute()
         if not key.endswith("python"):
             path = path.resolve()
-        if key.endswith("python") and (
-            not path.is_file() or not os.access(path, os.X_OK)
-        ):
+        if key.endswith("python") and (not path.is_file() or not os.access(path, os.X_OK)):
             raise DomainError("MEDIA_TOOLS_INVALID", "请选择可执行的 Python 文件", 422)
         if key.endswith("root") and not path.is_dir():
             raise DomainError("MEDIA_TOOLS_INVALID", "请选择 OpenVoice 模型目录", 422)

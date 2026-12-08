@@ -1,0 +1,44 @@
+{
+  "id": "2026-11-23-artist-evidence-library",
+  "date": "2026-11-23",
+  "title": "四位艺术家视觉图鉴与证据库导入",
+  "summary": "将 artist-style-evidence-v12.zip 导入映序视觉风格，形成四张艺术家风格卡和 158 条本地作品证据；新增与 Atlas 并列的艺术家分类及美术风格、年代、艺术家名字筛选。",
+  "changes": [
+    "新增安全 ZIP 导入模块，只读取 evidence-v12.json 和允许的图片格式，不执行包内 HTML 或代码，并校验路径和缺失文件。",
+    "导入 matsugoda / Gomatsu、PDOHK、Guillermo Arias、Simon Bailly 四位艺术家，每位形成一张风格卡，不将 158 条作品误作 158 种风格。",
+    "全部作品图片保存到 webapp/public/library/artists，目录、观察结论、证据边界、作品日期、来源和风格规则保存在本地 catalog.json。",
+    "视觉风格新增素材分类 Atlas／艺术家；艺术家视图提供美术风格、年代和艺术家名字三组 chips。",
+    "作品年代按记录归为 2020s（部分记录）或未标注，不虚构作者活跃年代。",
+    "艺术家详情展示档案范围、未覆盖项、观察结论、制作建议、风格规则和本地画廊；提示词由附件证据确定性整理，不调用 AI 补写作者事实。",
+    "Guillermo Arias 的配色、材质、光影和构图按规则领域映射，不再错误显示暂未整理。"
+  ],
+  "verification": [
+    "实际导入四位艺术家和 158 条作品记录，全部本地图片存在且非空，缺失数为 0。",
+    "艺术家与来源模型 15 项专项测试通过；全量 50 个前端测试文件、178 项测试通过。",
+    "Python 导入测试 2 项通过，Ruff format／check 通过，导入模块覆盖率为 82%。",
+    "生产构建、相关 ESLint 和 Impeccable 扫描通过，生产目录包含艺术家目录和真实作品图片。",
+    "真实桌面页面显示四张艺术家卡、美术风格／年代／艺术家名字筛选和 158 条证据计数。",
+    "Guillermo Arias 详情显示 76 条证据、指定锚点、历史组边界、六组风格规则和本地画廊。",
+    "390×844 移动视口筛选 chips 正常换行，无横向溢出。",
+    "既有视频项目后台任务测试出现一次时序失败，31 项单测复跑和再次全量均通过，未修改无关代码。"
+  ],
+  "unverified": [
+    "v12 明确是来源图像与分类初筛，不是完整风格定稿；未核实字段继续标为暂未整理。",
+    "部分作品年份、作者端来源和版权状态仍待核实，当前仅作视觉参考，不代表获得生成或复制授权。",
+    "未执行基于四位艺术家的真实视频生成，未覆盖安装版、未构建 DMG、未验证其他电脑。"
+  ],
+  "files": [
+    "content_workbench/media/artist_import.py",
+    "tests/test_artist_import.py",
+    "webapp/public/library/artists/",
+    "webapp/src/pages/materialLibraryData.ts",
+    "webapp/src/pages/librarySources.ts",
+    "webapp/src/pages/librarySources.test.ts",
+    "webapp/src/pages/MaterialLibrary.tsx",
+    "webapp/src/pages/MaterialLibraryOfficial.tsx",
+    "webapp/src/pages/MaterialLibrary.test.tsx",
+    "docs/iteration-review/",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ]
+}

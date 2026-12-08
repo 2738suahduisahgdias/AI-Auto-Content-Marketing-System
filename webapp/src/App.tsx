@@ -7,6 +7,7 @@ import { Busy } from "@/components/ui";
 const Today = lazy(() => import("@/pages/Today"));
 const Topics = lazy(() => import("@/pages/Topics"));
 const Articles = lazy(() => import("@/pages/Articles"));
+const MaterialLibrary = lazy(() => import("@/pages/MaterialLibrary"));
 const YingxuVideoWorkspace = lazy(() => import("./migration/YingxuVideoWorkspace"));
 const Tasks = lazy(() => import("@/pages/Tasks"));
 const VideoProjectHome = lazy(() => import("@/pages/videoProjects/VideoProjectHome"));
@@ -26,6 +27,8 @@ export default function App({migratedVideo=false}:{migratedVideo?:boolean}) {
   return <LicenseGate><AppShell><Suspense fallback={<Busy />}><Routes>
     <Route path="/" element={<Today />} />
     <Route path="/topics/:source" element={<Topics />} />
+    <Route path="/library" element={<Navigate to="/library/styles" replace />} />
+    <Route path="/library/:category" element={<MaterialLibrary />} />
     <Route path="/accounts/:view?" element={<Navigate to="/" replace />} />
     <Route path="/articles/:id?" element={<Articles />} />
     <Route path="/projects" element={<VideoProjectHome />} />

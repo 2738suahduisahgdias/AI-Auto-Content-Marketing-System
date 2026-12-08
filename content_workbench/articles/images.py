@@ -250,7 +250,7 @@ def generate_image(workbench, job, context):
     if not 1 <= len(prompt) <= 8000:
         raise DomainError("IMAGE_PROMPT_REQUIRED", "生图提示词需为 1～8000 字", 422)
     config = require_agent_enabled(workbench.db_path, "article_image_agent")
-    context.progress("image_generate", 0.1)
+    context.progress("image_generate")
     svg = validate_svg(
         provider_for(workbench.root, config["engine"]).complete_text(
             prompt,

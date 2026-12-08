@@ -32,6 +32,7 @@ subagents: []
 采集规则：
 - `collect_hot` 只读取平台真实热点、热门话题或热点灵感，记录排名、标题、真实热度和原链接。普通发现推荐、个人收藏和搜索广告不得冒充热点；找不到真实入口时返回 `HOT_STRUCTURE_CHANGED`。
 - `collect_favorites` 按输入 `collections` 的键和收藏夹名称逐项读取。每个作品的 `metadata.source_key` 必须是输入中对应的 `xhs_featured`、`xhs_competitor` 或 `xhs_high_praise`，同时保存 `collection_name`、`cover_url`、真实标题和原链接；不得混入其他收藏夹。
+- 读取收藏夹时先使用 `evaluate_script` 获取 `document.title`、`location.href`、前 6000 字可见文本及有限的作品锚点，不要先对整页执行 `take_snapshot`。只有小范围定位仍需语义信息时才补快照；不得连续重复整页快照。无法从有限 DOM 取得条目时返回具体结构错误，不把全页读取耗时当作采集中。
 - 小红书原链接如带 `xsec_token`，应原样保留供后续打开和下载；不得读取或导出 Cookie。
 - `collect_details_batch` 逐个打开真实作品页，在顶层 `results` 按输入顺序返回 `requested_url`、`canonical_url` 和 `details`。`details` 包含 `author_name`、`author_url`、`author_followers`、`like_count`、`comment_count`、`cover_url` 和 `media_kind`；`media_kind` 只能是 `video` 或 `image_set`。
 - 点赞和评论按对应按钮或语义读取；作者主页只用于补充作者名称和粉丝数。缺字段时留空并返回该作品的具体错误，不得从其他作品猜测。

@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-02-moozoriki-teacher-liu-variants",
+  "date": "2026-12-02",
+  "title": "Moozoriki 艺术家证据与刘老师猫高清系列",
+  "summary": "将 Moozoriki 原作者独立加入艺术家库，并用 CC0 照片绘制化方案重制刘老师猫经典版与四个动作版本。",
+  "changes": [
+    "新增 ART-05 Moozoriki 艺术家卡，包含 6 张公开视频研究帧、5 组观察、媒介与版权边界，以及非作者官方提示词。",
+    "艺术家目录升级为 5 组／164 条证据，缓存键升级为 artists-v2，避免旧缓存遮蔽新增作者。",
+    "刘老师猫提供经典、专注讲解、搜索探索、内容生成和发布分享五个版本，均为 2160×2700 WebP。",
+    "放弃几何矢量头像方案，改用 Ryan Schwark 的 CC0 猫咪照片进行暖灰绘制化、细金眼镜、少量额发与米白针织改造；原照片和许可保存在角色 sources 目录。",
+    "移除过时 SVG 与 SVG 源文件话术；原作者风格、映序原创角色和 CC0 照片底稿分别标注来源。"
+  ],
+  "verification": [
+    "全量 50 个前端测试文件、187 项测试通过；最新素材库与来源专项 24 项测试通过。",
+    "生产构建、相关 ESLint、角色绘制脚本 Ruff 与 Impeccable detect 通过。",
+    "真实页面验证艺术家名字筛选、Moozoriki 封面、6 条证据、完整画廊、观察与来源；数量显示 5 组／164 条。",
+    "真实页面验证刘老师猫经典版、四个版本入口、角色 v2、CC0 来源、提示词复制、派生视频和 390×844 移动布局。"
+  ],
+  "unverified": [
+    "角色视觉质量已按用户反馈多次重制，但最终审美接受仍由用户判断，不宣称达到 Moozoriki 原作水平。",
+    "Moozoriki 研究帧来自二手公开视频，单幅标题、年代与原始高清图未逐张核实；提示词不是作者官方提示词。",
+    "未覆盖安装版、其他电脑或 DMG，未执行公开发布。"
+  ],
+  "files": [
+    "webapp/public/library/artists/catalog.json",
+    "webapp/public/library/artists/ART-05/",
+    "webapp/public/library/derived/characters/teacher-liu-cat/",
+    "webapp/scripts/render-teacher-liu-photo-paint.py",
+    "webapp/src/pages/derivedLibraryData.ts",
+    "webapp/src/pages/librarySources.ts",
+    "webapp/src/pages/MaterialLibrary.tsx",
+    "webapp/src/pages/MaterialLibrary.test.tsx",
+    "webapp/src/pages/librarySources.test.ts",
+    "docs/iteration-review/",
+    "docs/FUNCTION_IDS.md",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ]
+}

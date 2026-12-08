@@ -58,7 +58,7 @@ def download_douyin_video(url, output, context, timeout=1800, script_path=None):
         )
     output = Path(output).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    context.progress("kimi_douyin_download", 0.08)
+    context.progress("kimi_douyin_download")
     with tempfile.TemporaryDirectory(prefix="douyin-kimi-download-") as directory:
         library = Path(directory).resolve()
         try:
@@ -129,6 +129,7 @@ def download_douyin_video(url, output, context, timeout=1800, script_path=None):
     audio_stream = next(
         (stream for stream in streams if stream.get("codec_type") == "audio"), None
     )
+    context.progress("kimi_douyin_download_completed")
     return {
         "path": str(output),
         "bytes": output.stat().st_size,

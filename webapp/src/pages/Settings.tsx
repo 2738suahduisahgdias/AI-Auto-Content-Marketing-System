@@ -12,6 +12,8 @@ import { Navigate, NavLink, useParams } from "react-router-dom";
 import { useApp } from "@/AppContext";
 import { Badge, Button, Card, Empty, ErrorBox, Field, Input, PageHeader, Textarea, Busy } from "@/components/ui";
 import { api, errorText, jsonOptions } from "@/lib/api";
+import { jobError, waitForJob } from "@/lib/backgroundJobs";
+import type { Job } from "@/lib/types";
 import "./Settings.css";
 
 const engineLabel=(value:string)=>({system:"跟随系统默认",model_api:"模型 API",codex_cli:"Codex CLI · 本机登录",kimi_cli:"Kimi CLI · 本机登录",playwright:"浏览器自动化",macos_say:"macOS 系统语音",openvoice:"OpenVoice 本地音色",remotion:"Remotion 本地渲染"} as Record<string,string>)[value]||value;
@@ -262,6 +264,7 @@ export default function Settings() {
   const [configError, setConfigError] = useState("");
   const [activeTest, setActiveTest] = useState<TestId | null>(null);
   const [testErrors, setTestErrors] = useState<Partial<Record<TestId, string>>>({});
+  const [testJobs, setTestJobs] = useState<Partial<Record<TestId, Job>>>({});
   const [refreshing, setRefreshing] = useState(false);
   const selectedId = definitions[selected] ? selected : entries[0]?.[0] || "";
   const definition = definitions[selectedId];
@@ -336,7 +339,12 @@ export default function Settings() {
     setActiveTest(id);
     setTestErrors(current => { const next = { ...current }; delete next[id]; return next; });
     try {
-      await api(tests[id].path, jsonOptions("POST"));
+      const result = await api(tests[id].path, jsonOptions("POST"));
+      if (result.id && result.kind?.startsWith("media.test.")) {
+        setTestJobs(current => ({ ...current, [id]: result }));
+        const final = await waitForJob(result.id, job => setTestJobs(current => ({ ...current, [id]: job })));
+        if (final.status !== "succeeded") throw new Error(jobError(final));
+      }
       await refresh();
       notify(tests[id].success);
     } catch (error) {
@@ -355,13 +363,20 @@ export default function Settings() {
     try { await refresh(); } finally { setRefreshing(false); }
   }
 
-  const connectionProps = (id: TestId) => ({
-    testing: activeTest === id,
-    blocked: activeTest !== null && activeTest !== id,
-    testError: testErrors[id],
-    progress: tests[id].progress,
-    onTest: () => { void runTest(id); },
-  });
+  const connectionProps = (id: TestId) => {
+    const job = testJobs[id];
+    const numeric = activeTest === id && job && (
+      (id === "remotion" && job.stage === "remotion_render")
+      || (id === "whisperx" && ["model_loading", "model_ready", "transcribing", "writing"].includes(job.stage))
+    );
+    return {
+      testing: activeTest === id,
+      blocked: activeTest !== null && activeTest !== id,
+      testError: testErrors[id],
+      progress: activeTest === id && job ? `${job.stage}${numeric ? ` · 真实进度 ${Math.round((job.progress || 0) * 100)}%` : " · 不估算百分比"}` : tests[id].progress,
+      onTest: () => { void runTest(id); },
+    };
+  };
 
   if (!section || !(section in settingPages)) return <Navigate to="/settings/agents" replace />;
 

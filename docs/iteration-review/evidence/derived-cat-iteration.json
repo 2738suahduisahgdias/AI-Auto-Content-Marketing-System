@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-02-derived-cat-library",
+  "date": "2026-12-02",
+  "title": "绒感日常猫、刘老师猫与十条派生动作入库",
+  "summary": "将原创视觉风格、刘量个人角色指纹和十条本地动作候选接入现有素材库，保留官方来源边界并提供真实图鉴与 MP4 预览。",
+  "changes": [
+    "视觉风格新增自定义原创分类与绒感日常猫主卡，包含真实图鉴、完整视觉字段、中英文提示词和研究参考边界，不标为 Moozoriki 官方风格。",
+    "个人指纹新增刘老师猫角色卡，只保留黑色蓬松额发、细金圆眼镜、米白针织毛衣、温和专注表情和产品酒红行动点缀；禁止人脸、人类皮肤和手掌。",
+    "动效白模新增呼吸、眨眼、耳尖、尾巴、搜索、克隆、生成、发布、关注和 666 评论氛围十条映序派生候选，每条具有独立封面、MP4、运动骨架、参数和可替换皮肤。",
+    "原创资产按 styles/soft-everyday-cats 与 characters/teacher-liu-cat 分目录保存，包含 manifest、prompt、来源与原创边界、portrait.svg 和 motions/manifest.json。",
+    "本地派生视频复用 SourcePreview 独立播放器，候选与官方 Motion Prompt 分开；筛选选项随来源收窄，个人指纹与混搭旧流程保持可用。"
+  ],
+  "verification": [
+    "十条 MP4 全部为 H.264、720×420、12fps、4 秒，FFmpeg 全部解码通过；风格图鉴与动作封面已实际读取检查。",
+    "素材库专项 17 项测试通过；全量 50 个前端测试文件、185 项测试通过。",
+    "生产构建、相关 ESLint、Python 资产脚本 Ruff format/check 与 Impeccable detect 均通过。",
+    "真实桌面页面已验证自定义原创筛选、绒感日常猫真实图鉴、完整字段、原始来源与本地素材数量；截图和结构化记录已保存。"
+  ],
+  "unverified": [
+    "后台验收浏览器触发 clipboardWrite 权限，需本人处理后继续验证提示词复制、刘老师猫、动作播放和移动端；这些项目不记为真实页面已通过。",
+    "手动编辑、AI 提取和混搭结果的持久化仍未接入；十条动作目前为派生候选，不是已确认白模。",
+    "未覆盖安装版、其他电脑或 DMG，未执行公开发布。"
+  ],
+  "files": [
+    "webapp/src/pages/derivedLibraryData.ts",
+    "webapp/src/pages/MaterialLibrary.tsx",
+    "webapp/src/pages/MaterialLibrary.test.tsx",
+    "webapp/src/pages/materialLibraryData.ts",
+    "webapp/scripts/render-derived-cat-assets.py",
+    "webapp/public/library/derived/",
+    "docs/iteration-review/evidence/derived-cat-library-record.json",
+    "docs/iteration-review/evidence/derived-cat-style-library.png",
+    "docs/iteration-review/",
+    "docs/FUNCTION_IDS.md",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ]
+}

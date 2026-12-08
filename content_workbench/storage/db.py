@@ -2,6 +2,7 @@ import hashlib
 import json
 import os
 import sqlite3
+import time
 import uuid
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -48,16 +49,28 @@ def file_hash(path):
 
 def connect(path=None, readonly=False):
     target = Path(path or DB_PATH).expanduser().resolve()
-    if readonly:
-        conn = sqlite3.connect("file:{}?mode=ro".format(target.as_posix()), uri=True, timeout=15)
-    else:
-        conn = sqlite3.connect(str(target), timeout=15)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys=ON")
-    conn.execute("PRAGMA busy_timeout=15000")
-    if not readonly:
-        conn.execute("PRAGMA journal_mode=WAL")
-    return conn
+    for attempt in range(2):
+        conn = None
+        try:
+            if readonly:
+                conn = sqlite3.connect("file:{}?mode=ro".format(target.as_posix()), uri=True, timeout=15)
+            else:
+                conn = sqlite3.connect(str(target), timeout=15)
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA foreign_keys=ON")
+            conn.execute("PRAGMA busy_timeout=15000")
+            if not readonly:
+                conn.execute("PRAGMA journal_mode=WAL")
+            return conn
+        except sqlite3.OperationalError as error:
+            if conn is not None:
+                try:
+                    conn.close()
+                except sqlite3.Error:
+                    pass
+            if attempt or "unable to open database file" not in str(error):
+                raise
+            time.sleep(0.05)
 
 
 @contextmanager

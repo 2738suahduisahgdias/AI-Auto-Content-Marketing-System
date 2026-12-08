@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-02-derived-cat-library",
+  "entry": "http://127.0.0.1:5173/demo/library/styles",
+  "assets": {
+    "root": "webapp/public/library/derived",
+    "style": "styles/soft-everyday-cats",
+    "character": "characters/teacher-liu-cat",
+    "motionCount": 10,
+    "motionSlugs": ["breathing", "blink", "ear-flick", "tail-sway", "search", "clone", "generate", "publish", "follow", "comment-666"],
+    "videoCodec": "h264",
+    "width": 720,
+    "height": 420,
+    "fps": 12,
+    "durationSeconds": 4,
+    "allFilesPresent": true,
+    "allVideosDecoded": true
+  },
+  "sourceBoundaries": {
+    "styleSource": "映序原创",
+    "researchReference": "Moozoriki 公开作品与见乔视频",
+    "officialArtistStyle": false,
+    "officialMotionPrompt": false,
+    "motionStatus": "candidate",
+    "humanFaceSkinOrHands": false
+  },
+  "verification": {
+    "targetedTests": "17/17 passed",
+    "fullTestsBeforeFinalFilterOptionTest": "50 files, 184/184 passed",
+    "productionBuild": "passed",
+    "eslint": "passed",
+    "ruff": "passed",
+    "impeccable": "no findings",
+    "realDesktopStyle": "自定义原创筛选、真实图鉴、完整字段、来源边界与本地素材数量通过",
+    "screenshot": "derived-cat-style-library.png"
+  },
+  "pending": [
+    "后台浏览器触发 clipboardWrite 权限，需本人选择后验证复制提示词并继续角色、动效和移动端真实页面验收",
+    "安装版、其他电脑和 DMG 未验证"
+  ]
+}

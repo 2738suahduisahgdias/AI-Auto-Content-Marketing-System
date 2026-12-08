@@ -9,6 +9,7 @@ __pycache__/
 
 .venv*/
 vendor/
+/tools/
 node_modules/
 remotion-app/node_modules/
 remotion-app/dist/
@@ -65,3 +66,12 @@ customers.sqlite3*
 # Machine-specific media paths and platform connection settings.
 config/media-tools.json
 config/wechat-client.json
+
+# Build outputs and local/generated media (regenerable, keep the repo lean).
+/build/
+/web/react-dist/library/
+/webapp/.lieflat-lens-migration-backup/
+/webapp/public/library/engineering/
+/webapp/public/library/motion-prompt/
+/remotion-app/generated/
+/runtime/

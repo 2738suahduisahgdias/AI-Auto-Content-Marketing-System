@@ -1,0 +1,61 @@
+{
+  "id": "2026-12-04-engineering-catalog-compact-grid",
+  "date": "2026-12-04",
+  "title": "工程模板目录纠错与紧凑卡片",
+  "summary": "修复工程模板去重、缺失规格、HTML 实体、多用途和预览状态，目录修正为 232 条；改为桌面四列、宽屏五列的 16:9 小图卡片，提高浏览效率。",
+  "entry": "http://127.0.0.1:8847/demo/library/engineering",
+  "changes": [
+    "工程目录补齐 sourceType=engineering，缓存升级为 engineering-v2，231 条 MotionGit 去重后 228 条，与 4 张策划卡合计 232 条。",
+    "缺失尺寸和帧率显示官方未标注，不再输出 0×0／0fps；HTML 实体名称正确解码。",
+    "usageGroups 保留全部官方用途，筛选不再只取第一个分类。",
+    "媒体筛选区分有本地预览和无本地预览，当前分别为 41 条和 191 条；未下载预览明确标识。",
+    "工程卡片采用桌面四列、宽屏五列、中屏三列、移动端单列，16:9 小图和精简内容区，详情保留完整字段。"
+  ],
+  "verification": [
+    "工程专项 8 项测试、素材库／导航／来源相关 39 项测试、TypeScript、Impeccable detect 均通过。",
+    "全量前端回归 194/196；两项分镜测试失败后单独复跑通过，未写成当次全量全绿；生产构建单独通过。",
+    "真实页面为 232 条，有预览 41 条、无预览 191 条；September 和火候的错误字段已修复。",
+    "真实桌面四列小图、移动端无横向溢出；非策划卡官方 MP4 已实际打开。"
+  ],
+  "unverified": [
+    "191 条未下载本地预览的模板未批量下载或伪造媒体。",
+    "参数化生产渲染、AI 提取和手动编辑持久化未接入；安装版、其他电脑和 DMG 未验证，未公开发布。",
+    "全量运行中的两项分镜失败为素材库外的环境波动，单独复跑通过，未修改视频项目代码。"
+  ],
+  "files": [
+    "webapp/src/pages/librarySources.ts",
+    "webapp/src/pages/librarySources.test.ts",
+    "webapp/src/pages/materialLibraryData.ts",
+    "webapp/src/pages/MaterialLibrary.tsx",
+    "webapp/src/pages/MaterialLibrary.css",
+    "webapp/src/pages/MaterialLibrary.test.tsx",
+    "docs/iteration-review/evidence/engineering-compact-grid.png",
+    "docs/iteration-review/evidence/engineering-compact-mobile.png",
+    "docs/iteration-review/evidence/engineering-catalog-compact-grid-record.json",
+    "docs/iteration-review/iterations/2026-12-04-engineering-catalog-compact-grid.md",
+    "docs/FUNCTION_IDS.md",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ],
+  "counts": {
+    "motionGitCatalog": 231,
+    "catalogAfterCuratedDedup": 228,
+    "curatedCards": 4,
+    "engineeringTotal": 232,
+    "withLocalPreview": 41,
+    "withoutLocalPreview": 191
+  },
+  "checks": {
+    "engineeringTests": "8/8 passed",
+    "relatedTests": "39/39 passed",
+    "fullTests": "194/196 passed; two unrelated storyboard tests passed on isolated rerun",
+    "typeScript": "passed",
+    "productionBuild": "passed",
+    "impeccable": "no findings",
+    "realBrowser": "桌面四列、移动端、错误条目与目录 MP4 均通过"
+  },
+  "screenshots": [
+    "engineering-compact-grid.png",
+    "engineering-compact-mobile.png"
+  ]
+}

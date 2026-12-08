@@ -1,0 +1,4693 @@
+[
+  {
+    "id": "artist-art-01",
+    "category": "styles",
+    "name": "纸感日常 · 简线小剧场",
+    "summary": "日常人物与猫 · 简化轮廓研究档案 · 33 条作品证据",
+    "fields": {
+      "styleCategory": "艺术家 · 纸感日常 · 简线小剧场",
+      "visualFeatures": "日常组人物以简化头身、短线/点状五官和少量衣纹组织；脸部信息密度低。\n室内图中门窗、床、容器以清楚轮廓和大色块简化，局部纹理仍保留；不是只有背景换色。",
+      "palette": "暂未整理",
+      "typography": "暂未整理",
+      "texture": "暂未整理",
+      "lighting": "暂未整理",
+      "composition": "室内图中门窗、床、容器以清楚轮廓和大色块简化，局部纹理仍保留；不是只有背景换色。",
+      "usage": "原创分镜与视觉参考（映序整理）"
+    },
+    "prompt": "基于 matsugoda / Gomatsu 的附件证据进行原创视觉整理，不复制单张原作。参考风格：纸感日常 · 简线小剧场。\n先读取所选证据图，再组织人物、背景、道具和构图。\n- 人物造型: 日常组人物以简化头身、短线/点状五官和少量衣纹组织；脸部信息密度低。\n- 场景与道具: 室内图中门窗、床、容器以清楚轮廓和大色块简化，局部纹理仍保留；不是只有背景换色。\n证据边界：\n- 年龄、性别与侧脸规则仍缺少明确样本；猫系列不能补足成人脸型。\n- 没有明确花瓶样本；容器、浴桶与花瓶分开。",
+    "source": "matsugoda / Gomatsu · artist-style-evidence-v12 · 本地证据",
+    "sourceUrl": "https://www.sohu.com/a/783118004_121124793",
+    "sourceCategory": "艺术家",
+    "sourceType": "artist",
+    "remoteId": "ART-01",
+    "artistName": "matsugoda / Gomatsu",
+    "artistStyle": "纸感日常 · 简线小剧场",
+    "decade": "2020s（部分记录）",
+    "imageUrl": "/library/artists/ART-01/images/GM-01.jpg",
+    "mediaKind": "image",
+    "pattern": "paper",
+    "artistEvidence": {
+      "version": "12.0",
+      "scope": "四位艺术家的来源图像与分类初筛；不是完整风格定稿",
+      "archiveName": "日常人物与猫 · 简化轮廓研究档案",
+      "gaps": "老人、明确成年男性/女性对照、正侧背一致设定、花瓶、金属与玻璃的画法。",
+      "records": [
+        {
+          "artist": "ART-01",
+          "id": "GC-01",
+          "image_url": "https://m.itsnicethat.com/original_images/10_IaH7MhP.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of two stylised cats on a blue background. Hand-drawn text reads “The Cats of Taiwan” and “Gomatsu”.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-01.jpg",
+          "sha256": "927003239f2dbfca2cf7314f8603bcc03a949ea4204cc29822245c57a8e79622",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-01.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-02",
+          "image_url": "https://m.itsnicethat.com/original_images/10_IaH7MhP.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of two stylised cats on a blue background. Hand-drawn text reads “The Cats of Taiwan” and “Gomatsu”.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-02.jpg",
+          "sha256": "927003239f2dbfca2cf7314f8603bcc03a949ea4204cc29822245c57a8e79622",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "与 GC-01 为同一封面画面，响应式/页面重复展示；不计独立图像。",
+          "status": "重复记录",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "duplicate_of": "GC-01",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-02.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-03",
+          "image_url": "https://m.itsnicethat.com/original_images/10_IaH7MhP.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of two stylised cats on a blue background. Hand-drawn text reads “The Cats of Taiwan” and “Gomatsu”.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-03.jpg",
+          "sha256": "927003239f2dbfca2cf7314f8603bcc03a949ea4204cc29822245c57a8e79622",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "与 GC-01 为同一封面画面，响应式/页面重复展示；不计独立图像。",
+          "status": "重复记录",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "duplicate_of": "GC-01",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-03.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-04",
+          "image_url": "https://m.itsnicethat.com/original_images/4_8YRCJff.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a grey and white cat against a bright yellow background. Above the cat, handwritten Korean text reads “노호유” followed by a heart symbol.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-04.jpg",
+          "sha256": "1302f9d02ef8bc23bccefb2192e8799cf0f45892e9a84c936b97904d39a9e821",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-04.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-05",
+          "image_url": "https://m.itsnicethat.com/original_images/7_LGTRGRE.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a round, grey and white cat with a grumpy expression. Above the cat, the word “BAO” is written in simple black lettering against a tan background.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-05.jpg",
+          "sha256": "275709fe498b6d1cad3ae4fa95b8c6b0f7c709d5316bb369f783fafc8ec207d5",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-05.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-06",
+          "image_url": "https://m.itsnicethat.com/original_images/3_sCPwwDx.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a round, grey and white cat with a grumpy expression. Above the cat, the word “BROWN” is written in black, hand-drawn capitals.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-06.jpg",
+          "sha256": "f36db680883a7b9e32289dc9aa98f4789a5a5d62fd707be74111a1c78ae7967e",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-06.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-07",
+          "image_url": "https://m.itsnicethat.com/original_images/121.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a fluffy ginger and white cat sitting against a green background. Above the cat are two Korean characters and a hand-drawn heart.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-07.jpg",
+          "sha256": "f035419e2bed70c7f86b88c5123c985be49df307ae622052d01be309610065e3",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-07.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-08",
+          "image_url": "https://m.itsnicethat.com/original_images/17_fy9wV7A.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a grumpy-looking grey and white striped cat against a bright yellow background. To the left of the cat are two Korean characters and a small heart.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-08.jpg",
+          "sha256": "cd234fcceb650dcc585def03e87c65654dfaa2c2c892de60fd08fbc29227c233",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-08.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-09",
+          "image_url": "https://m.itsnicethat.com/original_images/11_0sp6axU.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a round, orange tabby cat sitting on a blue cushion against a green background. Hand-drawn text above the cat reads “HULU”.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-09.jpg",
+          "sha256": "bb7a69a1b5cc507da71500ebbc37ed0d9e32bb450e05324c33b52790eedd8d23",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-09.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-10",
+          "image_url": "https://m.itsnicethat.com/original_images/6_Uz6d0YW.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a grey tabby cat with large, wide eyes against a green background. Hand-drawn text above the cat reads “Tanchi” followed by a small heart.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-10.jpg",
+          "sha256": "f3fe900c5bf49070a46064f134849cad1edf479d746658e9dd3535948dc4e095",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-10.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-11",
+          "image_url": "https://m.itsnicethat.com/original_images/111.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a wide-eyed tabby cat sitting against a green background. To the left, the word “Bo Bo” is handwritten in black, accompanied by a small heart.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-11.jpg",
+          "sha256": "2c9f3ba31e4af438826fb818c390ad123ef2d7417f00dfed0292a4d7b063d11e",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-11.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-12",
+          "image_url": "https://m.itsnicethat.com/original_images/31_1kM9o1o.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of a white and tan cat stretching its body against a green background. Hand-drawn text to the left reads “CHA CHA”.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-12.jpg",
+          "sha256": "e5a1eac5fb4abdbaa71e9b9ddea53cc5592d2ed01c3924ff0de122105f8345fe",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-12.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-13",
+          "image_url": "https://m.itsnicethat.com/original_images/19_fFzYI6j.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of two stylised cat heads against a green background. A brown tabby cat sits above a black cat, with the yellow text “B & Z” written between them.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-13.jpg",
+          "sha256": "175ef76cd2c393d2e23fd634e9d20b2b0ebc375253a07837438666097b604d5c",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-13.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-14",
+          "image_url": "https://m.itsnicethat.com/original_images/13_2cat.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of two ginger cats on a green background. Hand-drawn text reads “Ben” and “Mimi” beside the cats, with small musical notes floating around them.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-14.jpg",
+          "sha256": "c519d98e79bc95cdec863847ec94a885486e1fd36b0c90c66ec827365558595d",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-14.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GC-15",
+          "image_url": "https://m.itsnicethat.com/original_images/12_4waFGBC.jpg?class=w1080",
+          "source_page": "https://www.itsnicethat.com/articles/gomatsu-the-cats-of-taiwan-illustration-project-120126",
+          "title": "The Cats of Taiwan / An illustration of two round, stylised cats on a green background. The top cat is white with orange and brown patches and is labelled “Pan Pan”. The bottom cat is brown and white and is labelled “Ha Na”.",
+          "source_level": "B 作者采访配图",
+          "kind": "artwork",
+          "work_date": "2025（页面图注）",
+          "original_size": [
+            1080,
+            1422
+          ],
+          "path": "images/GC-15.jpg",
+          "sha256": "6f177e34712b755b8e8574786ec9197fdba24deb872f1a4c087f48fcc1ea8d1d",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "猫",
+            "平面背景",
+            "手写字"
+          ],
+          "note": "猫主题系列；不能直接作为老人或成人脸型的依据。",
+          "status": "研究样本",
+          "series": "The Cats of Taiwan（配图署年2025）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GC-15.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-01",
+          "image_url": "https://q0.itc.cn/q_70/images03/20240601/b9a3026a1ae04de48f2c62e1e84ecb2d.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            1080,
+            1080
+          ],
+          "path": "images/GM-01.jpg",
+          "sha256": "7dfe1aad2e8e50f4805b4bc1948c548e57ff458895c6babceca439f4c53cb266",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "跑动",
+            "猫",
+            "儿童化比例"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-01.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-02",
+          "image_url": "https://q4.itc.cn/q_70/images03/20240601/27fc1d227aa0432caa1865735b116405.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            640,
+            640
+          ],
+          "path": "images/GM-02.jpg",
+          "sha256": "1819278535c5bcb52b5234e4eeb452ff207eacec4e38e7aa09efaff9ec445bcf",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "局部身体",
+            "衣物",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-02.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-03",
+          "image_url": "https://q2.itc.cn/q_70/images03/20240601/15a271671de34719ae29bcd853273ba6.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-03.jpg",
+          "sha256": "f1c883b4695e965125686add5962db85613fdb3bc546ea97d980b46809bef673",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "窗户",
+            "桌子",
+            "盘子",
+            "容器",
+            "植物",
+            "室内",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "猫以剪影贴在窗台，人物缺席。",
+            "背景": "窗框按正视矩形组织；窗外云朵边缘比室内结构更圆。",
+            "道具": "低桌是橙色椭圆与细脚，桌面小物用轮廓分开。"
+          },
+          "imageUrl": "/library/artists/ART-01/images/GM-03.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-04",
+          "image_url": "https://q2.itc.cn/q_70/images03/20240601/b717f8e30adc4609b13a9472ea2e53ca.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-04.jpg",
+          "sha256": "9abb72a22c1d27a13f2a0450ba4630a84c46be38d2f910a4663670f9ae8bff73",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "站姿",
+            "帽子",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-04.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-05",
+          "image_url": "https://q9.itc.cn/q_70/images03/20240601/d500d78d3b814035bd4b35369b83723a.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-05.jpg",
+          "sha256": "1815cfb6ec71702853910d6837dcea094e26300c317c9e9fda2144c1ad9a3346",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "蹲姿",
+            "衣物",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-05.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-06",
+          "image_url": "https://q4.itc.cn/q_70/images03/20240601/095114997eae4974bdbe2da6553eeac0.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-06.jpg",
+          "sha256": "30d9d107236b8da7cdb6162d9d1f96eec46b99fd618ef717fa7d8b9b6d9af427",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "床",
+            "灯具",
+            "椅凳",
+            "书",
+            "鞋",
+            "室内",
+            "织物"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "人物大部分被被子遮住，头部与衣物只露少量。",
+            "背景": "床的斜向布置和地板线建立纵深，窗与墙画交代室内。",
+            "道具": "台灯保留伞形灯罩；床品用格纹与床架区分，书本保留叠放关系。"
+          },
+          "imageUrl": "/library/artists/ART-01/images/GM-06.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-07",
+          "image_url": "https://q3.itc.cn/q_70/images03/20240601/ffed4ad7d57c49d0b026f33793daac4a.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-07.jpg",
+          "sha256": "d10572de7e527c1e759e3aed52a1bb6421ef89e5d8e4574a3d250efe1d0cffd2",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "柜门",
+            "容器",
+            "猫",
+            "室内"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-07.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-08",
+          "image_url": "https://q8.itc.cn/q_70/images03/20240601/1044c8ecfc6843ffbabcc5b9d2ef2193.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-08.jpg",
+          "sha256": "442f7ede09c63aee51de57d36d9089327beec51017b8f62d685a0e02a14e7f87",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "游泳",
+            "自然场景"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-08.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-09",
+          "image_url": "https://q6.itc.cn/q_70/images03/20240601/6748b7466b0f46f5a01c5c245d160f9a.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            761
+          ],
+          "path": "images/GM-09.jpg",
+          "sha256": "41aad2dc5405c8993a29d8d10ad69332ee99e99b29f051f2c1a766e607fe8747",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "椅凳",
+            "站姿",
+            "拉伸",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "站立人物的手臂举高，猫的身体拉长形成主要动作。",
+            "背景": "大面积空白使拉伸剪影可读，地面用一条线定位。",
+            "道具": "凳面与细脚有明确连接；脚落在凳面上。"
+          },
+          "imageUrl": "/library/artists/ART-01/images/GM-09.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-10",
+          "image_url": "https://q0.itc.cn/q_70/images03/20240601/7b9ff91b11604926a40fa6a1707b091a.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-10.jpg",
+          "sha256": "4cc929be0df8ec6baa2ff392c07a2dcc0189c0f421507bc0934b3601c26787b7",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "花草",
+            "漂浮",
+            "自然场景"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-10.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-11",
+          "image_url": "https://q0.itc.cn/q_70/images03/20240601/0987887201df40fc910f1355f0a5ef39.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            1080,
+            1074
+          ],
+          "path": "images/GM-11.jpg",
+          "sha256": "78885c0fa0ddab4930f6a84f37116e14906af39606de54e25154ea068ebdf323",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "浴桶",
+            "容器",
+            "猫",
+            "室内"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-11.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-12",
+          "image_url": "https://q2.itc.cn/q_70/images03/20240601/7ddcb9ecee3f4748a74a1296b80a115d.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-12.jpg",
+          "sha256": "e15df97e95ff0d5c61e6c46b6aa64f1df62f39d0db0227a1535769fe74fad8c8",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "窗户",
+            "衣物",
+            "室内",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-12.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-13",
+          "image_url": "https://q1.itc.cn/q_70/images03/20240601/0b63391d89b9450ab0844f049e71cbb5.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-13.jpg",
+          "sha256": "0937b206e4f2ff37a93ac2784508bff00d0e473b223e715dbb3e5e6b2e8b5528",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "树木",
+            "猫",
+            "自然场景"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-13.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-14",
+          "image_url": "https://q4.itc.cn/q_70/images03/20240601/ff9970e463814dd3b008f09f6b0c27da.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-14.jpg",
+          "sha256": "ef020684bc611218af9e8ba58cf52a003b450cf3aba436af5dfe746dc7edbbc4",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "猫",
+            "山丘",
+            "自然场景"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-14.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-15",
+          "image_url": "https://q0.itc.cn/q_70/images03/20240601/2b093108baf84b8eae4ab0f6c278441d.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-15.jpg",
+          "sha256": "edaea70429f2ecd66b08462f27b8811e7e758b8bc2375eaa8d3fa0d3637be6db",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "躺姿",
+            "织物",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-15.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-16",
+          "image_url": "https://q1.itc.cn/q_70/images03/20240601/8c6062684c314675987b53b27d54d0db.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-16.jpg",
+          "sha256": "4eb18348635675017d4afc8609ac12740cc27b4571a4ce0e2d0948793da655a5",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "门",
+            "地板",
+            "室内",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-16.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-17",
+          "image_url": "https://q6.itc.cn/q_70/images03/20240601/3868081f8a1148fb8c3771502fd9de04.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            690,
+            690
+          ],
+          "path": "images/GM-17.jpg",
+          "sha256": "29bb92c0034b35a47e3eade03be8a0ea03b8005007dcf694cf42997f9248557c",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "山丘",
+            "箱子",
+            "自然场景",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-17.jpg"
+        },
+        {
+          "artist": "ART-01",
+          "id": "GM-18",
+          "image_url": "https://q2.itc.cn/q_70/images03/20240601/117bf04c489d44fb9ef9997ed33a7f01.jpeg",
+          "source_page": "https://www.sohu.com/a/783118004_121124793",
+          "title": "署名转载配图",
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            700,
+            698
+          ],
+          "path": "images/GM-18.jpg",
+          "sha256": "33e4e75abffc81c75237e580a8c52c3535b9c0483ae4a32d6fba4b5908bdd469",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "躺姿",
+            "床",
+            "织物",
+            "猫"
+          ],
+          "note": "转载页未给出单幅标题与创作年份；人物简化，不能据发型判定年龄或性别。",
+          "status": "研究样本",
+          "series": "日常人物与猫（系列名未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-01/images/GM-18.jpg"
+        }
+      ],
+      "observations": [
+        {
+          "artist": "ART-01",
+          "dimension": "人物造型",
+          "claim": "日常组人物以简化头身、短线/点状五官和少量衣纹组织；脸部信息密度低。",
+          "evidence": [
+            "GM-01",
+            "GM-04",
+            "GM-05",
+            "GM-18"
+          ],
+          "boundary": "年龄、性别与侧脸规则仍缺少明确样本；猫系列不能补足成人脸型。",
+          "animation": "建议先锁定头部轮廓和五官相对位置，再制作少量表情替换；不要自动补出写实眼窝、鼻梁或逐指手部。"
+        },
+        {
+          "artist": "ART-01",
+          "dimension": "场景与道具",
+          "claim": "室内图中门窗、床、容器以清楚轮廓和大色块简化，局部纹理仍保留；不是只有背景换色。",
+          "evidence": [
+            "GM-03",
+            "GM-06",
+            "GM-07",
+            "GM-16"
+          ],
+          "boundary": "没有明确花瓶样本；容器、浴桶与花瓶分开。",
+          "animation": "背景和可动道具应保留相同线条粗细关系、结构简化程度与纹理尺度。"
+        }
+      ],
+      "crops": [],
+      "profile": {}
+    }
+  },
+  {
+    "id": "artist-art-02",
+    "category": "styles",
+    "name": "油彩童梦 · 装饰花园",
+    "summary": "数字插画 / 原作绘画 · 双分组研究档案 · 27 条作品证据",
+    "fields": {
+      "styleCategory": "艺术家 · 油彩童梦 · 装饰花园",
+      "visualFeatures": "展示资料的数字插画组出现圆脸、突出耳朵、红颊与可见眼白的眼睛；有细线轮廓和不完全均匀的着色。\n资料后段标为原作绘画，花草与人物更常以密集色块组织；与前段留白数字插画存在明显差别。",
+      "palette": "暂未整理",
+      "typography": "暂未整理",
+      "texture": "资料后段标为原作绘画，花草与人物更常以密集色块组织；与前段留白数字插画存在明显差别。",
+      "lighting": "暂未整理",
+      "composition": "暂未整理",
+      "usage": "原创分镜与视觉参考（映序整理）"
+    },
+    "prompt": "基于 PDOHK 的附件证据进行原创视觉整理，不复制单张原作。参考风格：油彩童梦 · 装饰花园。\n先读取所选证据图，再组织人物、背景、道具和构图。\n- 数字插画人物: 展示资料的数字插画组出现圆脸、突出耳朵、红颊与可见眼白的眼睛；有细线轮廓和不完全均匀的着色。\n- 媒介分组: 资料后段标为原作绘画，花草与人物更常以密集色块组织；与前段留白数字插画存在明显差别。\n证据边界：\n- 这是数字插画组的描述，不能直接套到原作绘画组；儿童化比例不等于已确认真实年龄。\n- 展示资料中的名称和媒材仍需逐幅原作页核实；不能把视觉颗粒直接认作真实油画笔触。",
+    "source": "PDOHK · artist-style-evidence-v12 · 本地证据",
+    "sourceUrl": "https://www.mutualart.com/Artwork/Happy-Cheeks--Home/E7940901594F56F200BEB4CF227A5384",
+    "sourceCategory": "艺术家",
+    "sourceType": "artist",
+    "remoteId": "ART-02",
+    "artistName": "PDOHK",
+    "artistStyle": "油彩童梦 · 装饰花园",
+    "decade": "2020s（部分记录）",
+    "imageUrl": "/library/artists/ART-02/images/PD-work-01.jpg",
+    "mediaKind": "image",
+    "pattern": "paper",
+    "artistEvidence": {
+      "version": "12.0",
+      "scope": "四位艺术家的来源图像与分类初筛；不是完整风格定稿",
+      "archiveName": "数字插画 / 原作绘画 · 双分组研究档案",
+      "gaps": "成人与老人、同角色多角度、独立原作高清页、逐幅媒材、真实玻璃/金属物件。",
+      "records": [
+        {
+          "artist": "ART-02",
+          "id": "PD-00",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/0.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 1 页（文件索引 0）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-00.jpg",
+          "sha256": "3f5556273ad568854f77a52daa8fe850561681ee5955931c861fa6c497b42e57",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "用于来源与分组核对；封面存在重复角色，不计独立作品。",
+          "status": "目录/封面",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-00.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-01",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/1.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 2 页（文件索引 1）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-01.jpg",
+          "sha256": "485983144456b149f46bb8ac8cabf7577aa50e404c62b0b0d50c3f692b2eb52d",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "用于来源与分组核对；封面存在重复角色，不计独立作品。",
+          "status": "目录/封面",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-01.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-02",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/2.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 3 页（文件索引 2）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-02.jpg",
+          "sha256": "7e5fa82c5d8cf6210f9530159482da294918ede1a5feb233472fda08d29bd9ef",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "站姿",
+            "动物",
+            "帽子",
+            "衣物"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-02.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-03",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/3.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 4 页（文件索引 3）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-03.jpg",
+          "sha256": "42423e32cd9c553358c3925fc3bdfc503a78d41606595c0e60594ae6c3bcd03c",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "站姿",
+            "动物",
+            "花草"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-03.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-04",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/4.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 5 页（文件索引 4）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-04.jpg",
+          "sha256": "6ac5647ac2205aacfd21998a7f5356744c2042cf7f0ccca6ed1c85eeac548321",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "表情",
+            "动物",
+            "容器"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-04.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-05",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/5.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 6 页（文件索引 5）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-05.jpg",
+          "sha256": "d73213a31b8f55cf5c7c8f1c702eda8ea71800add957f7583784eeb16d70f68a",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "正脸",
+            "侧脸",
+            "椅凳",
+            "背包",
+            "相机",
+            "动物",
+            "容器",
+            "伸手"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "圆脸、露耳、红颊与眼白组合；表情变化仍保留脸部轮廓。",
+            "背景": "各姿势单独留白，便于读清轮廓。",
+            "道具": "椅子保留座面、靠背和细腿，蓝色条纹区分部件。"
+          },
+          "imageUrl": "/library/artists/ART-02/images/PD-05.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-06",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/6.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 7 页（文件索引 6）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-06.jpg",
+          "sha256": "de53647f0bf753c1580a919314a45cf0642dc327f6b000a9f0a705a171c8cc47",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "站姿",
+            "动物",
+            "织物"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-06.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-07",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/7.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 8 页（文件索引 7）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-07.jpg",
+          "sha256": "9d4cd4374dec8e2cc0e325b187716e3cd2fb9ce2dfad955d4ca3d972f59d5880",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "正脸",
+            "水果",
+            "动物",
+            "花草"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-07.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-08",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/8.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 9 页（文件索引 8）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-08.jpg",
+          "sha256": "fe3c92cf2d2b00c60efd5281dedee6952c8102013874c4f61d0bc2c6bef8d211",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "坐姿",
+            "动物",
+            "盘子",
+            "容器"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-08.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-09",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/9.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 10 页（文件索引 9）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-09.jpg",
+          "sha256": "4e75e9d4d3512b26d93cdef3c1ba5f5db12b8ff75de9fe292899c3a9a102f338",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "正脸",
+            "食物",
+            "容器",
+            "盘子",
+            "动物"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-09.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-10",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/10.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 11 页（文件索引 10）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-10.jpg",
+          "sha256": "a2873c87bf6b1f285204f9fc9889bf5155737e8670be596badd6f7180eb702d2",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "黑白线稿"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-10.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-11",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/11.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 12 页（文件索引 11）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-11.jpg",
+          "sha256": "acfb77c1a4ab671fd9b94b70b41fc813c46c0dc7ed335d3f05e147f2faf71e38",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "花草",
+            "场景"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-11.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-12",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/12.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 13 页（文件索引 12）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-12.jpg",
+          "sha256": "bdecffc83172e9789e1853474d6d805bd8fa3ffdd04b75afcdcdeac5ed974d18",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "花草",
+            "场景"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-12.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-13",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/13.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 14 页（文件索引 13）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-13.jpg",
+          "sha256": "ed8e8635912ee1f193899afba0e5cf3ee1a04c5d59c6b1eff429529e1eb604f3",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "用于来源与分组核对；封面存在重复角色，不计独立作品。",
+          "status": "目录/封面",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-13.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-14",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/14.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 15 页（文件索引 14）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-14.jpg",
+          "sha256": "718ec708ca59629375fbe413c8ec565f05704ba14a4c25b5f928d1d8ab46d97e",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "含出版或商业展示；与绘画样本分开，不用印刷载体推断画中物件画法。",
+          "status": "应用案例",
+          "series": "商业应用",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-14.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-15",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/15.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 16 页（文件索引 15）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-15.jpg",
+          "sha256": "8e95edd71276ebbf99e66fcbdd4b66f015e3de78b562cd8030c5a48b9a01320c",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "含出版或商业展示；与绘画样本分开，不用印刷载体推断画中物件画法。",
+          "status": "应用案例",
+          "series": "商业应用",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-15.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-16",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/16.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 17 页（文件索引 16）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-16.jpg",
+          "sha256": "c60cd35e3a22bf142ca26ea9ea091def3be680b9a6d02324e8fc0b2db4607d6f",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "含出版或商业展示；与绘画样本分开，不用印刷载体推断画中物件画法。",
+          "status": "应用案例",
+          "series": "商业应用",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-16.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-17",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/17.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 18 页（文件索引 17）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-17.jpg",
+          "sha256": "ca6a66a3567161785bb3a295abe65f4822476f3868e4193d5c89bc5c9d043556",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "含出版或商业展示；与绘画样本分开，不用印刷载体推断画中物件画法。",
+          "status": "应用案例",
+          "series": "商业应用",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-17.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-18",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/18.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 19 页（文件索引 18）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-18.jpg",
+          "sha256": "cb8817ce06cb4151f0e57abbf62ce4ed6a81f4d63442227d0cbdfecf9bcc3849",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [],
+          "note": "用于来源与分组核对；封面存在重复角色，不计独立作品。",
+          "status": "目录/封面",
+          "series": "数字插画展示",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-18.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-19",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/19.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 20 页（文件索引 19）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-19.jpg",
+          "sha256": "fc9bb714bfb3c079f004e746857d2e460902e9fdc6268dc81f20cce65d939399",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "正脸",
+            "花草"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "资料中标为原作绘画（逐幅媒材未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-19.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-20",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/20.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 21 页（文件索引 20）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-20.jpg",
+          "sha256": "d700db00001b7a6e303e4c9c2600185294f912c450f9b0ffc0727e818d102604",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "侧脸",
+            "花草",
+            "群像"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "资料中标为原作绘画（逐幅媒材未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-20.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-21",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/21.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 22 页（文件索引 21）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-21.jpg",
+          "sha256": "a9e643a960f1869c38496db0d5ea324d9d31a468c685062ac37549769e87803e",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "正脸",
+            "花草",
+            "容器",
+            "动物"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "资料中标为原作绘画（逐幅媒材未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-21.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-22",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/22.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 23 页（文件索引 22）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-22.jpg",
+          "sha256": "756558eeb7668a8a57eaf50a2a9bf2ba1668c03e3606abc9399a98c757338f62",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "动物",
+            "花草",
+            "场景"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "资料中标为原作绘画（逐幅媒材未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-22.jpg"
+        },
+        {
+          "artist": "ART-02",
+          "id": "PD-23",
+          "image_url": "https://img.iyw.cn/IP/PDF/90786a85b1c843f4ab28183295248953/23.png",
+          "source_page": "https://www.iyw.cn/IP/detail/1474.html",
+          "title": "PDOHK 展示资料 / PDF第 24 页（文件索引 23）",
+          "source_level": "B 署名IP展示资料",
+          "kind": "presentation",
+          "work_date": "unknown",
+          "original_size": [
+            1920,
+            1080
+          ],
+          "path": "images/PD-23.jpg",
+          "sha256": "c5391545b0edb2ee0264683fad45ce37b83c596460ab1edff6b7050097b47644",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "儿童化比例",
+            "正脸",
+            "花草"
+          ],
+          "note": "展示资料的一页，不能当作一幅独立原作计数。",
+          "status": "含作品的资料页",
+          "series": "资料中标为原作绘画（逐幅媒材未核实）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-02/images/PD-23.jpg"
+        },
+        {
+          "id": "PD-work-01",
+          "artist": "ART-02",
+          "title": "Happy Cheeks: Home",
+          "source_page": "https://www.mutualart.com/Artwork/Happy-Cheeks--Home/E7940901594F56F200BEB4CF227A5384",
+          "image_url": "https://media.mutualart.com/Images/2024_01/03/23/234838772/pdohk-happy-cheeks--home-E89AC.Jpeg",
+          "source_level": "作品条目所附图像",
+          "kind": "artwork",
+          "work_date": "2023",
+          "series": "Happy Cheeks",
+          "status": "研究样本",
+          "tags": [
+            "原作绘画组"
+          ],
+          "note": "旧参考包图像，本次加入证据库。",
+          "path": "images/PD-work-01.jpg",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "脸部压在画面下端，眼鼻嘴留在小面积暖色块内。",
+            "背景": "深绿底让头发、花叶和上方飞鸟形成层叠剪影。",
+            "道具": "顶部物形与花草密集叠放，单体器型仍需高清核验。"
+          },
+          "imageUrl": "/library/artists/ART-02/images/PD-work-01.jpg"
+        },
+        {
+          "id": "PD-work-02",
+          "artist": "ART-02",
+          "title": "Happy Cheeks: Saturday Morning",
+          "source_page": "https://www.mutualart.com/Artwork/Happy-Cheeks--Saturday-Morning/C8ACE3E1F40B03D863DDA2823DC3C33D",
+          "image_url": "https://media.mutualart.com/Images/2023_10/29/09/095936797/pdohk-happy-cheeks--saturday-morning-9MSPO.Jpeg",
+          "source_level": "作品条目所附图像",
+          "kind": "artwork",
+          "work_date": "2023",
+          "series": "Happy Cheeks",
+          "status": "研究样本",
+          "tags": [
+            "原作绘画组"
+          ],
+          "note": "旧参考包图像，本次加入证据库。",
+          "path": "images/PD-work-02.jpg",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "中央站姿以浅蓝衣裙和伸直手臂从周围物件中分离。",
+            "背景": "绿色底上散布高密度小图形，中央人物仍有完整轮廓。",
+            "道具": "伞以放射色段概括，物件以独立剪影排列。"
+          },
+          "imageUrl": "/library/artists/ART-02/images/PD-work-02.jpg"
+        },
+        {
+          "id": "PD-work-03",
+          "artist": "ART-02",
+          "title": "Happy Cheeks: Grass Green",
+          "source_page": "https://www.mutualart.com/Artwork/Happy-Cheeks--Grass-Green/FCD549E5FFAA04A2994597E9D65B4557",
+          "image_url": "https://media.mutualart.com/Images/2023_10/29/09/095521922/pdohk-happy-cheeks--grass-green-ZISNI-570.Jpeg",
+          "source_level": "作品条目所附图像",
+          "kind": "artwork",
+          "work_date": "2023",
+          "series": "Happy Cheeks",
+          "status": "研究样本",
+          "tags": [
+            "原作绘画组"
+          ],
+          "note": "旧参考包图像，本次加入证据库。与 PD-21 展示画面相同，合并作品计数。",
+          "path": "images/PD-work-03.jpg",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "正面人物的深发与暖色脸部形成色块对比。",
+            "背景": "花草与动物围成环状框景，保留深绿底。",
+            "道具": "底部灰蓝长形构件承托花草，器物类别暂不确定。"
+          },
+          "imageUrl": "/library/artists/ART-02/images/PD-work-03.jpg"
+        }
+      ],
+      "observations": [
+        {
+          "artist": "ART-02",
+          "dimension": "数字插画人物",
+          "claim": "展示资料的数字插画组出现圆脸、突出耳朵、红颊与可见眼白的眼睛；有细线轮廓和不完全均匀的着色。",
+          "evidence": [
+            "PD-04",
+            "PD-05",
+            "PD-09"
+          ],
+          "boundary": "这是数字插画组的描述，不能直接套到原作绘画组；儿童化比例不等于已确认真实年龄。",
+          "animation": "需要正面/侧面独立校准；红颊、耳朵轮廓、眼白和瞳孔的位置应逐帧守住，不能换成通用点眼角色。"
+        },
+        {
+          "artist": "ART-02",
+          "dimension": "媒介分组",
+          "claim": "资料后段标为原作绘画，花草与人物更常以密集色块组织；与前段留白数字插画存在明显差别。",
+          "evidence": [
+            "PD-19",
+            "PD-20",
+            "PD-21",
+            "PD-23"
+          ],
+          "boundary": "展示资料中的名称和媒材仍需逐幅原作页核实；不能把视觉颗粒直接认作真实油画笔触。",
+          "animation": "每个镜头先选具体分组。角色、植物和容器共同沿用该组边缘与着色方式，避免两组无意混搭。"
+        }
+      ],
+      "crops": [],
+      "profile": {}
+    }
+  },
+  {
+    "id": "artist-art-03",
+    "category": "styles",
+    "name": "色层人物 · 绘画叙事",
+    "summary": "海边阅读锚点 · 色块边缘研究档案 · 76 条作品证据",
+    "fields": {
+      "styleCategory": "艺术家 · 色层人物 · 绘画叙事",
+      "visualFeatures": "指定作品通过暖色衣物、冷色海面与叶影组织画面；脸、衣褶、书页和环境都以带纹理的色块边缘塑形。\n历史转载组提供了正脸、乐器、相机和酒杯等补充，但脸部描绘与锚点的简化程度不同。",
+      "palette": "以海蓝、青绿、墙面灰白搭骨架，红橙衣物或椅子提供视线落点。布料折面和水纹按结构走，统一轻颗粒。实际媒材待核。",
+      "typography": "暂未整理",
+      "texture": "以海蓝、青绿、墙面灰白搭骨架，红橙衣物或椅子提供视线落点。布料折面和水纹按结构走，统一轻颗粒。实际媒材待核。",
+      "lighting": "用海天、地面与远岸的面积关系组织远景。转进室内，可保留两三块大面，把窗口、门框和斜阳作为空间骨架。",
+      "composition": "远景把人物压到画面下部并留空间；近景用低头、仰头、支脸、回望表达情绪。用人物朝向与道具位置维持动作连续。",
+      "usage": "原创分镜与视觉参考（映序整理）"
+    },
+    "prompt": "使用 ART-03 / GA-COASTAL v1（Guillermo Arias 附件样本）。先读取所选证据图。场景：[地点与时间]。人物：[轮廓、姿态与情绪]。道具：[物件与接触动作]。以冷色大面和一处暖色焦点组织空间，保持光向一致。人物用头发、肩线和衣褶定姿态；背景用水平色带或墙面斜光建立层次；道具用结构、亮暗和遮挡交代材质。先交一张原创关键帧，附人物、背景、道具各自对应的证据编号，再给出可供 Remotion 使用的分层清单。",
+    "source": "Guillermo Arias（用户指定作品） · artist-style-evidence-v12 · 本地证据",
+    "sourceUrl": "https://www.reddit.com/r/museum/comments/1tigqpo/guillermo_arias_untitled_2026/",
+    "sourceCategory": "艺术家",
+    "sourceType": "artist",
+    "remoteId": "ART-03",
+    "artistName": "Guillermo Arias（用户指定作品）",
+    "artistStyle": "色层人物 · 绘画叙事",
+    "decade": "2020s（部分记录）",
+    "imageUrl": "/library/artists/ART-03/images/GA-anchor.jpg",
+    "mediaKind": "image",
+    "pattern": "paper",
+    "artistEvidence": {
+      "version": "12.0",
+      "scope": "四位艺术家的来源图像与分类初筛；不是完整风格定稿",
+      "archiveName": "海边阅读锚点 · 色块边缘研究档案",
+      "gaps": "作者端原作来源、年份与系列、老人、同角色正侧背、独立室内/花瓶样本。",
+      "records": [
+        {
+          "artist": "ART-03",
+          "id": "GA-composite",
+          "image_url": "https://cdn.imweb.me/upload/S20220929097e8ef5d876b/1f5373d3b4a9e.jpg",
+          "source_page": "https://www.artart.today/504/?bmode=view&idx=169571895",
+          "title": "带文字覆盖的水面人物转载图",
+          "source_level": "C 署名转载",
+          "kind": "overlaid_repost",
+          "work_date": "unknown",
+          "original_size": [
+            1080,
+            1350
+          ],
+          "path": "images/GA-composite.jpg",
+          "sha256": "10953886651419e87e03aa9b4c9f573f4c5022f0d44ef8dda054fd2fde8ef611",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "正脸",
+            "花草",
+            "水面"
+          ],
+          "note": "实际是一张带文字覆盖的转载图，不是可拆成多幅原作的合集。原始抓取 kind 标记已修正；画面上下文不完整。",
+          "status": "辅助参考",
+          "series": "转载图；系列未核实",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-03/images/GA-composite.jpg"
+        },
+        {
+          "artist": "ART-03",
+          "id": "GA-anchor",
+          "image_url": "https://preview.redd.it/guillermo-arias-untitled-2026-v0-iied73k1k92h1.jpeg?width=640&crop=smart&auto=webp&s=58aab775f7e6f11d1a4157cd99f7d362f0d3a728",
+          "source_page": "https://www.reddit.com/r/museum/comments/1tigqpo/guillermo_arias_untitled_2026/",
+          "title": "用户指定：Untitled (2026)",
+          "source_level": "C 用户指定署名帖",
+          "kind": "artwork",
+          "work_date": "2026（帖子标题，非独立认证）",
+          "original_size": [
+            640,
+            849
+          ],
+          "path": "images/GA-anchor.jpg",
+          "sha256": "6e886f00aefd0e277053d38199c87239bc06b74bf47d93f4411da35b9d2d3304",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "坐姿",
+            "阅读",
+            "书",
+            "手部",
+            "衣物",
+            "织物",
+            "叶影",
+            "海景",
+            "自然场景"
+          ],
+          "note": "用户指定的 Untitled (2026) 帖子图像；年份来自帖名，作者身份与作品来源仍需作者端核验。只支持本图特征，不推广到全部作品。",
+          "status": "研究样本",
+          "series": "用户指定视觉锚点；系列未核实",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "低头由黑发遮挡和鼻面暖色块表现，脸部细节少。",
+            "背景": "海平线横切画面，墙面叶影以冷灰蓝形状铺开。",
+            "道具": "展开的书靠两页夹角和亮度区分，衣袖与书页在手边交叠。"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-anchor.jpg"
+        },
+        {
+          "id": "GA-old-01",
+          "artist": "ART-03",
+          "title": "历史档案中的署名转载配图；原标题未核实",
+          "source_page": "https://meew.tistory.com/581",
+          "image_url": null,
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "path": "images/GA-old-01.jpg",
+          "original_size": [
+            900,
+            1199
+          ],
+          "sha256": "6e91954cd35dd127038b6c71cce1a678eea33652d599b53a3527400f9c1cbf21",
+          "tags": [
+            "成人体态",
+            "女性呈现",
+            "正脸",
+            "衣物"
+          ],
+          "note": "历史来源为同一署名转载页；原标题、媒材、年份、系列与作者端出处未核实。与新锚点不合并推导统一媒材。",
+          "status": "研究样本",
+          "series": "历史转载组；系列关系未知",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-03/images/GA-old-01.jpg"
+        },
+        {
+          "id": "GA-old-02",
+          "artist": "ART-03",
+          "title": "历史档案中的署名转载配图；原标题未核实",
+          "source_page": "https://meew.tistory.com/581",
+          "image_url": null,
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "path": "images/GA-old-02.jpg",
+          "original_size": [
+            900,
+            1199
+          ],
+          "sha256": "120eabcbd669feecb795a4b93737c1f65f21ea85d74c0a0955d58360dc5515cc",
+          "tags": [
+            "成人体态",
+            "男性呈现",
+            "乐器",
+            "运动",
+            "衣物",
+            "织物"
+          ],
+          "note": "历史来源为同一署名转载页；原标题、媒材、年份、系列与作者端出处未核实。与新锚点不合并推导统一媒材。",
+          "status": "研究样本",
+          "series": "历史转载组；系列关系未知",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-03/images/GA-old-02.jpg"
+        },
+        {
+          "id": "GA-old-03",
+          "artist": "ART-03",
+          "title": "历史档案中的署名转载配图；原标题未核实",
+          "source_page": "https://meew.tistory.com/581",
+          "image_url": null,
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "path": "images/GA-old-03.jpg",
+          "original_size": [
+            900,
+            1195
+          ],
+          "sha256": "f2865beba6369e4efec0d1bd7f9d6fad0e717a605f2e30dbf41979012fd35257",
+          "tags": [
+            "成人体态",
+            "女性呈现",
+            "坐姿",
+            "酒杯",
+            "容器",
+            "衣物"
+          ],
+          "note": "历史来源为同一署名转载页；原标题、媒材、年份、系列与作者端出处未核实。与新锚点不合并推导统一媒材。",
+          "status": "研究样本",
+          "series": "历史转载组；系列关系未知",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-03/images/GA-old-03.jpg"
+        },
+        {
+          "id": "GA-old-04",
+          "artist": "ART-03",
+          "title": "历史档案中的署名转载配图；原标题未核实",
+          "source_page": "https://meew.tistory.com/581",
+          "image_url": null,
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "path": "images/GA-old-04.jpg",
+          "original_size": [
+            900,
+            1195
+          ],
+          "sha256": "392f5251c50528998f0fc172b4444914b24111c37bd64772a33909a30ad8c6f9",
+          "tags": [
+            "成人体态",
+            "女性呈现",
+            "站姿",
+            "相机",
+            "包",
+            "自然场景"
+          ],
+          "note": "历史来源为同一署名转载页；原标题、媒材、年份、系列与作者端出处未核实。与新锚点不合并推导统一媒材。",
+          "status": "研究样本",
+          "series": "历史转载组；系列关系未知",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-03/images/GA-old-04.jpg"
+        },
+        {
+          "id": "GA-old-05",
+          "artist": "ART-03",
+          "title": "历史档案中的署名转载配图；原标题未核实",
+          "source_page": "https://meew.tistory.com/581",
+          "image_url": null,
+          "source_level": "C 署名转载",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "path": "images/GA-old-05.jpg",
+          "original_size": [
+            1280,
+            720
+          ],
+          "sha256": "91ab9e19a58b22320e892f0f14d4ff57e074dbb787cd0ee52c8580879fda6081",
+          "tags": [
+            "成人体态",
+            "女性呈现",
+            "男性呈现",
+            "近景",
+            "手部",
+            "拥抱",
+            "衣物"
+          ],
+          "note": "历史来源为同一署名转载页；原标题、媒材、年份、系列与作者端出处未核实。与新锚点不合并推导统一媒材。",
+          "status": "研究样本",
+          "series": "历史转载组；系列关系未知",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-03/images/GA-old-05.jpg"
+        },
+        {
+          "id": "GA-user-01",
+          "artist": "ART-03",
+          "title": "附件截图 01",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-01.jpg",
+          "source_member": "artworks/artwork-01.png",
+          "analysis": {
+            "人物": "框内坐姿较小",
+            "背景": "树冠和水面分层",
+            "道具": "黑框白卡纸属展示"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-01.jpg"
+        },
+        {
+          "id": "GA-user-02",
+          "artist": "ART-03",
+          "title": "附件截图 02",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-02.jpg",
+          "source_member": "artworks/artwork-02.png",
+          "analysis": {
+            "人物": "水中人物只露局部",
+            "背景": "绿水用交叠色斑表现波动",
+            "道具": "花形色斑与人物交错"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-02.jpg"
+        },
+        {
+          "id": "GA-user-03",
+          "artist": "ART-03",
+          "title": "附件截图 03",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "重复记录",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "与 GA-anchor 为同一画面，保留截图来源并标记重复。",
+          "path": "images/GA-user-03.jpg",
+          "source_member": "artworks/artwork-03.png",
+          "duplicate_of": "GA-anchor",
+          "analysis": {
+            "人物": "低头、深发遮脸、红衣坐姿",
+            "背景": "海天横带与白墙叶影",
+            "道具": "打开的书由两块亮面表现"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-03.jpg"
+        },
+        {
+          "id": "GA-user-04",
+          "artist": "ART-03",
+          "title": "附件截图 04",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-04.jpg",
+          "source_member": "artworks/artwork-04.png",
+          "analysis": {
+            "人物": "无显著人物",
+            "背景": "浅蓝池水与白建筑分区",
+            "道具": "两张红椅由斜靠背和座面识别"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-04.jpg"
+        },
+        {
+          "id": "GA-user-05",
+          "artist": "ART-03",
+          "title": "附件截图 05",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-05.jpg",
+          "source_member": "artworks/artwork-05.png",
+          "analysis": {
+            "人物": "背面深发和暖红上衣",
+            "背景": "上方深蓝色面压住白墙",
+            "道具": "墙缘附近小物辨识度低"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-05.jpg"
+        },
+        {
+          "id": "GA-user-06",
+          "artist": "ART-03",
+          "title": "附件截图 06",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-06.jpg",
+          "source_member": "artworks/artwork-06.png",
+          "analysis": {
+            "人物": "人物缩小置于右下白台",
+            "背景": "深蓝海面上覆叶冠",
+            "道具": "白台承担坐姿支撑"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-06.jpg"
+        },
+        {
+          "id": "GA-user-07",
+          "artist": "ART-03",
+          "title": "附件截图 07",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-07.jpg",
+          "source_member": "artworks/artwork-07.png",
+          "analysis": {
+            "人物": "多人以抬臂和仰身区分",
+            "背景": "水面用蓝绿块串联群像",
+            "道具": "漂浮物与泳装以暖色点出"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-07.jpg"
+        },
+        {
+          "id": "GA-user-08",
+          "artist": "ART-03",
+          "title": "附件截图 08",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-08.jpg",
+          "source_member": "artworks/artwork-08.png",
+          "analysis": {
+            "人物": "人物缺席",
+            "背景": "桌面占主要画幅",
+            "道具": "深瓶、亮杯与椭圆盘形成高低层次"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-08.jpg"
+        },
+        {
+          "id": "GA-user-09",
+          "artist": "ART-03",
+          "title": "附件截图 09",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-09.jpg",
+          "source_member": "artworks/artwork-09.png",
+          "analysis": {
+            "人物": "人物不突出",
+            "背景": "树叶围出通向远山的开口",
+            "道具": "餐桌红面上以多个椭圆排布餐具"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-09.jpg"
+        },
+        {
+          "id": "GA-user-10",
+          "artist": "ART-03",
+          "title": "附件截图 10",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-10.jpg",
+          "source_member": "artworks/artwork-10.png",
+          "analysis": {
+            "人物": "蓝调正面头肩与水纹重叠",
+            "背景": "蓝白亮暗横纹切过画面",
+            "道具": "无明确可分离道具"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-10.jpg"
+        },
+        {
+          "id": "GA-user-11",
+          "artist": "ART-03",
+          "title": "附件截图 11",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-11.jpg",
+          "source_member": "artworks/artwork-11.png",
+          "analysis": {
+            "人物": "背身露肩，白衣突出腰线",
+            "背景": "深色海面与天际细暖线",
+            "道具": "衣物亮面承担主体识别"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-11.jpg"
+        },
+        {
+          "id": "GA-user-12",
+          "artist": "ART-03",
+          "title": "附件截图 12",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-12.jpg",
+          "source_member": "artworks/artwork-12.png",
+          "analysis": {
+            "人物": "人物缺席",
+            "背景": "桌面以碎色与浅底组织",
+            "道具": "酒杯通过红液、透明亮边和细脚识别"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-12.jpg"
+        },
+        {
+          "id": "GA-user-13",
+          "artist": "ART-03",
+          "title": "附件截图 13",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-13.jpg",
+          "source_member": "artworks/artwork-13.png",
+          "analysis": {
+            "人物": "浅发侧低头，手支在头侧",
+            "背景": "深蓝与白墙形成大块反差",
+            "道具": "条纹沿袖和躯干转折"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-13.jpg"
+        },
+        {
+          "id": "GA-user-14",
+          "artist": "ART-03",
+          "title": "附件截图 14",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-14.jpg",
+          "source_member": "artworks/artwork-14.png",
+          "analysis": {
+            "人物": "低头坐姿部分被浅色布面包围",
+            "背景": "绿水与上方深叶框景",
+            "道具": "前景浅色块遮挡身体下段"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-14.jpg"
+        },
+        {
+          "id": "GA-user-15",
+          "artist": "ART-03",
+          "title": "附件截图 15",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-15.jpg",
+          "source_member": "artworks/artwork-15.png",
+          "analysis": {
+            "人物": "远景红衣坐姿，五官省略",
+            "背景": "大面积蓝海与白台，叶影引向人",
+            "道具": "白台明确人与海的前后关系"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-15.jpg"
+        },
+        {
+          "id": "GA-user-16",
+          "artist": "ART-03",
+          "title": "附件截图 16",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-16.jpg",
+          "source_member": "artworks/artwork-16.png",
+          "analysis": {
+            "人物": "侧背坐姿融入阴影",
+            "背景": "墙面投影与远岸分层",
+            "道具": "桌边零碎色块提示小物"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-16.jpg"
+        },
+        {
+          "id": "GA-user-17",
+          "artist": "ART-03",
+          "title": "附件截图 17",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-17.jpg",
+          "source_member": "artworks/artwork-17.png",
+          "analysis": {
+            "人物": "两人以小色形并坐",
+            "背景": "草坡、树影和蓝水划分空间",
+            "道具": "道具细节不可辨"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-17.jpg"
+        },
+        {
+          "id": "GA-user-18",
+          "artist": "ART-03",
+          "title": "附件截图 18",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-18.jpg",
+          "source_member": "artworks/artwork-18.png",
+          "analysis": {
+            "人物": "背面坐姿对准海景开口",
+            "背景": "垂直窗洞与水平海面形成对照",
+            "道具": "前景浅色织物用大块褶皱表现"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-18.jpg"
+        },
+        {
+          "id": "GA-user-19",
+          "artist": "ART-03",
+          "title": "附件截图 19",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-19.jpg",
+          "source_member": "artworks/artwork-19.png",
+          "analysis": {
+            "人物": "人物缺席",
+            "背景": "竖直门窗与斑驳叶影形成明暗带",
+            "道具": "低处小碗由暖色口沿和浅亮碗体识别"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-19.jpg"
+        },
+        {
+          "id": "GA-user-20",
+          "artist": "ART-03",
+          "title": "附件截图 20",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-20.jpg",
+          "source_member": "artworks/artwork-20.png",
+          "analysis": {
+            "人物": "画面中绿衣人物坐在墙边",
+            "背景": "浅墙与深影分割",
+            "道具": "商品立体展示透视单列"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-20.jpg"
+        },
+        {
+          "id": "GA-user-21",
+          "artist": "ART-03",
+          "title": "附件截图 21",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-21.jpg",
+          "source_member": "artworks/artwork-21.png",
+          "analysis": {
+            "人物": "浅发、墨镜、绿色衣装，眼区由暗块遮挡",
+            "背景": "海浪白边横过身后",
+            "道具": "墨镜为小而清楚的深色形"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-21.jpg"
+        },
+        {
+          "id": "GA-user-22",
+          "artist": "ART-03",
+          "title": "附件截图 22",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-22.jpg",
+          "source_member": "artworks/artwork-22.png",
+          "analysis": {
+            "人物": "仰头双手举到脑后",
+            "背景": "暖棕背景衬亮脸和白下装",
+            "道具": "红白衣纹顺肩臂走向"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-22.jpg"
+        },
+        {
+          "id": "GA-user-23",
+          "artist": "ART-03",
+          "title": "附件截图 23",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-23.jpg",
+          "source_member": "artworks/artwork-23.png",
+          "analysis": {
+            "人物": "仰靠人物压在画面下缘",
+            "背景": "蓝色大面积留空",
+            "道具": "椅背以两侧细暖色结构提示"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-23.jpg"
+        },
+        {
+          "id": "GA-user-24",
+          "artist": "ART-03",
+          "title": "附件截图 24",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-24.jpg",
+          "source_member": "artworks/artwork-24.png",
+          "analysis": {
+            "人物": "人物缺席",
+            "背景": "大片蓝色配前景叶影",
+            "道具": "橙椅以靠背、座面与细腿形成焦点"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-24.jpg"
+        },
+        {
+          "id": "GA-user-25",
+          "artist": "ART-03",
+          "title": "附件截图 25",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-25.jpg",
+          "source_member": "artworks/artwork-25.png",
+          "analysis": {
+            "人物": "红衣背影",
+            "背景": "浅岸、绿海和深蓝天分层",
+            "道具": "白边属于展示留白"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-25.jpg"
+        },
+        {
+          "id": "GA-user-26",
+          "artist": "ART-03",
+          "title": "附件截图 26",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-26.jpg",
+          "source_member": "artworks/artwork-26.png",
+          "analysis": {
+            "人物": "正面仰头，条纹外衣形成垂直节奏",
+            "背景": "明蓝水天衬人物",
+            "道具": "椅架局部与衣袖交叠"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-26.jpg"
+        },
+        {
+          "id": "GA-user-27",
+          "artist": "ART-03",
+          "title": "附件截图 27",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-27.jpg",
+          "source_member": "artworks/artwork-27.png",
+          "analysis": {
+            "人物": "卧姿由头部与蜷曲轮廓表现",
+            "背景": "低反差室内衬深发",
+            "道具": "毯子用褐色大折面遮住身体"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-27.jpg"
+        },
+        {
+          "id": "GA-user-28",
+          "artist": "ART-03",
+          "title": "附件截图 28",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-28.jpg",
+          "source_member": "artworks/artwork-28.png",
+          "analysis": {
+            "人物": "俯视躺姿沿斜轴展开",
+            "背景": "上深下浅色面分区",
+            "道具": "蓝白条纹织物承托身体"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-28.jpg"
+        },
+        {
+          "id": "GA-user-29",
+          "artist": "ART-03",
+          "title": "附件截图 29",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-29.jpg",
+          "source_member": "artworks/artwork-29.png",
+          "analysis": {
+            "人物": "红衣人物背身扭肩",
+            "背景": "深蓝海面横向铺开",
+            "道具": "衣服用肩部亮边与暗褶塑形"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-29.jpg"
+        },
+        {
+          "id": "GA-user-30",
+          "artist": "ART-03",
+          "title": "附件截图 30",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-30.jpg",
+          "source_member": "artworks/artwork-30.png",
+          "analysis": {
+            "人物": "深衣浅裤小背影",
+            "背景": "海、天和白岸三段构图",
+            "道具": "岸边投影固定站姿"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-30.jpg"
+        },
+        {
+          "id": "GA-user-31",
+          "artist": "ART-03",
+          "title": "附件截图 31",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-31.jpg",
+          "source_member": "artworks/artwork-31.png",
+          "analysis": {
+            "人物": "长裙背影沿沙滩向前",
+            "背景": "深绿海面与浅浪带对比",
+            "道具": "衣裙亮斑表现布料翻折"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-31.jpg"
+        },
+        {
+          "id": "GA-user-32",
+          "artist": "ART-03",
+          "title": "附件截图 32",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-32.jpg",
+          "source_member": "artworks/artwork-32.png",
+          "analysis": {
+            "人物": "红衣远景小人",
+            "背景": "深蓝海与大片浅岸",
+            "道具": "白边按展示留白处理"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-32.jpg"
+        },
+        {
+          "id": "GA-user-33",
+          "artist": "ART-03",
+          "title": "附件截图 33",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-33.jpg",
+          "source_member": "artworks/artwork-33.png",
+          "analysis": {
+            "人物": "人影缩成海岸小点",
+            "背景": "弧形海滩连接蓝海与暗绿远岸",
+            "道具": "立体展示边缘单列"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-33.jpg"
+        },
+        {
+          "id": "GA-user-34",
+          "artist": "ART-03",
+          "title": "附件截图 34",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-34.jpg",
+          "source_member": "artworks/artwork-34.png",
+          "analysis": {
+            "人物": "白衣背影与明亮墙面相接",
+            "背景": "蓝色水平带占主要面积",
+            "道具": "墙沿、绿植从两侧围住人物"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-34.jpg"
+        },
+        {
+          "id": "GA-user-35",
+          "artist": "ART-03",
+          "title": "附件截图 35",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-35.jpg",
+          "source_member": "artworks/artwork-35.png",
+          "analysis": {
+            "人物": "帽檐挡脸，白衣侧背",
+            "背景": "远山暗绿块衬大片蓝",
+            "道具": "帽檐椭圆与浅衣清楚分离"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-35.jpg"
+        },
+        {
+          "id": "GA-user-36",
+          "artist": "ART-03",
+          "title": "附件截图 36",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-36.jpg",
+          "source_member": "artworks/artwork-36.png",
+          "analysis": {
+            "人物": "躺姿只露肩背和头部",
+            "背景": "深蓝空间衬暖皮肤",
+            "道具": "蓝白条纹跟随覆盖物起伏"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-36.jpg"
+        },
+        {
+          "id": "GA-user-37",
+          "artist": "ART-03",
+          "title": "附件截图 37",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-37.jpg",
+          "source_member": "artworks/artwork-37.png",
+          "analysis": {
+            "人物": "人物未清晰可辨",
+            "背景": "白建筑斜线切入蓝面",
+            "道具": "画板厚度属于展示"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-37.jpg"
+        },
+        {
+          "id": "GA-user-38",
+          "artist": "ART-03",
+          "title": "附件截图 38",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-38.jpg",
+          "source_member": "artworks/artwork-38.png",
+          "analysis": {
+            "人物": "人物不显著",
+            "背景": "右侧深绿树冠压住平海线",
+            "道具": "道具未见"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-38.jpg"
+        },
+        {
+          "id": "GA-user-39",
+          "artist": "ART-03",
+          "title": "附件截图 39",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-39.jpg",
+          "source_member": "artworks/artwork-39.png",
+          "analysis": {
+            "人物": "侧身行走，小比例五官省略",
+            "背景": "浅滩与低对比海天横带",
+            "道具": "绿裙暗面标步幅"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-39.jpg"
+        },
+        {
+          "id": "GA-user-40",
+          "artist": "ART-03",
+          "title": "附件截图 40",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-40.jpg",
+          "source_member": "artworks/artwork-40.png",
+          "analysis": {
+            "人物": "黑白衣块标出步行者",
+            "背景": "海天分层，地面留空",
+            "道具": "无明确手持物"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-40.jpg"
+        },
+        {
+          "id": "GA-user-41",
+          "artist": "ART-03",
+          "title": "附件截图 41",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-41.jpg",
+          "source_member": "artworks/artwork-41.png",
+          "analysis": {
+            "人物": "浅衣坐姿低于浪带",
+            "背景": "深蓝海与白浪横切构图",
+            "道具": "衣摆贴近沙面标坐姿"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-41.jpg"
+        },
+        {
+          "id": "GA-user-42",
+          "artist": "ART-03",
+          "title": "附件截图 42",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-42.jpg",
+          "source_member": "artworks/artwork-42.png",
+          "analysis": {
+            "人物": "无显著人物",
+            "背景": "白浪与沙岸斜向相交，云在远端横排",
+            "道具": "无明确道具"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-42.jpg"
+        },
+        {
+          "id": "GA-user-43",
+          "artist": "ART-03",
+          "title": "附件截图 43",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-43.jpg",
+          "source_member": "artworks/artwork-43.png",
+          "analysis": {
+            "人物": "浅肩带背影面向海",
+            "背景": "暗海与天空小圆形焦点",
+            "道具": "肩带用细亮线保持辨识"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-43.jpg"
+        },
+        {
+          "id": "GA-user-44",
+          "artist": "ART-03",
+          "title": "附件截图 44",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-44.jpg",
+          "source_member": "artworks/artwork-44.png",
+          "analysis": {
+            "人物": "远景人物缩小到海边一点",
+            "背景": "蓝色海湾与浅沙形成曲线",
+            "道具": "展示透视单列"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-44.jpg"
+        },
+        {
+          "id": "GA-user-45",
+          "artist": "ART-03",
+          "title": "附件截图 45",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-45.jpg",
+          "source_member": "artworks/artwork-45.png",
+          "analysis": {
+            "人物": "人物坐在斜光下，手抬向脸前",
+            "背景": "墙上明暗交界是大斜线",
+            "道具": "手边物件细类待核"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-45.jpg"
+        },
+        {
+          "id": "GA-user-46",
+          "artist": "ART-03",
+          "title": "附件截图 46",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-46.jpg",
+          "source_member": "artworks/artwork-46.png",
+          "analysis": {
+            "人物": "人物未见",
+            "背景": "深蓝天空与横向白云",
+            "道具": "橙色座具是孤立暖点"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-46.jpg"
+        },
+        {
+          "id": "GA-user-47",
+          "artist": "ART-03",
+          "title": "附件截图 47",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-47.jpg",
+          "source_member": "artworks/artwork-47.png",
+          "analysis": {
+            "人物": "人物被门墙部分挡住",
+            "背景": "垂直墙缘与斜光切分画面",
+            "道具": "门洞承担遮挡与空间层次"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-47.jpg"
+        },
+        {
+          "id": "GA-user-48",
+          "artist": "ART-03",
+          "title": "附件截图 48",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-48.jpg",
+          "source_member": "artworks/artwork-48.png",
+          "analysis": {
+            "人物": "人物缩成垂直小色形",
+            "背景": "倒影与水平岸线延长空间",
+            "道具": "无明确近景道具"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-48.jpg"
+        },
+        {
+          "id": "GA-user-49",
+          "artist": "ART-03",
+          "title": "附件截图 49",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-49.jpg",
+          "source_member": "artworks/artwork-49.png",
+          "analysis": {
+            "人物": "远景人物仅占很小面积",
+            "背景": "大块深绿海压住浅滩",
+            "道具": "浅岸小色点需高清核对"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-49.jpg"
+        },
+        {
+          "id": "GA-user-50",
+          "artist": "ART-03",
+          "title": "附件截图 50",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-50.jpg",
+          "source_member": "artworks/artwork-50.png",
+          "analysis": {
+            "人物": "侧坐举手，脸用暗发和小暖面表现",
+            "背景": "留白墙面突出动作轮廓",
+            "道具": "投影复述抬手剪影"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-50.jpg"
+        },
+        {
+          "id": "GA-user-51",
+          "artist": "ART-03",
+          "title": "附件截图 51",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-51.jpg",
+          "source_member": "artworks/artwork-51.png",
+          "analysis": {
+            "人物": "白发、手撑脸、脸部用暖冷色面切分",
+            "背景": "深绿平面衬白发",
+            "道具": "前景桌缘裁切，下身省略"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-51.jpg"
+        },
+        {
+          "id": "GA-user-52",
+          "artist": "ART-03",
+          "title": "附件截图 52",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-52.jpg",
+          "source_member": "artworks/artwork-52.png",
+          "analysis": {
+            "人物": "坐姿下沉进斜向红椅",
+            "背景": "蓝水和草地构成横带",
+            "道具": "红椅由椅背倾角与腿部支撑识别"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-52.jpg"
+        },
+        {
+          "id": "GA-user-53",
+          "artist": "ART-03",
+          "title": "附件截图 53",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-53.jpg",
+          "source_member": "artworks/artwork-53.png",
+          "analysis": {
+            "人物": "红衣背影站在草坡",
+            "背景": "海岸斜向伸展，远海横向",
+            "道具": "人物投影与地面连成深色形"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-53.jpg"
+        },
+        {
+          "id": "GA-user-54",
+          "artist": "ART-03",
+          "title": "附件截图 54",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-54.jpg",
+          "source_member": "artworks/artwork-54.png",
+          "analysis": {
+            "人物": "绿衣背影接近画幅下缘",
+            "背景": "草纹顺坡分布，蓝海压住远端",
+            "道具": "下装亮块与草地分开"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-54.jpg"
+        },
+        {
+          "id": "GA-user-55",
+          "artist": "ART-03",
+          "title": "附件截图 55",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-55.jpg",
+          "source_member": "artworks/artwork-55.png",
+          "analysis": {
+            "人物": "浅布遮头，五官被遮蔽",
+            "背景": "青蓝块和白色折面围住身体",
+            "道具": "布料覆盖关系比面部更明确"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-55.jpg"
+        },
+        {
+          "id": "GA-user-56",
+          "artist": "ART-03",
+          "title": "附件截图 56",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-56.jpg",
+          "source_member": "artworks/artwork-56.png",
+          "analysis": {
+            "人物": "人物在条纹座具间形成小剪影",
+            "背景": "大蓝面衬沙色地面",
+            "道具": "靠背、包状物与前景翻开物分层"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-56.jpg"
+        },
+        {
+          "id": "GA-user-57",
+          "artist": "ART-03",
+          "title": "附件截图 57",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-57.jpg",
+          "source_member": "artworks/artwork-57.png",
+          "analysis": {
+            "人物": "脸转侧，深发横掠面部",
+            "背景": "远岸低横带衬头肩",
+            "道具": "前景深边遮住下身"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-57.jpg"
+        },
+        {
+          "id": "GA-user-58",
+          "artist": "ART-03",
+          "title": "附件截图 58",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-58.jpg",
+          "source_member": "artworks/artwork-58.png",
+          "analysis": {
+            "人物": "人物坐姿靠浅墙",
+            "背景": "青蓝与浅面形成块面反差",
+            "道具": "画板厚度与底座属展示"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-58.jpg"
+        },
+        {
+          "id": "GA-user-59",
+          "artist": "ART-03",
+          "title": "附件截图 59",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-59.jpg",
+          "source_member": "artworks/artwork-59.png",
+          "analysis": {
+            "人物": "双臂靠近头部，深衣形成坐姿剪影",
+            "背景": "蓝海、白石和绿地分区",
+            "道具": "无明确手持物"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-59.jpg"
+        },
+        {
+          "id": "GA-user-60",
+          "artist": "ART-03",
+          "title": "附件截图 60",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-60.jpg",
+          "source_member": "artworks/artwork-60.png",
+          "analysis": {
+            "人物": "蓝衣仰靠，双腿伸长",
+            "背景": "日照地面以锐边阴影固定空间",
+            "道具": "橙椅与椅下阴影分开，白边属展示"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-60.jpg"
+        },
+        {
+          "id": "GA-user-61",
+          "artist": "ART-03",
+          "title": "附件截图 61",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-61.jpg",
+          "source_member": "artworks/artwork-61.png",
+          "analysis": {
+            "人物": "远景人物与投影相连",
+            "背景": "大面积蓝天，岸线斜切",
+            "道具": "帽形用一小块浅色表示"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-61.jpg"
+        },
+        {
+          "id": "GA-user-62",
+          "artist": "ART-03",
+          "title": "附件截图 62",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-62.jpg",
+          "source_member": "artworks/artwork-62.png",
+          "analysis": {
+            "人物": "红衣低头坐姿",
+            "背景": "白台阶框住深蓝海面",
+            "道具": "腿部与台阶发生遮挡"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-62.jpg"
+        },
+        {
+          "id": "GA-user-63",
+          "artist": "ART-03",
+          "title": "附件截图 63",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-63.jpg",
+          "source_member": "artworks/artwork-63.png",
+          "analysis": {
+            "人物": "深发人物伏在绿色台面",
+            "背景": "斜阳穿过窗框形成直角块面",
+            "道具": "台面承托前臂与头部"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-63.jpg"
+        },
+        {
+          "id": "GA-user-64",
+          "artist": "ART-03",
+          "title": "附件截图 64",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-64.jpg",
+          "source_member": "artworks/artwork-64.png",
+          "analysis": {
+            "人物": "侧背白衣，手抬起",
+            "背景": "浅墙斜边与深青底分割",
+            "道具": "盆栽用深叶剪影和暖色容器区分"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-64.jpg"
+        },
+        {
+          "id": "GA-user-65",
+          "artist": "ART-03",
+          "title": "附件截图 65",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-65.jpg",
+          "source_member": "artworks/artwork-65.png",
+          "analysis": {
+            "人物": "深发低头侧身",
+            "背景": "蓝墙、浅门框和斜向光区",
+            "道具": "竖直门框标出人物位置"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-65.jpg"
+        },
+        {
+          "id": "GA-user-66",
+          "artist": "ART-03",
+          "title": "附件截图 66",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-66.jpg",
+          "source_member": "artworks/artwork-66.png",
+          "analysis": {
+            "人物": "画幅裁到躯干以下，步姿由衣摆和腿部交错表达",
+            "背景": "浅蓝与海色横带",
+            "道具": "白裙褶皱形成主亮面，边缘留白属展示"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-66.jpg"
+        },
+        {
+          "id": "GA-user-67",
+          "artist": "ART-03",
+          "title": "附件截图 67",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "辅助参考",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。",
+          "path": "images/GA-user-67.jpg",
+          "source_member": "artworks/artwork-67.png",
+          "analysis": {
+            "人物": "低头阅读，手与书页相接",
+            "背景": "蓝海、暖岸与上沿叶冠分层",
+            "道具": "书页以亮折面表现开合"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-67.jpg"
+        },
+        {
+          "id": "GA-user-68",
+          "artist": "ART-03",
+          "title": "附件截图 68",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-68.jpg",
+          "source_member": "artworks/artwork-68.png",
+          "analysis": {
+            "人物": "人物与家具在户外白台上重叠",
+            "背景": "树影碎块联系白台和蓝海",
+            "道具": "商品展示边缘和桌椅分开"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-68.jpg"
+        },
+        {
+          "id": "GA-user-69",
+          "artist": "ART-03",
+          "title": "附件截图 69",
+          "source_page": "https://chatgpt.com/library?file_id=libfile_79e13a6cfb088191b72ed90cd6ba4604&account_id=personal",
+          "source_level": "用户提供截图",
+          "kind": "screenshot",
+          "status": "应用案例",
+          "series": "系列未核实",
+          "work_date": "unknown",
+          "analysis_status": "已分析",
+          "tags": [
+            "用户提供截图"
+          ],
+          "note": "保留截图画面及界面标记；原标题、年份和系列待核实。 可见装裱、留白或商品展示效果，观察时区分作品画面和展示外观。",
+          "path": "images/GA-user-69.jpg",
+          "source_member": "artworks/artwork-69.png",
+          "analysis": {
+            "人物": "绿衣坐姿处于画面下部",
+            "背景": "远岸暖带与近处叶影形成冷暖对照",
+            "道具": "椅和地面影子确定支撑"
+          },
+          "imageUrl": "/library/artists/ART-03/images/GA-user-69.jpg"
+        }
+      ],
+      "observations": [
+        {
+          "artist": "ART-03",
+          "dimension": "指定锚点",
+          "claim": "指定作品通过暖色衣物、冷色海面与叶影组织画面；脸、衣褶、书页和环境都以带纹理的色块边缘塑形。",
+          "evidence": [
+            "GA-anchor"
+          ],
+          "boundary": "单图观察；不能推出老人、正面男人或全作者通用色盘。图像织纹也不等于已验证实体画布媒材。",
+          "animation": "适合先试阅读姿态的小幅动作；人物与书、叶影的相互遮挡要保留。补帧不能变成平滑渐变或统一黑色描边。"
+        },
+        {
+          "artist": "ART-03",
+          "dimension": "历史组与锚点关系",
+          "claim": "历史转载组提供了正脸、乐器、相机和酒杯等补充，但脸部描绘与锚点的简化程度不同。",
+          "evidence": [
+            "GA-old-01",
+            "GA-old-02",
+            "GA-old-03",
+            "GA-old-04",
+            "GA-anchor"
+          ],
+          "boundary": "尚未核实年份和系列关系；保留为分组差异，不能平均成一个万能风格。",
+          "animation": "先选锚点对应的目标分组；历史组仅作待核对资料，暂不把其中五官拼接到锚点人物。"
+        }
+      ],
+      "crops": [],
+      "profile": {
+        "artist": "ART-03",
+        "version": 1,
+        "scope": "用户提供的海岸、室内光影及静物截图。展示样机不用于推断媒材。",
+        "rules": [
+          {
+            "area": "人物",
+            "title": "轮廓先读姿态",
+            "instruction": "先画头发、肩线、衣摆和重心，再以少量局部色块交代眼鼻。远景保留动作剪影。白发与撑脸姿态可参考 51，年龄仍无法核实。",
+            "evidence": [
+              "GA-user-11",
+              "GA-user-21",
+              "GA-user-30",
+              "GA-user-51",
+              "GA-user-57",
+              "GA-user-65"
+            ]
+          },
+          {
+            "area": "背景",
+            "title": "横带定空间，斜影给方向",
+            "instruction": "用海天、地面与远岸的面积关系组织远景。转进室内，可保留两三块大面，把窗口、门框和斜阳作为空间骨架。",
+            "evidence": [
+              "GA-user-18",
+              "GA-user-38",
+              "GA-user-42",
+              "GA-user-45",
+              "GA-user-47",
+              "GA-user-63",
+              "GA-user-64"
+            ]
+          },
+          {
+            "area": "道具",
+            "title": "轮廓、支撑和遮挡",
+            "instruction": "书画成两片亮折面，酒杯保留细脚和液面，椅子靠座面、靠背、腿及接地影定结构。器物与手或身体相接时，先定交叠顺序。",
+            "evidence": [
+              "GA-user-03",
+              "GA-user-08",
+              "GA-user-12",
+              "GA-user-24",
+              "GA-user-52",
+              "GA-user-60",
+              "GA-user-67"
+            ]
+          },
+          {
+            "area": "色彩与材质",
+            "title": "冷色大面配少量暖色焦点",
+            "instruction": "以海蓝、青绿、墙面灰白搭骨架，红橙衣物或椅子提供视线落点。布料折面和水纹按结构走，统一轻颗粒。实际媒材待核。",
+            "evidence": [
+              "GA-user-04",
+              "GA-user-15",
+              "GA-user-27",
+              "GA-user-36",
+              "GA-user-46",
+              "GA-user-53"
+            ]
+          },
+          {
+            "area": "构图与表演",
+            "title": "景别决定脸部信息量",
+            "instruction": "远景把人物压到画面下部并留空间；近景用低头、仰头、支脸、回望表达情绪。用人物朝向与道具位置维持动作连续。",
+            "evidence": [
+              "GA-user-22",
+              "GA-user-23",
+              "GA-user-30",
+              "GA-user-50",
+              "GA-user-51",
+              "GA-user-57"
+            ]
+          },
+          {
+            "area": "动画适配",
+            "title": "保持光向与接触点",
+            "instruction": "先锁定角色轮廓、墙面影界和手中物；阅读镜头只测试低头与翻页，固定影向和画面颗粒。此项为制作建议，静帧无法确认原作者的运动节奏。",
+            "evidence": [
+              "GA-user-03",
+              "GA-user-18",
+              "GA-user-45",
+              "GA-user-63",
+              "GA-user-67"
+            ]
+          }
+        ],
+        "prompt": "使用 ART-03 / GA-COASTAL v1（Guillermo Arias 附件样本）。先读取所选证据图。场景：[地点与时间]。人物：[轮廓、姿态与情绪]。道具：[物件与接触动作]。以冷色大面和一处暖色焦点组织空间，保持光向一致。人物用头发、肩线和衣褶定姿态；背景用水平色带或墙面斜光建立层次；道具用结构、亮暗和遮挡交代材质。先交一张原创关键帧，附人物、背景、道具各自对应的证据编号，再给出可供 Remotion 使用的分层清单。"
+      }
+    }
+  },
+  {
+    "id": "artist-art-04",
+    "category": "styles",
+    "name": "清线寓言 · 空间幽默",
+    "summary": "人物—器物—空间 · 线描结构研究档案 · 22 条作品证据",
+    "fields": {
+      "styleCategory": "艺术家 · 清线寓言 · 空间幽默",
+      "visualFeatures": "官网样本中人物、家具、电脑与碗都以清晰线描、平涂色面及有限内部结构组织。\n窗框、地板、桌面与建筑常承担空间结构；部分作品结合明确透视和不寻常场景关系。",
+      "palette": "暂未整理",
+      "typography": "暂未整理",
+      "texture": "暂未整理",
+      "lighting": "暂未整理",
+      "composition": "暂未整理",
+      "usage": "原创分镜与视觉参考（映序整理）"
+    },
+    "prompt": "基于 Simon Bailly 的附件证据进行原创视觉整理，不复制单张原作。参考风格：清线寓言 · 空间幽默。\n先读取所选证据图，再组织人物、背景、道具和构图。\n- 人物与道具共用语言: 官网样本中人物、家具、电脑与碗都以清晰线描、平涂色面及有限内部结构组织。\n- 空间与构图: 窗框、地板、桌面与建筑常承担空间结构；部分作品结合明确透视和不寻常场景关系。\n证据边界：\n- 局部线宽、脸型和手型仍需更高分辨率逐项标注，不能只凭整图缩略图给出精确比例。\n- 官网展示项目跨度较大；不把每个项目的构图当作每次都要出现的固定母题。",
+    "source": "Simon Bailly · artist-style-evidence-v12 · 本地证据",
+    "sourceUrl": "https://www.simon-bailly.com/",
+    "sourceCategory": "艺术家",
+    "sourceType": "artist",
+    "remoteId": "ART-04",
+    "artistName": "Simon Bailly",
+    "artistStyle": "清线寓言 · 空间幽默",
+    "decade": "未标注",
+    "imageUrl": "/library/artists/ART-04/images/SB-01.jpg",
+    "mediaKind": "image",
+    "pattern": "paper",
+    "artistEvidence": {
+      "version": "12.0",
+      "scope": "四位艺术家的来源图像与分类初筛；不是完整风格定稿",
+      "archiveName": "人物—器物—空间 · 线描结构研究档案",
+      "gaps": "老人脸部近景、系统表情组、花瓶、同角色转面与连续动作。",
+      "records": [
+        {
+          "artist": "ART-04",
+          "id": "SB-01",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_dd98ca46b68a4e11afb46ccb7704dd07~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Washington Post / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            3000,
+            1980
+          ],
+          "path": "images/SB-01.jpg",
+          "sha256": "e30dde90932813a7896651c8156de6935a04787e0148c7233ccdf0cb909f2fa7",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "站姿",
+            "背面",
+            "车辆",
+            "建筑",
+            "树木"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-01.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-02",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_b03e1a23b88e409a8f280793d046c110~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "France Culture / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2953,
+            2953
+          ],
+          "path": "images/SB-02.jpg",
+          "sha256": "f8f8720185aea9c32e00e4316219ded84bf4f7c82fbead4e17c2c522e18d0d64",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "女性呈现",
+            "侧脸",
+            "坐姿",
+            "书",
+            "窗户",
+            "天空"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-02.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-03",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_87dd41a6d79044d6aa23eb7a33ba7c5d~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "New York Times / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2860,
+            2254
+          ],
+          "path": "images/SB-03.jpg",
+          "sha256": "7625147917748b282d513167c0df85dc4349be670505f97d370134843939464f",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "旗帜",
+            "飞行器"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-03.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-04",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_ba6aceee03774be1a14ba45062ad4f7d~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Air France / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2458,
+            3366
+          ],
+          "path": "images/SB-04.jpg",
+          "sha256": "eda46ac0ef5596a0f3b1970f7f4695779005f6f892b38db9f8a04f697fc366ea",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "运动",
+            "地球",
+            "飞行器"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-04.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-05",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_bbc92a6e106d4d60bf3e1c2c2c296d23~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Auditorium Seynod / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2363,
+            3761
+          ],
+          "path": "images/SB-05.jpg",
+          "sha256": "be50736356a999b2d663c838d93f68d28ea75ecef7b270916c08602a5760e8a5",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "动物",
+            "躺姿",
+            "自然场景"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-05.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-06",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_023fef93f1f641d382933601f8ac6046~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Arte Radio / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            867,
+            1310
+          ],
+          "path": "images/SB-06.jpg",
+          "sha256": "fb8d9925c78a6c49f068b8bbec14255e337edbfadc8d04e2582e4c69d406fac8",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "男性呈现",
+            "躺姿",
+            "表情",
+            "漂浮"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-06.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-07",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_b85028fd6b5444f5b3a754d7d57371a3~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Zeit Magazin / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            3169,
+            4272
+          ],
+          "path": "images/SB-07.jpg",
+          "sha256": "abec6f582144dd971e5ace3e114fdb267d9a1fd17485f8de0997b9b7d1437506",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "泳者",
+            "俯视",
+            "水面"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-07.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-08",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_7a072558f4414e4ab33cb5e01b6b99b1~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Fondation Louis Vuitton / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            3240,
+            4050
+          ],
+          "path": "images/SB-08.jpg",
+          "sha256": "dbc1e6d5ee28420d16bfc68a568ff8d8479db8967e06166e73ef820c4080b610",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "站姿",
+            "地球",
+            "自然场景"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-08.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-09",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_69d9a7d1012c4f1a8cf37a9dc39a2b2c~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "The New Yorker / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2800,
+            2800
+          ],
+          "path": "images/SB-09.jpg",
+          "sha256": "ed62f8c666399e3e05ca31e1b140b8601e5dd58ab6f7a7054a9b8ece3e12e156",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "女性呈现",
+            "躺姿",
+            "耳机",
+            "磁带"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-09.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-10",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_c9ce9e58cddb44adadd82e56255d4236~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Porsche / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2160,
+            2700
+          ],
+          "path": "images/SB-10.jpg",
+          "sha256": "092a52be99705a3f6386866d4ab8c3d492a70e8703ac3bdd098abb2ad494759b",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "车辆",
+            "树木",
+            "山丘",
+            "自然场景"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-10.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-11",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_a44f55bf09da48a49afb99e6f4c8698a~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Editions 205 / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            1205,
+            1488
+          ],
+          "path": "images/SB-11.jpg",
+          "sha256": "7f49e349ab1f3cec2749b4af1284c38d48396c6b6d9671c24946949e8de8b3ee",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "椅凳",
+            "窗户",
+            "室内",
+            "植物"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "本图无人物。",
+            "背景": "窗框的直线与庭院色块形成内外分层。",
+            "道具": "椅壳以曲面轮廓塑形，摇椅底部用交叉细杆和弧形底座。"
+          },
+          "imageUrl": "/library/artists/ART-04/images/SB-11.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-12",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_0c17d7a569d542eba00586338cd22740~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Financial Times / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2480,
+            1535
+          ],
+          "path": "images/SB-12.jpg",
+          "sha256": "e14bcbe7257d95f0280cfce538b7b45bd0d090e09aafd74f726d9d9a60c151e5",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "人物屏幕",
+            "电脑",
+            "碗",
+            "筷子",
+            "桌子",
+            "容器"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "人物嵌在两个笔电屏幕内，通过坐姿与持碗动作呼应桌面。",
+            "背景": "桌面斜线给出近景纵深，背景压为一整块深色。",
+            "道具": "碗口椭圆、杯身弧线和纹样共同表现器型；两台电脑保留不同朝向。"
+          },
+          "imageUrl": "/library/artists/ART-04/images/SB-12.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-13",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_b99703f55953496d93369d50b22cc1bd~mv2.jpeg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "The Parisianer / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            1276,
+            1807
+          ],
+          "path": "images/SB-13.jpg",
+          "sha256": "647ac194087a272cb32c2895eea04d90e440f7db97b4e9c187ad5a4215249403",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "男性呈现",
+            "女性呈现",
+            "坐姿",
+            "乐器",
+            "椅凳",
+            "室内"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-13.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-14",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_04df733dfb484647840b67073fbe2263~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Le Monde / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            4272,
+            2913
+          ],
+          "path": "images/SB-14.jpg",
+          "sha256": "90e164dc3785cd65b0d5e5d038cfb65bf1b8e1e8f55fe56d7544fc525bd354e6",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "群像",
+            "站姿",
+            "手提箱",
+            "自然场景"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-14.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-15",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_c08b0c5a874044aa8bc3140ce9d93c7d~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "MUBI / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2250,
+            2250
+          ],
+          "path": "images/SB-15.jpg",
+          "sha256": "6add25552a9d4bded738f5721fb2128ee19f5fc2264c73cc29597bc3668edf43",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "群像",
+            "女性呈现",
+            "男性呈现",
+            "坐姿",
+            "站姿",
+            "家具",
+            "室内",
+            "图案地板"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已分析",
+          "analysis": {
+            "人物": "群像靠坐立高差、服装轮廓与发型区分。",
+            "背景": "窗与红帘分隔背景，黑白地板以重复折线引导视线。",
+            "道具": "座椅由色块和扶手轮廓标出，坐姿的腿与椅面存在遮挡。"
+          },
+          "imageUrl": "/library/artists/ART-04/images/SB-15.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-16",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_7c1f2f76b85542fea8e873fa46b73d07~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Le Nouvel Obs / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2679,
+            3545
+          ],
+          "path": "images/SB-16.jpg",
+          "sha256": "849936a04b0e1e7c05abdd13dd34e9610a31706d6737f6a894c6434fee76dccc",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "坐姿",
+            "站姿",
+            "画框",
+            "室内"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-16.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-17",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_e0e7ce33b1ff41988229b18b7325e82a~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Télérama / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2469,
+            3213
+          ],
+          "path": "images/SB-17.jpg",
+          "sha256": "25ea0eaf4886898af993e38b431b41492646c158584176e3e5fa37f89814725e",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "群像",
+            "书",
+            "坐姿"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-17.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-18",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_44027b9bab7741ada76b67f1c581825d~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Pieces & Love / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            8091,
+            5846
+          ],
+          "path": "images/SB-18.jpg",
+          "sha256": "0598e86f3497d6e64936e91231f9ce489fcfa99beb6b36db0ac39d5815d2b606",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "群像",
+            "家具",
+            "植物",
+            "城市",
+            "建筑"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-18.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-19",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_f17c83cc6f98496488e7943c6189dfab~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Zadig / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            2539,
+            3307
+          ],
+          "path": "images/SB-19.jpg",
+          "sha256": "f4d847619dcc479e275a7f63ae8857743c8124d0cf809a5bc00deef557578739",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "站姿",
+            "背面",
+            "手提箱",
+            "地球"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-19.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-20",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_1604cfb5dc204dff8e6574fa7a886036~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Socialter / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            3031,
+            3996
+          ],
+          "path": "images/SB-20.jpg",
+          "sha256": "c083d6c2b641d72d34a9a7b42189f4ac79f21f0d0fe6f0a86b92ef462cd40116",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "站姿",
+            "海滩",
+            "动物"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-20.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-21",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_2a4cffa50aca4385bb81e73d8e32b2e7~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Picture Organic Clothing / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            5906,
+            5906
+          ],
+          "path": "images/SB-21.jpg",
+          "sha256": "d56317be5d2f6d67d017eaf0744b2ceddff04c1accf3737796ea3efcb54be57e",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "人物年龄未定",
+            "运动",
+            "建筑",
+            "自然场景"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-21.jpg"
+        },
+        {
+          "artist": "ART-04",
+          "id": "SB-22",
+          "image_url": "https://static.wixstatic.com/media/ba5cc0_52dc3088fa3f4cccaa3bee591c0d9ed6~mv2.jpg",
+          "source_page": "https://www.simon-bailly.com/",
+          "title": "Valentino / 官网项目标签，非作品原标题",
+          "source_level": "A 作者官网",
+          "kind": "artwork",
+          "work_date": "unknown",
+          "original_size": [
+            3850,
+            4900
+          ],
+          "path": "images/SB-22.jpg",
+          "sha256": "0255c9821dfebdd596fc547df3a2831e7acc8271bb2794db3c9dc3c8da511375",
+          "pixel_review": "已目视初筛；不是逐像素测量",
+          "tags": [
+            "成人体态",
+            "背面",
+            "站姿",
+            "室内",
+            "地板"
+          ],
+          "note": "官网项目展示图；客户/项目标签不是作品原标题。画面中性别呈现仅为检索线索，不代表人物身份。",
+          "status": "研究样本",
+          "series": "官网项目展示（项目分别保留）",
+          "analysis_status": "已收录待分析",
+          "imageUrl": "/library/artists/ART-04/images/SB-22.jpg"
+        }
+      ],
+      "observations": [
+        {
+          "artist": "ART-04",
+          "dimension": "人物与道具共用语言",
+          "claim": "官网样本中人物、家具、电脑与碗都以清晰线描、平涂色面及有限内部结构组织。",
+          "evidence": [
+            "SB-02",
+            "SB-11",
+            "SB-12",
+            "SB-15"
+          ],
+          "boundary": "局部线宽、脸型和手型仍需更高分辨率逐项标注，不能只凭整图缩略图给出精确比例。",
+          "animation": "把人物与物件作为同一造型系统：身体关节变化后，轮廓清晰度、接触关系和透视仍需一致。"
+        },
+        {
+          "artist": "ART-04",
+          "dimension": "空间与构图",
+          "claim": "窗框、地板、桌面与建筑常承担空间结构；部分作品结合明确透视和不寻常场景关系。",
+          "evidence": [
+            "SB-02",
+            "SB-11",
+            "SB-15",
+            "SB-18",
+            "SB-22"
+          ],
+          "boundary": "官网展示项目跨度较大；不把每个项目的构图当作每次都要出现的固定母题。",
+          "animation": "镜头运动需维护既有消失方向与遮挡顺序，不能只让人物在静止装饰背景上平移。"
+        }
+      ],
+      "crops": [],
+      "profile": {}
+    }
+  },
+  {
+    "id": "artist-art-05",
+    "category": "styles",
+    "name": "猫咪城市日常 · 松弛数字绘画",
+    "summary": "Moozoriki 双人创作组合 · 猫、城市与日常情绪 · 6 条公开视频研究帧",
+    "fields": {
+      "styleCategory": "艺术家 · 猫咪城市日常 · 松弛数字绘画",
+      "visualFeatures": "猫的眼神、眼睑和姿态承担情绪；轮廓与毛发保留松弛笔触；既有宠物特写，也有巨型猫与城市地标的尺度反差。",
+      "palette": "暖白、灰褐和柔和自然色为常见基调；MZ-03 的紫红织物说明作品并非全部低饱和。",
+      "typography": "部分画面可见细小手写签名；只作为来源识别，不复制或生成作者签名。",
+      "texture": "数字绘画中可见水彩感、速写线条和毛发飞白；公开资料同时包括油画，不能统一归为水彩。",
+      "lighting": "样本以柔和、低对比画面为主，局部通过嘴部与眼部深色形成表情反差。",
+      "composition": "主体特写和大面积留白与城市场景并存；MZ-01 以巨型猫和纪念性建筑形成尺度叙事。",
+      "usage": "猫咪插画研究 / 城市叙事 / 宠物神态参考；不直接复制具体角色、签名或城市构图"
+    },
+    "prompt": "映序整理，非作者官方提示词：参考 Moozoriki 公开作品的高层视觉语言，创作全新的猫咪日常画面。以眼球方向、眼睑和姿态传达具体情绪，保留松弛轮廓、轻柔毛发笔触和自然不规则的叠色。可以使用暖白与灰褐的柔和基调，也可以根据场景加入少量鲜明织物色。主体特写保留呼吸空间；若加入城市，只使用全新的场景与尺度关系，不复制现有地标构图。不要复制 MZ-01～MZ-06 的具体角色、签名或画面，不生成写实人脸，不把全部作品限定为水彩。",
+    "source": "Moozoriki · 官方网站与公开访谈 + 见乔公开视频研究帧 · 提示词为映序整理，非作者官方提示词",
+    "sourceUrl": "https://spbdnevnik.ru/news/2024-06-26/hvostataya-dusha-peterburga-kak-koty-stali-muzoy-molodoy-hudozhnitsy-lyudmily-chuvilyaevoy",
+    "sourceCategory": "艺术家",
+    "sourceType": "artist",
+    "remoteId": "ART-05",
+    "artistName": "Moozoriki（Lucy 与 Galina Chuvilyaeva）",
+    "artistStyle": "猫咪城市日常 · 松弛数字绘画",
+    "decade": "2020s（公开资料；单幅作品年代未逐张核实）",
+    "imageUrl": "/library/artists/ART-05/images/MZ-05.webp",
+    "mediaKind": "image",
+    "pattern": "paper",
+    "artistEvidence": {
+      "version": "1.0",
+      "scope": "6 条见乔公开视频研究帧，辅以 Moozoriki 官方页面和 2024 年公开访谈；属于来源初筛，不是完整风格定稿。",
+      "archiveName": "Moozoriki 猫咪、城市与日常神态研究档案",
+      "gaps": "六张帧来自二手公开视频，不代表全部作品；单幅标题、年代和原始高清图未逐张核实。油画、数字绘画与不同系列应分别研究，不能相互替代。图像权利归原作者及相关权利方，仅供研究参考。",
+      "records": [
+        {
+          "id": "MZ-01",
+          "imageUrl": "/library/artists/ART-05/images/MZ-01.webp",
+          "title": "巨型猫与骑马雕像（见乔视频帧 00:08，作品标题未核实）",
+          "work_date": "作品年代未标注",
+          "source_page": "https://v.douyin.com/NMJuDx-4rUY/",
+          "source_level": "C 二手公开视频研究帧",
+          "note": "用于观察巨型猫与城市纪念性场景的尺度关系；不是原始高清作品。",
+          "status": "研究样本",
+          "series": "城市猫相关画面（系列归属未逐张核实）"
+        },
+        {
+          "id": "MZ-02",
+          "imageUrl": "/library/artists/ART-05/images/MZ-02.webp",
+          "title": "闭眼张嘴的猫（见乔视频帧 00:18，作品标题未核实）",
+          "work_date": "作品年代未标注",
+          "source_page": "https://v.douyin.com/NMJuDx-4rUY/",
+          "source_level": "C 二手公开视频研究帧",
+          "note": "用于观察眼睑、嘴部和短促毛发线条；不能只概括为统一大眼模板。",
+          "status": "研究样本"
+        },
+        {
+          "id": "MZ-03",
+          "imageUrl": "/library/artists/ART-05/images/MZ-03.webp",
+          "title": "猫群与紫红织物（见乔视频帧 00:28，作品标题未核实）",
+          "work_date": "作品年代未标注",
+          "source_page": "https://v.douyin.com/NMJuDx-4rUY/",
+          "source_level": "C 二手公开视频研究帧",
+          "note": "证明部分作品使用鲜明织物色与群像构图，不应全部归为低饱和留白。",
+          "status": "研究样本"
+        },
+        {
+          "id": "MZ-04",
+          "imageUrl": "/library/artists/ART-05/images/MZ-04.webp",
+          "title": "浅色猫面部特写（见乔视频帧 00:38，作品标题未核实）",
+          "work_date": "作品年代未标注",
+          "source_page": "https://v.douyin.com/NMJuDx-4rUY/",
+          "source_level": "C 二手公开视频研究帧",
+          "note": "用于观察视线、眼球高光与轻柔毛发边缘；不是宠物定制授权证明。",
+          "status": "研究样本"
+        },
+        {
+          "id": "MZ-05",
+          "imageUrl": "/library/artists/ART-05/images/MZ-05.webp",
+          "title": "双猫肖像（见乔视频帧 00:48，作品标题未核实）",
+          "work_date": "作品年代未标注",
+          "source_page": "https://v.douyin.com/NMJuDx-4rUY/",
+          "source_level": "C 二手公开视频研究帧",
+          "note": "用于观察双猫视线、暖白基调与主体周围的留白；作为本卡封面。",
+          "status": "研究样本"
+        },
+        {
+          "id": "MZ-06",
+          "imageUrl": "/library/artists/ART-05/images/MZ-06.webp",
+          "title": "黑猫侧身姿态（见乔视频帧 00:58，作品标题未核实）",
+          "work_date": "作品年代未标注",
+          "source_page": "https://v.douyin.com/NMJuDx-4rUY/",
+          "source_level": "C 二手公开视频研究帧",
+          "note": "用于观察简化身体、尾巴和步态如何承担情绪；不是动作白模。",
+          "status": "研究样本"
+        }
+      ],
+      "observations": [
+        {
+          "dimension": "眼神与表情",
+          "claim": "视线、眼睑和嘴部共同形成情绪；MZ-02 的闭眼张嘴与 MZ-04 的圆眼特写说明作者并非只有单一表情模板。",
+          "boundary": "视频旁白强调眼睛，但不能把复杂姿态与场景关系简化成复制大眼睛。",
+          "animation": "优先调整视线目标、眼睑和短暂停顿，再做嘴部变化，避免所有角色同步眨眼。",
+          "evidence": ["MZ-02", "MZ-04", "MZ-05", "MZ-06"]
+        },
+        {
+          "dimension": "笔触与毛发",
+          "claim": "毛发边缘由短促、疏松和不完全一致的线条构成，面部与身体保留手绘痕迹。",
+          "boundary": "研究帧分辨率有限，不能据此推断原画的精确笔刷、纸张或画布参数。",
+          "animation": "保持轮廓相对稳定，以少量局部线条变化代替整只角色高频抖动。",
+          "evidence": ["MZ-02", "MZ-04", "MZ-06"]
+        },
+        {
+          "dimension": "城市与尺度",
+          "claim": "MZ-01 将巨型猫放入纪念性城市空间，公开访谈也明确描述猫与圣彼得堡地标的组合。",
+          "boundary": "不能把具体地标、角色和构图直接复刻为提示词；城市只是部分作品的语言，并非每张作品都有。",
+          "animation": "先确定猫与建筑的尺度关系，再设计视线和轻微姿态，避免无意义镜头放大。",
+          "evidence": ["MZ-01"]
+        },
+        {
+          "dimension": "配色与群像",
+          "claim": "MZ-03 的紫红织物和猫群说明鲜明局部色、道具与多角色关系同样重要。",
+          "boundary": "暖白与低饱和不是强制规则；不能把 MZ-03 的紫色扩散到所有生成场景。",
+          "animation": "群像按视线和前后遮挡组织动作，织物只保留必要的次级运动。",
+          "evidence": ["MZ-03", "MZ-05"]
+        },
+        {
+          "dimension": "媒介边界",
+          "claim": "官方页面与访谈同时提到油画和数字绘画；本批数字感研究帧不能被当作全部作品媒介证明。",
+          "boundary": "油画原作、数字绘画与复制画需要分别建立样本，不在此卡中混写为同一种材质。",
+          "animation": "若用于视频，只借鉴高层情绪与构图关系，不模拟无法核实的原画笔触参数。",
+          "evidence": ["MZ-01", "MZ-02", "MZ-05"]
+        }
+      ],
+      "crops": [],
+      "profile": {
+        "scope": "映序依据六张研究帧和公开资料整理，非 Moozoriki 官方规范",
+        "rules": [
+          {
+            "area": "角色",
+            "title": "先定义情绪，再选择眼神和姿态",
+            "instruction": "明确猫在看什么、处于何种状态，再确定眼睑、嘴部和身体方向；不要只放大眼睛。",
+            "evidence": ["MZ-02", "MZ-04", "MZ-06"]
+          },
+          {
+            "area": "场景",
+            "title": "特写与城市叙事分开使用",
+            "instruction": "宠物特写可以保留留白；城市叙事必须重新设计地点、尺度和故事，不复制现有地标构图。",
+            "evidence": ["MZ-01", "MZ-05"]
+          },
+          {
+            "area": "生成边界",
+            "title": "不复制角色、签名和具体作品",
+            "instruction": "提示词只使用高层视觉语言，不输入作者签名，不复刻 MZ 编号图的角色、城市或群像安排。",
+            "evidence": ["MZ-01", "MZ-03", "MZ-05"]
+          }
+        ]
+      }
+    }
+  }
+]

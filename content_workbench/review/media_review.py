@@ -141,9 +141,15 @@ class MediaReviewer:
         if self.ocr_interval <= 0 or self.ocr_max_frames <= 0:
             raise ValueError("OCR 抽帧间隔和帧数上限必须大于 0")
 
-    def review(self, path, check_ocr=True):
+    def review(self, path, check_ocr=True, progress=None):
         path = Path(path).resolve()
         issues = []
+
+        def notify(stage, fraction):
+            if progress:
+                progress(stage, fraction)
+
+        notify("probe", 0.02)
         checks = {name: "pending" for name in (
             "probe", "duration", "aspect_ratio", "resolution", "video_codec",
             "pixel_format", "audio_track", "audio_codec", "faststart",
@@ -290,25 +296,52 @@ class MediaReviewer:
                 issue("volume_check_failed", "error", "volume",
                       "检查音轨解码和 FFmpeg volumedetect 后重试", {"detail": str(exc)})
 
+        notify("technical_checks", 0.35)
         limitations = [
             "机器预审只提供风险线索，发布前仍须人工终审",
             "黑帧和静音仅报告，不自动剪除",
             "OCR 抽帧识别不能证明未抽到的画面没有字幕或越界文字",
         ]
+        ocr_coverage = {
+            "execution_status": "not_applicable" if not video else "skipped",
+            "coverage_status": "not_applicable" if not video else "skipped",
+            "duration_seconds": duration,
+            "sampled_frames": 0,
+            "covered_through_seconds": 0.0,
+            "time_coverage_ratio": 0.0,
+            "resource_limited": False,
+        }
         if video and check_ocr:
             try:
+                notify("ocr_extract", 0.55)
                 with tempfile.TemporaryDirectory(prefix="media-review-") as temp:
-                    ocr, truncated = self._ocr(ffmpeg, path, Path(temp), duration, video)
+                    ocr, ocr_coverage = self._ocr(ffmpeg, path, Path(temp), duration, video, notify)
                 for item in ocr:
                     self._subtitle_issues(item, video, issue)
                 if not any(item["type"] == "subtitle_out_of_bounds" for item in issues):
                     mark("subtitle_bounds", "passed")
-                if truncated:
-                    issue("ocr_sample_truncated", "warning", "subtitle_bounds",
-                          "提高抽帧上限或分段复审，避免漏检长视频中的字幕",
-                          {"max_frames": self.ocr_max_frames, "interval_seconds": self.ocr_interval})
-                    limitations.append("OCR 达到抽帧上限，本次未覆盖全部视频")
+                if ocr_coverage["resource_limited"]:
+                    issue(
+                        "ocr_sample_rate_reduced", "warning", "subtitle_bounds",
+                        "本次已在完整时间轴内均匀降密抽样，但仍属部分检查；"
+                        "关键片段请人工复核或分段提高抽帧上限",
+                        ocr_coverage,
+                    )
+                    limitations.append(
+                        "OCR 受 {} 帧资源上限约束，有效间隔 {:.3f} 秒；"
+                        "覆盖完整时间轴但不是逐帧检查".format(
+                            self.ocr_max_frames, ocr_coverage["effective_interval_seconds"]
+                        )
+                    )
+                if ocr_coverage["execution_status"] == "partial":
+                    issue(
+                        "ocr_sample_incomplete", "warning", "subtitle_bounds",
+                        "实际抽帧数少于计划，未完成的时段不能视为字幕检查通过",
+                        ocr_coverage,
+                    )
+                    limitations.append("OCR 实际抽帧少于计划，本次只有部分时间轴完成识别")
             except MediaToolError as exc:
+                ocr_coverage.update({"execution_status": "failed", "coverage_status": "unavailable"})
                 issue("ocr_unavailable", "error", "subtitle_bounds",
                       "配置可用的 RapidOCR 隔离环境后重试；OCR 未执行不能视为字幕检查通过",
                       {"detail": str(exc), "engine": "rapidocr_onnxruntime"})
@@ -316,12 +349,13 @@ class MediaReviewer:
             mark("subtitle_bounds", "skipped")
             limitations.append("本次按调用方要求跳过 OCR，字幕越界检查未执行")
 
+        notify("save_report", 0.95)
         unchanged = before == _sha256(path)
         if not unchanged:
             issue("source_changed_during_review", "error", "probe",
                   "源文件在审核期间发生变化，停止使用本次结果并重新上传",
                   {"sha256_before": before, "sha256_after": _sha256(path)})
-        return self._result(path, metadata, issues, checks, before, unchanged, limitations)
+        return self._result(path, metadata, issues, checks, before, unchanged, limitations, ocr_coverage)
 
     def _run(self, command, timeout=None):
         try:
@@ -436,33 +470,73 @@ class MediaReviewer:
                   {**values, "threshold_db": self.clipping_peak_db}, 0.0)
         mark("volume", "passed")
 
-    def _ocr(self, executable, path, temp, duration, video):
+    def _ocr(self, executable, path, temp, duration, video, progress=None):
         frames = temp / "frames"
         frames.mkdir()
         output = frames / "frame-%04d.png"
-        fps = 1.0 / self.ocr_interval
+        valid_duration = duration if duration and duration > 0 else None
+        required_frames = max(1, math.ceil(valid_duration / self.ocr_interval)) if valid_duration else 1
+        resource_limited = required_frames > self.ocr_max_frames
+        effective_interval = (
+            max(self.ocr_interval, valid_duration / self.ocr_max_frames)
+            if valid_duration and resource_limited else self.ocr_interval
+        )
+        expected_frames = min(
+            self.ocr_max_frames,
+            max(1, math.ceil(valid_duration / effective_interval)) if valid_duration else 1,
+        )
+        fps = 1.0 / effective_interval
         self._run([executable, "-v", "error", "-i", str(path), "-map", "0:v:0",
-                   "-vf", "fps={}".format(fps), "-frames:v", str(self.ocr_max_frames),
-                   str(output)], self.command_timeout)
-        paths = sorted(frames.glob("frame-*.png"))
+                   "-vf", "fps=fps={:.12g}:start_time=0:round=down".format(fps),
+                   "-frames:v", str(expected_frames), str(output)], self.command_timeout)
+        paths = sorted(frames.glob("frame-*.png"))[:expected_frames]
         if not paths:
             raise MediaToolError("FFmpeg 没有抽出可供 OCR 的视频帧")
-        manifest = [{"path": str(frame), "timestamp_seconds": min(index * self.ocr_interval, duration or 0)
-                     } for index, frame in enumerate(paths)]
+        if progress:
+            progress("ocr_frames_extracted", 0.68)
+        manifest = [{"path": str(frame), "timestamp_seconds": round(index * effective_interval, 6)}
+                    for index, frame in enumerate(paths)]
         manifest_path = temp / "frames.json"
         manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
         ocr_python = shutil.which(self.ocr_python)
         if not ocr_python:
             raise MediaToolError("未找到 RapidOCR Python: {}".format(self.ocr_python))
+        if progress:
+            progress("ocr_recognize", 0.75)
         result = self._run([ocr_python, "-c", _OCR_WORKER, str(manifest_path)], self.ocr_timeout)
         try:
             lines = [line for line in result.stdout.splitlines() if line.strip()]
             data = json.loads(lines[-1])
             if not isinstance(data, list) or len(data) != len(paths):
                 raise ValueError("OCR 帧数不一致")
-            return data, bool(duration and duration / self.ocr_interval > self.ocr_max_frames)
         except (ValueError, IndexError, json.JSONDecodeError) as exc:
             raise MediaToolError("RapidOCR 返回无效结果: {}".format(exc))
+        last_timestamp = manifest[-1]["timestamp_seconds"]
+        covered_through = min(valid_duration, last_timestamp + effective_interval) if valid_duration else last_timestamp
+        execution_status = "completed" if len(paths) == expected_frames else "partial"
+        coverage = {
+            "execution_status": execution_status,
+            "coverage_status": (
+                "partial_sampling" if resource_limited or execution_status == "partial"
+                else "full_timeline_sampling"
+            ),
+            "strategy": "uniform_timeline",
+            "duration_seconds": valid_duration,
+            "configured_interval_seconds": self.ocr_interval,
+            "effective_interval_seconds": effective_interval,
+            "frame_limit": self.ocr_max_frames,
+            "expected_frames": expected_frames,
+            "sampled_frames": len(paths),
+            "first_timestamp_seconds": manifest[0]["timestamp_seconds"],
+            "last_timestamp_seconds": last_timestamp,
+            "covered_through_seconds": round(covered_through, 6),
+            "time_coverage_ratio": round(covered_through / valid_duration, 6) if valid_duration else 0.0,
+            "resource_limited": resource_limited,
+            "note": "时间轴覆盖表示抽样点代表的时间范围，不代表逐帧识别",
+        }
+        if progress:
+            progress("ocr_complete", 0.9)
+        return data, coverage
 
     def _subtitle_issues(self, frame, video, issue):
         width = int(video.get("width") or 0)
@@ -487,7 +561,7 @@ class MediaReviewer:
                        "note": "OCR 无法可靠区分字幕与其他画面文字"},
                       frame.get("timestamp_seconds"))
 
-    def _result(self, path, metadata, issues, checks, sha256, unchanged, limitations=None):
+    def _result(self, path, metadata, issues, checks, sha256, unchanged, limitations=None, ocr_coverage=None):
         for name, status in checks.items():
             if status == "pending":
                 checks[name] = "passed" if metadata is not None else "unavailable"
@@ -518,11 +592,12 @@ class MediaReviewer:
             "checks": checks,
             "issues": issues,
             "media": metadata,
+            "ocr_coverage": ocr_coverage,
             "safe_transcode_candidate": transcode,
             "automatic_repairs_applied": [],
             "limitations": limitations or [],
         }
 
 
-def review_media(path, check_ocr=True, **options):
-    return MediaReviewer(**options).review(path, check_ocr=check_ocr)
+def review_media(path, check_ocr=True, progress=None, **options):
+    return MediaReviewer(**options).review(path, check_ocr=check_ocr, progress=progress)

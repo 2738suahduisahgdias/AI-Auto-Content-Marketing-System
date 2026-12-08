@@ -1,0 +1,262 @@
+{
+  "platform": "xiaohongshu",
+  "job_id": "job_593f84903941423e8daf",
+  "history": [
+    {
+      "at": "2026-11-17T12:20:14.569319+00:00",
+      "status": "queued",
+      "stage": "queued",
+      "progress": 0.0,
+      "attempt_count": 0
+    },
+    {
+      "at": "2026-11-17T12:20:17.578309+00:00",
+      "status": "running",
+      "stage": "kimi_browser_collect_hot",
+      "progress": 0.2,
+      "attempt_count": 1
+    },
+    {
+      "at": "2026-11-17T12:20:44.634587+00:00",
+      "status": "failed",
+      "stage": "failed",
+      "progress": 0.2,
+      "attempt_count": 1
+    }
+  ],
+  "job_error": {
+    "code": "WORKER_ERROR",
+    "message": "unable to open database file",
+    "retryable": false
+  },
+  "result": {},
+  "attempts": [
+    {
+      "id": "attempt_5c3c1bc5bc01449ca351",
+      "job_id": "job_593f84903941423e8daf",
+      "attempt_no": 1,
+      "fencing_token": 1,
+      "status": "failed",
+      "provider_id": null,
+      "model_id": null,
+      "submission_intent_json": null,
+      "provider_request_id": null,
+      "provider_job_id": null,
+      "request_fingerprint": null,
+      "usage_json": "{}",
+      "started_at": "2026-11-17T12:20:14.724Z",
+      "finished_at": "2026-11-17T12:20:43.147Z",
+      "error_json": "{\"code\":\"WORKER_ERROR\",\"message\":\"unable to open database file\",\"retryable\":false}"
+    }
+  ],
+  "sync_run": {
+    "id": "sync_5759cb9ba1d549dcad86",
+    "account_id": "source_xiaohongshu_main",
+    "mode": "full",
+    "scope_json": "{\"sources\":[\"xhs_hot\",\"xhs_featured\",\"xhs_competitor\",\"xhs_high_praise\"]}",
+    "status": "failed",
+    "checkpoint_json": "{}",
+    "selector_version": "topics-v1",
+    "complete": 0,
+    "started_at": "2026-11-17T12:20:15.084Z",
+    "finished_at": "2026-11-17T12:20:41.730Z",
+    "stats_json": "{\"errors\":[],\"media_downloaded\":0,\"provider\":\"kimi_cli\",\"xhs_competitor\":0,\"xhs_featured\":0,\"xhs_high_praise\":0,\"xhs_hot\":0}",
+    "error_json": "{\"message\":\"unable to open database file\"}"
+  },
+  "verification": {
+    "job_terminal": "failed",
+    "result_status": null,
+    "sync_run_id": "sync_5759cb9ba1d549dcad86",
+    "sync_run_status": "failed",
+    "counts": {
+      "xhs_hot": 10,
+      "xhs_featured": 1,
+      "xhs_competitor": 0,
+      "xhs_high_praise": 1
+    },
+    "metadata_complete": {
+      "xhs_featured": 1,
+      "xhs_competitor": 0,
+      "xhs_high_praise": 1
+    },
+    "updated_seen": 0,
+    "last_completed_stage": "kimi_browser_collect_hot",
+    "final_stage": "failed",
+    "attempt_count": 1,
+    "max_attempts": 1,
+    "media_downloaded": 0,
+    "errors": [
+      {
+        "code": "WORKER_ERROR",
+        "message": "unable to open database file",
+        "retryable": false
+      }
+    ],
+    "cards_have_titles_and_urls": true
+  },
+  "cards": {
+    "xhs_hot": [
+      {
+        "id": "research_e50f0d5ea99d9d433d86",
+        "title": "折叠紫菜包饭太有趣了",
+        "url": "https://creator.xiaohongshu.com/topic?topic=6036102c7713fe000166cc1d&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:33.111Z",
+        "author_name": "",
+        "author_followers": "",
+        "like_count": "",
+        "comment_count": "",
+        "media_kind": "",
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_3c7d94de54e76a07f82f",
+        "title": "葡萄酒品酒笔记",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5a438d97800086066172006f&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:31.022Z",
+        "author_name": null,
+        "author_followers": null,
+        "like_count": null,
+        "comment_count": null,
+        "media_kind": null,
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_d515ac25de1e9027a537",
+        "title": "让人无法拒绝的饼干",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5a438d91800086066171f867&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:29.622Z",
+        "author_name": "",
+        "author_followers": "",
+        "like_count": "",
+        "comment_count": "",
+        "media_kind": "",
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_d25c4f33bd52c11275ec",
+        "title": "最爱喝的酸奶",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5a438d96800086066171ff95&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:28.322Z",
+        "author_name": "",
+        "author_followers": "",
+        "like_count": "",
+        "comment_count": "",
+        "media_kind": "",
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_38841b92b5fb067235bc",
+        "title": "美容养颜食谱",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5a438d91800086066171f870&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:26.878Z",
+        "author_name": null,
+        "author_followers": null,
+        "like_count": null,
+        "comment_count": null,
+        "media_kind": null,
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_00137a743e98bc6db59b",
+        "title": "咖啡topping",
+        "url": "https://creator.xiaohongshu.com/topic?topic=603f4cc859cfd700016ca25d&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:25.478Z",
+        "author_name": "",
+        "author_followers": "",
+        "like_count": "",
+        "comment_count": "",
+        "media_kind": "",
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_67f4e5146a1181c1ec94",
+        "title": "我的煲汤秘籍",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5a438d9880008606617202c7&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:24.012Z",
+        "author_name": null,
+        "author_followers": null,
+        "like_count": null,
+        "comment_count": null,
+        "media_kind": null,
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_e696726cfeeb70201f2a",
+        "title": "面条的花式做法",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5a438d98800086066172019d&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:22.800Z",
+        "author_name": "",
+        "author_followers": "",
+        "like_count": "",
+        "comment_count": "",
+        "media_kind": "",
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_4b80fafad578172bfd07",
+        "title": "早餐吃什么",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5acc33d6ec9d137f33b2b5a0&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:21.508Z",
+        "author_name": "",
+        "author_followers": "",
+        "like_count": "",
+        "comment_count": "",
+        "media_kind": "",
+        "cover_cached": null,
+        "cover_error": null
+      },
+      {
+        "id": "research_8355311c5578186c9db6",
+        "title": "高颜值巧克力",
+        "url": "https://creator.xiaohongshu.com/topic?topic=5a438d95800086066171fe5c&page_entrance_type=%E7%AC%94%E8%AE%B0%E7%81%B5%E6%84%9F%E7%BB%8F%E5%85%B8%E8%AF%9D%E9%A2%98",
+        "last_seen_at": "2026-11-17T11:41:19.977Z",
+        "author_name": null,
+        "author_followers": null,
+        "like_count": null,
+        "comment_count": null,
+        "media_kind": null,
+        "cover_cached": null,
+        "cover_error": null
+      }
+    ],
+    "xhs_featured": [
+      {
+        "id": "research_5953b29ab59f10aaabe8",
+        "title": "做个AI 24小时在线搞💰，是什么感觉！！",
+        "url": "https://www.xiaohongshu.com/board/6ae6e86a000000000401e99c/6abcdef3000000001801193b?xsec_token=ABQuQfMGEWDyYQvxDm15y-tiG_OkZyJXVn53tG9G2fjmc=&xsec_source=",
+        "last_seen_at": "2026-11-17T11:36:09.340Z",
+        "author_name": "变好AI",
+        "author_followers": "4.2万",
+        "like_count": "736",
+        "comment_count": "93",
+        "media_kind": "video",
+        "cover_cached": true,
+        "cover_error": null
+      }
+    ],
+    "xhs_competitor": [],
+    "xhs_high_praise": [
+      {
+        "id": "research_bd68cf9b7fcb83c13e2b",
+        "title": "🪐从一人开始，到无限可能｜会员计划",
+        "url": "https://www.xiaohongshu.com/board/6ae6e87900000000110013ed/6a75c566000000002800157d?xsec_token=ABy34GnBJR3EZRVcuJCdymYQPK9gHw7e-douixUpwOcK8=&xsec_source=",
+        "last_seen_at": "2026-11-15T15:57:23.638Z",
+        "author_name": "Pitch. 创业社区",
+        "author_followers": "2.6万",
+        "like_count": "3430",
+        "comment_count": "25",
+        "media_kind": "image_set",
+        "cover_cached": true,
+        "cover_error": null
+      }
+    ]
+  }
+}

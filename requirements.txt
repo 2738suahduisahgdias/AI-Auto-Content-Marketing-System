@@ -1,7 +1,7 @@
 # Main service and v2: Python 3.9 standard library only.
 # Existing media workers keep their own environments:
 # - .venv-faster-whisper (faster-whisper, Pillow)
-# - vendor/openvoice-venv (OpenVoice/MeloTTS/Torch)
+# - tools/openvoice-venv (OpenVoice/MeloTTS/Torch; legacy vendor/openvoice-venv remains supported)
 # Remotion dependencies are locked in remotion-app/package-lock.json.
 
 # Offline licensing uses the OpenSSL 3+ executable (Ed25519), not a Python package.

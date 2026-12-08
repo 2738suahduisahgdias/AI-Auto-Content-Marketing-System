@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-02-teacher-liu-cat-v3-gemini-master",
+  "date": "2026-12-02",
+  "title": "刘老师猫 v3：原创角色与四个统一动作版",
+  "summary": "废弃几何头像与 CC0 照片贴图方案，使用 Gemini 生成完整原创角色，再以同一原图添加四个水彩动作版本。",
+  "changes": [
+    "经典版使用真实生成的完整角色插画，包含奶灰白毛发、细金眼镜、米白针织和自然尾部，不再使用几何 SVG 或照片滤镜。",
+    "专注讲解、搜索探索、内容生成、发布分享四个版本均以同一张 928×1152 原图绘制，保持角色一致。",
+    "移除旧 SVG、CC0 照片来源和过期元数据，角色来源更新为 v3：Gemini 原创角色与本地绘制道具。",
+    "真实生成页下载原始 PNG 并校验为 928×1152，映序详情和四个动作版文件均完成检查。"
+  ],
+  "verification": [
+    "原始 PNG 实际下载成功，尺寸 928×1152；经典版与四个动作版 WebP 尺寸一致。",
+    "最新素材库与来源专项 24 项测试通过，生产构建和 Impeccable detect 通过。",
+    "真实映序页面确认经典版图、角色规范 v3 和 Gemini 来源正确显示。"
+  ],
+  "unverified": [
+    "动作版为同一原创角色加本地绘制道具，不与 Gemini 逐镜生成的结果混称；最终审美接受由用户判断。",
+    "未覆盖安装版、其他电脑或 DMG，未公开发布。"
+  ],
+  "files": [
+    "webapp/public/library/derived/characters/teacher-liu-cat/",
+    "webapp/scripts/render-teacher-liu-variants-from-master.py",
+    "webapp/src/pages/derivedLibraryData.ts",
+    "docs/iteration-review/evidence/teacher-liu-cat-v3-detail.png",
+    "docs/iteration-review/"
+  ]
+}

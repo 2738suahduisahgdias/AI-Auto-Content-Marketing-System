@@ -43,6 +43,8 @@ describe("Publication queue", () => {
     expect(document.querySelector("video")).toHaveAttribute("src", "/api/files/3/media");
     expect(screen.getByRole("button", {name: /确认公开发布/})).toBeInTheDocument();
     expect(screen.getByDisplayValue(/#企业AI/)).toBeInTheDocument();
+    expect(screen.getByText("批量定时发布")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "创建定时队列（1 个目标）" })).toBeEnabled();
   });
 });
 

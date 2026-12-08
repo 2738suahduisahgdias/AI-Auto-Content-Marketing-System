@@ -2,8 +2,22 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-CHECK_ONLY="${1:-}"
+CHECK_ONLY=0
+WITH_OPENVOICE=0
+WITH_DEMUCS=0
+for argument in "$@"; do
+  case "$argument" in
+    --check) CHECK_ONLY=1 ;;
+    --with-openvoice) WITH_OPENVOICE=1 ;;
+    --with-demucs) WITH_DEMUCS=1 ;;
+    *) echo "未知参数：$argument" >&2; exit 2 ;;
+  esac
+done
 cd "$ROOT"
+DEMUCS_ENVIRONMENT="$ROOT/tools/demucs"
+if [[ -x "$ROOT/tools/openvoice-venv/bin/python" ]]; then
+  DEMUCS_ENVIRONMENT="$ROOT/tools/openvoice-venv"
+fi
 
 missing=0
 for command_name in python3 node npm ffmpeg ffprobe; do
@@ -43,8 +57,24 @@ else:
 PY
 }
 
-if [[ "$CHECK_ONLY" == "--check" ]]; then
+check_browser_python() {
+  local runtime="$ROOT/.venv-topics/bin/python"
+  if [[ ! -x "$runtime" ]] || ! "$runtime" -c 'from playwright.sync_api import sync_playwright' >/dev/null 2>&1; then
+    echo "Playwright 隔离环境不可用：请运行 bash scripts/setup.sh 重新安装" >&2
+    return 1
+  fi
+  "$runtime" -c 'from importlib.metadata import version; print("Playwright 隔离环境：" + version("playwright"))'
+}
+
+if [[ "$CHECK_ONLY" -eq 1 ]]; then
   echo "核心命令检查通过；Python $(python3 --version)，Node $(node --version)，FFmpeg $(ffmpeg -version | head -n 1)"
+  check_browser_python
+  if [[ "$WITH_OPENVOICE" -eq 1 ]]; then
+    python3 "$ROOT/scripts/install_openvoice.py" --root "$ROOT" --check
+  fi
+  if [[ "$WITH_DEMUCS" -eq 1 ]]; then
+    python3 "$ROOT/scripts/install_demucs.py" --root "$ROOT" --environment "$DEMUCS_ENVIRONMENT" --check
+  fi
   check_webbridge
   exit 0
 fi
@@ -53,6 +83,7 @@ if [[ ! -x "$ROOT/.venv-topics/bin/python" ]]; then
   python3 -m venv "$ROOT/.venv-topics"
 fi
 "$ROOT/.venv-topics/bin/python" -m pip install --disable-pip-version-check -r "$ROOT/requirements-topics.txt"
+check_browser_python
 (
   cd "$ROOT/webapp"
   npm ci
@@ -64,6 +95,12 @@ fi
 )
 if [[ ! -f "$ROOT/data/seed.json" ]]; then
   cp "$ROOT/data/seed.example.json" "$ROOT/data/seed.json"
+fi
+if [[ "$WITH_OPENVOICE" -eq 1 ]]; then
+  python3 "$ROOT/scripts/install_openvoice.py" --root "$ROOT"
+fi
+if [[ "$WITH_DEMUCS" -eq 1 ]]; then
+  python3 "$ROOT/scripts/install_demucs.py" --root "$ROOT" --environment "$DEMUCS_ENVIRONMENT"
 fi
 
 check_webbridge

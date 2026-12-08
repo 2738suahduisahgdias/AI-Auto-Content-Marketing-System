@@ -1,0 +1,12 @@
+{
+  "slug": "publish",
+  "name": "刘老师猫 · 发布分享版",
+  "description": "酒红纸飞机与确认勾构成发布动作；适合完成、关注和分享场景。",
+  "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/publish/portrait.webp",
+  "width": 928,
+  "height": 1152,
+  "status": "confirmed",
+  "origin": "映序原创个人指纹",
+  "render": "gemini-master-plus-painted-accessories",
+  "source": "Gemini 原创角色 + 本地绘制道具"
+}

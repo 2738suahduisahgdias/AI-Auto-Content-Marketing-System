@@ -5,9 +5,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Task } from "../../lib/types";
 import { AppShell } from "../../components/AppShell";
 import VideoProjectHome from "./VideoProjectHome";
-import OriginalProject, { CreateOriginal, NarrationStage } from "./OriginalProject";
-import { MusicStage, SampleStage } from "./ProjectShared";
-import { CreateBenchmark, ReportStage, ShotEditor } from "./BenchmarkProject";
+import OriginalProject, { CreateOriginal, NarrationStage, StoryboardStage } from "./OriginalProject";
+import { FinalStage, MusicStage, RemotionTimeline, SampleStage } from "./ProjectShared";
+import { CreateBenchmark, ReplacementStage, ReportStage, ShotEditor } from "./BenchmarkProject";
 import { projectType, sampleApproved, shotReady, type ProjectFile, type ProjectSnapshot } from "./useVideoProject";
 
 const state = vi.hoisted(() => ({
@@ -63,6 +63,30 @@ function makeFile(id: number, kind = "video", values: Record<string, unknown> = 
     url: `/api/files/${id}/media`,
     media_info: { duration_seconds: 4, streams: [{ codec_type: kind === "audio" ? "audio" : "video" }], ...values },
   };
+}
+
+function jobResponse(kind: string, status: string, result?: unknown, payload: Record<string, unknown> = {}, httpStatus = 200) {
+  return new Response(JSON.stringify({
+    id: "job-1", kind, aggregate_id: "project-1", status,
+    stage: status === "succeeded" ? "succeeded" : "running",
+    progress: status === "succeeded" ? 1 : 0,
+    input: { payload }, result, error: status === "failed" ? { message: "后台执行失败" } : null,
+  }), { status: httpStatus });
+}
+
+function jobProtocol(result: unknown, kind: string, payload: Record<string, unknown> = {}) {
+  return (url: string) => {
+    if (url.endsWith("/project-jobs")) return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+    if (url.includes("/project-jobs/")) return jobResponse(kind, "succeeded", result, payload);
+    return undefined;
+  };
+}
+
+function applyUpdate(update: ReturnType<typeof vi.fn>, initial: ProjectSnapshot) {
+  return update.mock.calls.reduce((current, call) => {
+    const patch = call[0];
+    return typeof patch === "function" ? patch(current) : { ...current, ...patch };
+  }, initial);
 }
 
 describe("视频项目导航与首页", () => {
@@ -130,7 +154,12 @@ describe("原创流程门槛", () => {
 
   it("文案为空时按方向生成，已有文案时明确为改写，候选采用后才替换", async () => {
     const task = makeTask({ content_id: "ai-001", source: { yingxu: { revision: 0 } } });
-    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => new Response(JSON.stringify(String(input).includes("yingxu-script-candidate") ? { candidate: "AI 生成文案" } : task), { status: 200 })));
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      return jobProtocol({ candidate: "AI 生成文案" }, "project.script_candidate")(url)
+        || (url.includes("yingxu-script-candidate") ? jobResponse("project.script_candidate", "queued", undefined, {}, 202)
+        : new Response(JSON.stringify(task), { status: 200 }));
+    }));
     render(<CreateOriginal onCreated={vi.fn()} />);
     expect(screen.getByRole("button", { name: "根据叙事方向生成候选文案" })).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText(/正式文案/), { target: { value: "已有文案" } });
@@ -148,12 +177,12 @@ describe("原创流程门槛", () => {
     const request = vi.fn().mockResolvedValue(new Response(JSON.stringify(task), { status: 200 }));
     vi.stubGlobal("fetch", request);
     render(<MemoryRouter initialEntries={["/projects/original/direct-001"]}><Routes><Route path="/projects/original/:id" element={<OriginalProject />} /></Routes></MemoryRouter>);
-    expect(await screen.findByText("direct-001 · 直接恢复项目")).toBeInTheDocument();
+    expect(await screen.findByText(/direct-001 · 直接恢复项目/)).toBeInTheDocument();
     expect(request).toHaveBeenCalledWith("/api/tasks/direct-001", expect.anything());
   });
 
   it("未上传真人旁白时不能生成词级时间码或继续", () => {
-    render(<NarrationStage task={makeTask()} snapshot={makeSnapshot()} update={vi.fn()} onBack={vi.fn()} onNext={vi.fn()} />);
+    render(<NarrationStage task={makeTask()} snapshot={makeSnapshot()} update={vi.fn()} save={vi.fn()} onBack={vi.fn()} onNext={vi.fn()} />);
     expect(screen.getByRole("button", { name: "生成词级时间码（必需）" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "确认旁白与时长 →" })).toBeDisabled();
   });
@@ -177,12 +206,131 @@ describe("原创流程门槛", () => {
     const voice = makeFile(10, "audio");
     const generated = makeFile(12, "audio", { provider: "kimi_cli", renderer: "local_score_synth" });
     const resultTask = makeTask({ files: [voice, generated] });
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify(resultTask), { status: 200 })));
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      return jobProtocol(resultTask, "project.music_generate")(url)
+        || (url.includes("music-generate") ? jobResponse("project.music_generate", "queued", undefined, {}, 202)
+        : new Response(JSON.stringify(resultTask), { status: 200 }));
+    }));
     const props = { task: makeTask({ files: [voice] }), update: vi.fn(), save: vi.fn().mockResolvedValue(makeTask()), onBack: vi.fn(), onNext: vi.fn() };
     render(<MusicStage {...props} snapshot={makeSnapshot({ voiceFileId: 10, musicDirection: "平静" })} />);
     await userEvent.click(screen.getByRole("button", { name: "✦ AI 生成配乐（Kimi）" }));
     await waitFor(() => expect(props.update).toHaveBeenCalledWith(expect.objectContaining({ bgmFileId: 12, musicConfirmed: false })));
     expect(fetch).toHaveBeenCalledWith(expect.stringContaining("music-generate"), expect.anything());
+  });
+
+  it("卡片可直接删除分镜，确认前不修改；单镜生成只在编辑或批量区", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ templates: [] }), { status: 200 })));
+    const first = { id: "a", title: "第一镜", text: "A", desc: "A", duration: 1, source: "Remotion 代码" };
+    const second = { id: "b", title: "第二镜", text: "B", desc: "B", duration: 1, source: "Remotion 代码" };
+    const update = vi.fn();
+    render(<StoryboardStage task={makeTask()} snapshot={makeSnapshot({ shots: [first, second] })} update={update} save={vi.fn()} onBack={vi.fn()} onNext={vi.fn()} />);
+    expect(screen.queryByRole("button", { name: "AI 写代码并生成此镜" })).not.toBeInTheDocument();
+    await userEvent.click(screen.getAllByRole("button", { name: "删除分镜" })[0]);
+    expect(screen.getByText("仅移除分镜，已有素材和生成文件保留")).toBeInTheDocument();
+    expect(update).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "确认删除分镜" }));
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ shots: [second] }));
+  });
+
+  it("AI 分镜先作为候选展示，采用后才保留旧分镜并替换", async () => {
+    const oldShot = { id: "old", title: "旧分镜", text: "旧文案", desc: "旧画面", duration: 2, source: "Remotion 代码" };
+    const newShot = { id: "new", title: "新分镜", text: "正式文案", desc: "代码信息图", duration: 2, source: "Remotion 代码", timing_source: "word_transcript" };
+    const task = makeTask({ source: { yingxu: { revision: 3 } } });
+    const update = vi.fn();
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      const candidate = { candidate: { shots: [newShot], style_summary: "自定义风格", alignment: "estimated_transcript_mismatch", transcript_similarity: 0.7563 } };
+      return jobProtocol(candidate, "project.director_candidate")(url)
+        || (url.includes("video-templates") ? new Response(JSON.stringify({ templates: [] }), { status: 200 })
+        : jobResponse("project.director_candidate", "queued", undefined, {}, 202));
+    }));
+    const props = { task, snapshot: makeSnapshot({ style: "warm", transcript: { words: [{ text: "正式文案", start: 0, end: 2 }] }, shots: [oldShot] }), update, save: vi.fn().mockResolvedValue(task), onBack: vi.fn(), onNext: vi.fn() };
+    render(<StoryboardStage {...props} />);
+    await userEvent.click(screen.getByRole("button", { name: "AI 生成分镜方案" }));
+    expect(await screen.findByText("候选分镜方案 · 尚未采用")).toBeInTheDocument();
+    expect(screen.getByText(/本候选按文案估算时长，未声称真实词级对齐/)).toBeInTheDocument();
+    expect(update).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole("button", { name: "采用这套分镜" }));
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ shots: [expect.objectContaining(newShot)], storyboardHistory: [[oldShot]] }));
+  });
+
+  it("分镜生成失败时错误显示在操作卡片内", async () => {
+    const task = makeTask({ source: { yingxu: { revision: 3 } } });
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      if (url.endsWith("/project-jobs")) return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+      if (url.includes("video-templates")) return new Response(JSON.stringify({ templates: [] }), { status: 200 });
+      return new Response(JSON.stringify({ error: { message: "词级时间码的起止时间无效，请重新生成" } }), { status: 422 });
+    }));
+    render(<StoryboardStage task={task} snapshot={makeSnapshot({ style: "warm", transcript: { words: [{ text: "正式文案", start: 0, end: 2 }] } })} update={vi.fn()} save={vi.fn().mockResolvedValue(task)} onBack={vi.fn()} onNext={vi.fn()} />);
+    const button = screen.getByRole("button", { name: "AI 生成分镜方案" });
+    await userEvent.click(button);
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("词级时间码的起止时间无效");
+    expect(button.closest(".card")).toContainElement(alert);
+  });
+
+  it("创建自定义风格后把文字要求传给编导和 Remotion 代码 Agent", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ templates: [] }), { status: 200 })));
+    const update = vi.fn();
+    const props = { task: makeTask(), snapshot: makeSnapshot(), update, save: vi.fn(), onBack: vi.fn(), onNext: vi.fn() };
+    render(<StoryboardStage {...props} />);
+    await userEvent.click(screen.getByRole("button", { name: "＋ 创建我的风格" }));
+    fireEvent.change(screen.getByLabelText("风格名称"), { target: { value: "品牌科技风" } });
+    fireEvent.change(screen.getByLabelText("画面与材质"), { target: { value: "深色背景与线框产品图" } });
+    fireEvent.change(screen.getByLabelText("配色与字体"), { target: { value: "深蓝、白色，粗体无衬线" } });
+    fireEvent.change(screen.getByLabelText("运动与转场"), { target: { value: "线框逐步绘制，平滑切换" } });
+    await userEvent.click(screen.getByRole("button", { name: "保存并使用风格" }));
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ style: expect.stringMatching(/^custom:/), effectPrompt: expect.stringContaining("线框逐步绘制"), customStyles: [expect.objectContaining({ name: "品牌科技风" })] }));
+  });
+
+  it("Kimi 读取参考图后把可编辑分析结果汇入风格提示", async () => {
+    const analysis = { name: "清线寓言", visualStyle: "AI 细轮廓与大面积留白", writingStyle: "克制表达", avoid: "避免塑料质感", palette: "#f2e6ce", typography: "AI 无衬线", motion: "AI 线条逐步绘制", visualAnalyzedFileId: 42 };
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      return jobProtocol(analysis, "project.style_reference_analysis")(url)
+        || (url.includes("video-templates") ? new Response(JSON.stringify({ templates: [] }), { status: 200 })
+        : url.includes("style-reference-analysis") ? jobResponse("project.style_reference_analysis", "queued", undefined, {}, 202)
+        : new Response(JSON.stringify(makeFile(42, "asset")), { status: 200 }));
+    }));
+    const update = vi.fn();
+    render(<StoryboardStage task={makeTask()} snapshot={makeSnapshot()} update={update} save={vi.fn()} onBack={vi.fn()} onNext={vi.fn()} />);
+    await userEvent.click(screen.getByRole("button", { name: "＋ 创建我的风格" }));
+    fireEvent.change(screen.getByLabelText("风格名称"), { target: { value: "清线寓言" } });
+    fireEvent.change(screen.getByLabelText("画面与材质"), { target: { value: "细轮廓" } });
+    fireEvent.change(screen.getByLabelText("上传参考图片"), { target: { files: [new File(["image"], "reference.png", { type: "image/png" })] } });
+    await userEvent.click(await screen.findByRole("button", { name: "Kimi 分析参考图" }));
+    expect(await screen.findByText("Kimi 已分析图片 #42；请检查并编辑分析结果后再保存。")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "保存并使用风格" }));
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ effectPrompt: expect.stringContaining("AI 细轮廓与大面积留白"), customStyles: [expect.objectContaining({ visualAnalyzedFileId: 42, writingStyle: "克制表达" })] }));
+  });
+
+  it("没有分镜时可以直接手工新增，不必返回旧编辑器", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ templates: [] }), { status: 200 })));
+    const update = vi.fn();
+    render(<StoryboardStage task={makeTask()} snapshot={makeSnapshot()} update={update} save={vi.fn()} onBack={vi.fn()} onNext={vi.fn()} />);
+    await userEvent.click(screen.getAllByRole("button", { name: "＋ 手工新增分镜" })[0]);
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ shots: [expect.objectContaining({ source: "Remotion 代码", title: "镜头 1" })] }));
+  });
+
+  it("原创连续样片只渲染一次，且不重复逐镜生成", async () => {
+    const task = makeTask({ source: { yingxu: { revision: 3 } } });
+    const snapshot = makeSnapshot({ shots: [{ id: "a", title: "镜头 A", text: "A", desc: "A", duration: 1, source: "ai_video", fileId: 10, confirmed: true }] });
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      return jobProtocol(makeFile(20), "project.render_preview")(url)
+        || (url.includes("yingxu-render") ? jobResponse("project.render_preview", "queued", undefined, {}, 202)
+        : new Response(JSON.stringify({}), { status: 200 }));
+    }));
+    render(<SampleStage task={task} snapshot={snapshot} update={vi.fn()} save={vi.fn().mockResolvedValue(task)} continuousOnly requireConfirmed />);
+    await userEvent.click(screen.getByRole("button", { name: "生成连续样片" }));
+    await waitFor(() => expect(vi.mocked(fetch).mock.calls.filter(call => String(call[0]).includes("project-jobs/job-1"))).toHaveLength(1), { timeout: 3000 });
+    const renderCall = vi.mocked(fetch).mock.calls.find(call => String(call[0]).includes("yingxu-render"));
+    expect(renderCall).toBeDefined();
+    expect(vi.mocked(fetch).mock.calls.filter(call => String(call[0]).includes("yingxu-render"))).toHaveLength(1);
+    const body = JSON.parse(String(renderCall?.[1]?.body));
+    expect(body).toEqual({ revision: 3, preview: true });
   });
 
   it("多镜样片逐条真实生成，全部通过才算完成", async () => {
@@ -193,14 +341,23 @@ describe("原创流程门槛", () => {
     ] });
     const update = vi.fn();
     let id = 20;
-    const response = () => new Response(JSON.stringify(makeFile(id++)), { status: 200 });
-    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => response()));
+    const completed: ProjectFile[] = [];
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      if (url.endsWith("/project-jobs")) return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+      if (url.includes("/project-jobs/")) return jobResponse("project.render_preview", "succeeded", completed.at(-1));
+      if (url.includes("yingxu-render")) {
+        completed.push(makeFile(id++));
+        return jobResponse("project.render_preview", "queued", undefined, {}, 202);
+      }
+      return new Response(JSON.stringify({}), { status: 200 });
+    }));
     render(<SampleStage task={task} snapshot={snapshot} update={update} save={vi.fn().mockResolvedValue(task)} />);
     await userEvent.click(screen.getByLabelText("镜头 A"));
     await userEvent.click(screen.getByLabelText("镜头 B"));
     await userEvent.click(screen.getByRole("button", { name: "生成样片" }));
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
-    expect(update).toHaveBeenCalledWith(expect.objectContaining({ sampleFileIds: [20, 21], sampleApprovedFileIds: [] }));
+    await waitFor(() => expect(applyUpdate(update, snapshot).sampleFileIds).toEqual([20, 21]), { timeout: 3000 });
+    expect(applyUpdate(update, snapshot).sampleApprovedFileIds).toEqual([]);
     expect(sampleApproved({ ...snapshot, sampleFileIds: [20, 21], sampleApprovedFileIds: [20] })).toBe(false);
     expect(sampleApproved({ ...snapshot, sampleFileIds: [20, 21], sampleApprovedFileIds: [20, 21] })).toBe(true);
   });
@@ -210,21 +367,28 @@ describe("词级时间码后台进度", () => {
   it("显示真实转写百分比并在完成后保存词语", async () => {
     let finish: (value: Response) => void = () => undefined;
     const pending = new Promise<Response>(resolve => { finish = resolve; });
+    const transcriptResult = (status: string, progress: number, result?: unknown) => new Response(JSON.stringify({
+      id: "job-1", kind: "project.transcript", aggregate_id: "project-1", status,
+      stage: status === "running" ? "transcribing" : status, progress,
+      input: { payload: { file_id: 10, revision: 0 } }, result,
+    }), { status: status === "queued" ? 202 : 200 });
     vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
       const url = String(input);
-      if (url.endsWith("/transcript") && !url.includes("jobs")) return new Response(JSON.stringify({ id: "job-1", status: "queued", progress: 0 }), { status: 202 });
-      if (url.endsWith("/transcript-jobs/job-1")) {
-        if (vi.mocked(fetch).mock.calls.filter(call => String(call[0]).endsWith("/transcript-jobs/job-1")).length === 1) return new Response(JSON.stringify({ id: "job-1", status: "running", stage: "transcribing", progress: 0.5 }), { status: 200 });
+      if (url.endsWith("/project-jobs")) return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+      if (url.endsWith("/transcript")) return transcriptResult("queued", 0);
+      if (url.endsWith("/project-jobs/job-1")) {
+        if (vi.mocked(fetch).mock.calls.filter(call => String(call[0]).endsWith("/project-jobs/job-1")).length === 1) return transcriptResult("running", 0.5);
         return pending;
       }
       throw new Error("unexpected request " + url);
     }));
     const update = vi.fn();
-    render(<NarrationStage task={makeTask({ files: [makeFile(10, "audio")] })} snapshot={makeSnapshot({ voiceFileId: 10 })} update={update} onBack={vi.fn()} onNext={vi.fn()} />);
+    const task = makeTask({ files: [makeFile(10, "audio")] });
+    render(<NarrationStage task={task} snapshot={makeSnapshot({ voiceFileId: 10 })} update={update} save={vi.fn().mockResolvedValue(task)} onBack={vi.fn()} onNext={vi.fn()} />);
     await userEvent.click(screen.getByRole("button", { name: "生成词级时间码（必需）" }));
-    await waitFor(() => expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50"));
-    expect(screen.getByText(/转写中 · 50% · 已用/)).toBeInTheDocument();
-    finish(new Response(JSON.stringify({ id: "job-1", status: "succeeded", progress: 1, result: { words: [{ text: "真实", start: 0, end: 0.4 }] } }), { status: 200 }));
+    await waitFor(() => expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "50"), { timeout: 3000 });
+    expect(screen.getByText(/词级时间码 · 转写中 · 50%/)).toBeInTheDocument();
+    finish(transcriptResult("succeeded", 1, { words: [{ text: "真实", start: 0, end: 0.4 }] }));
     await waitFor(() => expect(update).toHaveBeenCalledWith(expect.objectContaining({ transcript: expect.objectContaining({ words: [{ text: "真实", start: 0, end: 0.4 }] }) })));
   });
 });
@@ -249,6 +413,72 @@ describe("对标报告与逐镜版本", () => {
     expect(screen.getByText("旁白：不适用")).toBeInTheDocument();
     expect(screen.queryByText(/未识别到文本/)).not.toBeInTheDocument();
     expect(screen.queryByText(/使用边界/)).not.toBeInTheDocument();
+  });
+
+  it("导入 ZIP 后把 Kimi 识别结果设为当前风格", async () => {
+    const imported = { id: "art-04", name: "清线寓言", version: "1.0.0", description: "清晰细轮廓", visualStyle: "清晰细轮廓", writingStyle: "克制、冷幽默", avoid: "避免塑料质感", palette: "米色、绿色", typography: "无衬线", motion: "克制揭示", referenceFileIds: [], sourceZipFileId: 50 };
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      return jobProtocol(imported, "project.style_import")(url)
+        || (url.includes("video-templates") ? new Response(JSON.stringify({ templates: [] }), { status: 200 })
+        : url.includes("yingxu-files") ? new Response(JSON.stringify(makeFile(50, "asset")), { status: 201 })
+        : url.includes("style-import") ? jobResponse("project.style_import", "queued", undefined, {}, 202)
+        : Promise.reject(new Error("unexpected request " + url)));
+    }));
+    const update = vi.fn();
+    const snapshot = makeSnapshot({
+      workflow_stage: 2,
+      benchmark_report: { source_file_id: 1 },
+      shots: [{ id: "scene-1", title: "镜头 01", text: "", desc: "原画面", duration: 2, source: "reference" }],
+    });
+    render(<ReplacementStage task={makeTask({ files: [makeFile(1)] })} snapshot={snapshot} update={update} save={vi.fn()} onBack={vi.fn()} onNext={vi.fn()} />);
+
+    fireEvent.change(screen.getByLabelText("导入风格 ZIP"), { target: { files: [new File(["zip"], "ART-04-style.zip", { type: "application/zip" })] } });
+
+    await waitFor(() => expect(applyUpdate(update, snapshot).customStyles).toEqual([imported]), { timeout: 3000 });
+    const patch = update.mock.calls.at(-1)?.[0];
+    expect(patch.customStyles).toEqual([imported]);
+    expect(patch.style).toBe("custom:art-04");
+    expect(patch.effectPrompt).toContain("清晰细轮廓");
+    expect(patch.effectPrompt).toContain("避免塑料质感");
+    expect(patch.customStyles[0].writingStyle).toBe("克制、冷幽默");
+  });
+
+  it("批量生成前可选择内置或自定义风格", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ templates: [{ key: "minimal", name: "极简线条", category: "信息图", status: "stable", preview_url: "/preview.png", description: "线条与留白" }] }), { status: 200 })));
+    const snapshot = makeSnapshot({
+      workflow_stage: 2,
+      benchmark_report: { source_file_id: 1, duration_seconds: 2, transcript_status: "not_applicable", scene_detection: "ffmpeg_scene_0.25" },
+      shots: [{ id: "scene-1", title: "镜头 01", text: "原旁白", desc: "原画面说明", duration: 2, source: "reference", original_start_seconds: 0, original_end_seconds: 2 }],
+    });
+    render(<ReplacementStage task={makeTask({ files: [makeFile(1)] })} snapshot={snapshot} update={vi.fn()} save={vi.fn()} onBack={vi.fn()} onNext={vi.fn()} />);
+    expect(await screen.findByText(/确定画风/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "＋ 创建我的风格" })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /极简线条/ })).toBeInTheDocument();
+  });
+
+  it("重新生成时清除当前画面引用并保留历史 AI 版本", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      return jobProtocol(makeFile(99), "project.ai_video")(url)
+        || (url.includes("ai-video") ? jobResponse("project.ai_video", "queued", undefined, {}, 202)
+        : new Response(JSON.stringify({}), { status: 200 }));
+    }));
+    const save = vi.fn().mockResolvedValue(makeTask({ source: { yingxu: { revision: 7 } } }));
+    const update = vi.fn();
+    const files = [makeFile(1), makeFile(12)];
+    const snapshot = makeSnapshot({
+      benchmark_report: { source_file_id: 1 },
+      shots: [{ id: "scene-1", title: "镜头 01", text: "原旁白", desc: "原画面说明", duration: 2, source: "ai_video", fileId: 12, aiCandidateFileIds: [12] }],
+    });
+    render(<ShotEditor task={makeTask({ files })} snapshot={snapshot} files={files} selected={0} update={update} save={save} onClose={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "✦ AI 生成新版本（Kimi + Remotion）" }));
+
+    await waitFor(() => expect(save).toHaveBeenCalled());
+    const generationSnapshot = save.mock.calls[0][0] as ProjectSnapshot;
+    expect(generationSnapshot.shots[0]).toEqual(expect.objectContaining({ source: "Remotion 代码", desc: "原画面说明", fileId: undefined }));
+    await waitFor(() => expect(applyUpdate(update, snapshot).shots[0]).toEqual(expect.objectContaining({ source: "ai_video", fileId: 99, aiCandidateFileIds: [12, 99] })));
   });
 
   it("点击报告卡片跳转到该镜真实开始时间", async () => {
@@ -289,5 +519,116 @@ describe("对标报告与逐镜版本", () => {
     expect(shotReady(base, [file])).toBe(false);
     expect(shotReady({ ...base, fill_method: "freeze" }, [file])).toBe(true);
     expect(shotReady({ ...base, duration: 1, audio_source: "replace" }, [file])).toBe(false);
+  });
+});
+
+describe("AI 旁白候选与恢复", () => {
+  const candidate = { candidate: "清理后的旁白", source_text: "原始旁白", source_file_id: 10, revision: 2, audio_generated: false };
+
+  it("生成候选并由用户采用，保留当前音频、旧文本和旧时间码", async () => {
+    const task = makeTask({ files: [makeFile(10, "audio")], source: { yingxu: { revision: 2 } } });
+    const snapshot = makeSnapshot({
+      voiceFileId: 10,
+      narrationText: "原始旁白",
+      transcript: { words: [{ text: "原始旁白", start: 0, end: 1 }], status: "succeeded" },
+    });
+    const update = vi.fn();
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      return jobProtocol(candidate, "project.narration_candidate")(url)
+        || (url.includes("yingxu-narration-candidate") ? jobResponse("project.narration_candidate", "queued", undefined, {}, 202)
+        : new Response(JSON.stringify({}), { status: 200 }));
+    }));
+    render(<NarrationStage task={task} snapshot={snapshot} update={update} save={vi.fn().mockResolvedValue(task)} onBack={vi.fn()} onNext={vi.fn()} />);
+
+    await userEvent.click(screen.getByRole("button", { name: "✦ AI 生成旁白修改稿" }));
+    expect(await screen.findByLabelText("AI 旁白修改候选")).toHaveValue("清理后的旁白");
+    expect(screen.getByLabelText("当前旁白")).toHaveAttribute("src", "/api/files/10/media");
+    expect(screen.getByLabelText("当前旁白修改稿")).toHaveValue("原始旁白");
+    await userEvent.click(screen.getByRole("button", { name: "采用修改稿，保留当前音频" }));
+
+    const saved = applyUpdate(update, snapshot);
+    expect(saved.narrationText).toBe("清理后的旁白");
+    expect(saved.voiceFileId).toBe(10);
+    expect(saved.manuscript.text).toBe("正式文案");
+    expect(saved.transcript?.words).toHaveLength(1);
+    expect(saved.transcriptStale).toBe(true);
+    expect(saved.narrationVersions[0]).toEqual(expect.objectContaining({ text: "原始旁白", voiceFileId: 10 }));
+    expect(saved.narrationVersions[0].transcript.words).toHaveLength(1);
+  });
+
+  it("重开页面恢复同版本候选，但不重放旧 revision 候选", async () => {
+    const recovered = await jobResponse("project.narration_candidate", "succeeded", candidate, { revision: 2 }).json();
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async () => new Response(JSON.stringify({ jobs: [recovered] }), { status: 200 })));
+    const task = makeTask({ files: [makeFile(10, "audio")], source: { yingxu: { revision: 2 } } });
+    const props = { snapshot: makeSnapshot({ voiceFileId: 10 }), update: vi.fn(), save: vi.fn().mockResolvedValue(task), onBack: vi.fn(), onNext: vi.fn() };
+    const first = render(<NarrationStage {...props} task={task} />);
+    expect(await screen.findByLabelText("AI 旁白修改候选")).toHaveValue("清理后的旁白");
+    first.unmount();
+
+    render(<NarrationStage {...props} task={makeTask({ files: task.files, source: { yingxu: { revision: 3 } } })} />);
+    await screen.findByText(/AI 旁白修改稿 · 已完成/);
+    expect(screen.queryByLabelText("AI 旁白修改候选")).not.toBeInTheDocument();
+  });
+});
+
+describe("应用内 Remotion 时间线与旧交付关联", () => {
+  it("使用真实分镜编辑时长，保留旧文件并使旧验收失效", async () => {
+    const task = makeTask({ source: { yingxu: { revision: 4 } } });
+    const snapshot = makeSnapshot({
+      shots: [
+        { id: "a", title: "第一镜", text: "A", desc: "A", duration: 2, source: "Remotion 代码" },
+        { id: "b", title: "第二镜", text: "B", desc: "B", duration: 3, source: "Remotion 代码" },
+      ],
+      sampleFileIds: [11], sampleApprovedFileIds: [11], sampleApprovedFileId: 11,
+      finalFileId: 22, finalApprovedFileId: 22, musicConfirmed: true,
+    });
+    const update = vi.fn();
+    const save = vi.fn().mockResolvedValue(task);
+    render(<RemotionTimeline task={task} snapshot={snapshot} files={[]} update={update} save={save} />);
+    expect(screen.getByText(/总长 5.00 秒/)).toBeInTheDocument();
+    expect(document.querySelector("iframe")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "时间线镜头 2" }));
+    fireEvent.change(screen.getByLabelText("镜头时长（秒）"), { target: { value: "4" } });
+
+    const edited = applyUpdate(update, snapshot);
+    expect(edited.shots[1].duration).toBe(4);
+    expect(edited.sampleFileIds).toEqual([11]);
+    expect(edited.finalFileId).toBe(22);
+    expect(edited.sampleApprovedFileIds).toEqual([]);
+    expect(edited.sampleApprovedFileId).toBeUndefined();
+    expect(edited.finalApprovedFileId).toBeUndefined();
+    expect(edited.musicConfirmed).toBe(false);
+    await userEvent.click(screen.getByRole("button", { name: "保存时间线修改" }));
+    expect(save).toHaveBeenCalled();
+  });
+
+  it("旧成片、下载和原审核批次保持关联，推送不等于公开发布", async () => {
+    const final = makeFile(20, "video");
+    const task = makeTask({
+      files: [final],
+      source: {
+        yingxu: { revision: 4 },
+        yingxu_handoff: { file_id: 20, review_batch_id: "review_old" },
+      },
+    });
+    const snapshot = makeSnapshot({
+      shots: [{ id: "a", title: "镜头", text: "A", desc: "A", duration: 2, source: "Remotion 代码" }],
+      finalFileId: 20,
+      finalApprovedFileId: 20,
+    });
+    vi.stubGlobal("fetch", vi.fn().mockImplementation(async input => {
+      const url = String(input);
+      if (url.endsWith("/project-jobs")) return new Response(JSON.stringify({ jobs: [] }), { status: 200 });
+      return new Response(JSON.stringify(task), { status: 200 });
+    }));
+    render(<MemoryRouter initialEntries={["/"]}><Routes><Route path="/" element={<FinalStage task={task} snapshot={snapshot} update={vi.fn()} save={vi.fn().mockResolvedValue(task)} onBack={vi.fn()} />} /><Route path="/review" element={<div>进入原审核批次 review_old</div>} /></Routes></MemoryRouter>);
+    expect(screen.getByLabelText("当前项目成片")).toHaveAttribute("src", "/api/files/20/media");
+    expect(screen.getByRole("link", { name: "下载成片" })).toHaveAttribute("href", "/api/files/20/media?download=1");
+    expect(screen.getByText(/推送发布中心不等于公开发布/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "推送到发布中心" }));
+    expect(await screen.findByText("进入原审核批次 review_old")).toBeInTheDocument();
+    const handoff = vi.mocked(fetch).mock.calls.find(call => String(call[0]).includes("yingxu-handoff"));
+    expect(JSON.parse(String(handoff?.[1]?.body))).toEqual({ file_id: 20, revision: 4 });
   });
 });

@@ -205,7 +205,7 @@ def main():
                 current = json.loads((root / "data/desktop-session.json").read_text())
                 os.kill(int(current["pid"]), 0)
                 with urllib.request.urlopen(
-                    "http://127.0.0.1:{}/demo/".format(int(current["port"])), timeout=1
+                    "http://127.0.0.1:{}/".format(int(current["port"])), timeout=1
                 ) as response:
                     if response.status != 200:
                         raise ValueError("not ready")
@@ -286,10 +286,7 @@ def main():
         app.DB_PATH,
         app.ROOT,
         app.create_task,
-        {
-            "video.produce": app.produce_video_task,
-            "video.preview": app.produce_visual_preview,
-        },
+        app.background_job_executors(),
     )
     # Delivery stops at platform prefill. Final platform publish remains a human action.
     app.V2.publishing_execution_enabled = False
@@ -344,7 +341,7 @@ def main():
         opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
         )
-        with opener.open(f"http://127.0.0.1:{server.server_port}/demo/") as response:
+        with opener.open(f"http://127.0.0.1:{server.server_port}/") as response:
             assert response.status == 200
         with opener.open(
             f"http://127.0.0.1:{server.server_port}/api/v2/license"

@@ -1,0 +1,49 @@
+{
+  "job_id": "job_593f84903941423e8daf",
+  "application": {
+    "pid": 84454,
+    "cwd": "/Volumes/Samsung_T5/kimicode/AI-Auto-Content-Marketing-System",
+    "CONTENT_AGENT_ROOT": "/Volumes/EXTERNAL_USB/kimi/storage/YingxuKimiCollectionReview",
+    "CONTENT_AGENT_DB": "/Volumes/EXTERNAL_USB/kimi/storage/YingxuKimiCollectionReview/data/content-agent.db",
+    "worker_db_path": "/Volumes/EXTERNAL_USB/kimi/storage/YingxuKimiCollectionReview/data/content-agent.db",
+    "connection": "sqlite3.connect(str(target), timeout=15) followed by PRAGMA foreign_keys=ON, PRAGMA busy_timeout=15000, PRAGMA journal_mode=WAL",
+    "relative_path_or_workspace_copy": false
+  },
+  "kimi_child": {
+    "cwd": "/Volumes/EXTERNAL_USB/kimi/storage/YingxuKimiCollectionReview",
+    "command": "kimi --agent-file <agent> -p <request> --output-format stream-json",
+    "environment": "inherits app environment; explicit launch values were CONTENT_AGENT_ROOT, CONTENT_AGENT_DB, CONTENT_AGENT_MEDIA_BASE_URL, YINGXU_OPENSSL",
+    "failure_mapping": "a non-zero CLI exit becomes PROCESS_FAILED, not the observed WORKER_ERROR; this was an application SQLite error"
+  },
+  "native_evidence": {
+    "timestamp": "2026-11-17 20:20:41.713",
+    "process": "Python[84454:3396b8]",
+    "message": "os_unix.c:49455: (2) open(/Volumes/EXTERNAL_USB/kimi/storage/YingxuKimiCollectionReview/data/content-agent.db-wal) - No such file or directory",
+    "job_failed_at": "2026-11-17T12:20:43.147Z",
+    "python_traceback_available": false,
+    "call_frame_boundary": "Existing wb_events and worker logs only retain WORKER_ERROR. It is not possible to prove whether the failing connect() was the heartbeat or the following upsert_item."
+  },
+  "filesystem": {
+    "mount": "/dev/disk5s1 on /Volumes/EXTERNAL_USB (apfs, local, nodev, nosuid, journaled, noowners)",
+    "free_space": "2.7Ti available",
+    "database_file_owner": "yangliu:staff",
+    "database_file_mode": "-rw-r--r--",
+    "database_birth": "2026-11-13 14:34:55; inode unchanged, no evidence of workspace replacement",
+    "integrity_check_after_failure": "ok",
+    "permission_or_capacity_failure_evidence": false,
+    "external_disconnect_evidence": false
+  },
+  "reproduction": {
+    "normal_short_connection_stress": "8 threads x 120 rounds = 960 temporary connect/write/close cycles on the same external volume; zero errors, so short-lived connections alone are not a sufficient cause",
+    "temporary_wal_deletion": "Deleting a temporary WAL while a connection was active produced sqlite3.OperationalError: disk I/O error, proving WAL loss can interrupt SQLite connections; this does not identify who removed the production WAL",
+    "hot_upsert_recovery": "A temporary TopicService upsert_item with the first connect failing as 'unable to open database file' succeeded on the second call and saved one xhs_hot item; integrity_check=ok; no platform call"
+  },
+  "code_fix": {
+    "file": "content_workbench/storage/db.py",
+    "behavior": "connect() retries exactly once after 50ms only for sqlite3.OperationalError containing 'unable to open database file'; other errors and persistent failure still propagate",
+    "test": "tests/test_reliability_repairs.py first failed because no retry existed, then passed after the fix",
+    "verification": "47 tests passed across tests.test_reliability_repairs, tests.test_topics, tests.test_xiaohongshu_collection and tests.test_kimi_browser_collection; Ruff I001 and diff check passed",
+    "full_sync_repeated": false
+  },
+  "conclusion": "The database path, cwd and permissions were correct. The concrete failure was transient WAL unavailability during application SQLite connection handling, with immediate subsequent writes succeeding. A bounded connection retry now handles this lifecycle transient. The actor that removed or hid the production WAL and the exact Python frame remain unproven; external disk failure is not claimed."
+}

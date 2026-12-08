@@ -40,3 +40,11 @@
 - 已验证：1200×1200 素材 `asset_ea04d50b0fa240d99bce`，画面包含“选题、制作、审核、发布”和人工终审，中文可读；不是仅验证接口返回。
 - Kimi CLI 不直接输出位图，文档和界面不得把它写成通用文生图模型。SVG 安全检查、Remotion 失败或中文布局不合格都应阻止交付。
 - 自动回归：`test_article_image_services.py`；相关页面为 `ImageProviderSettings.tsx`、`ArticleImageTools.tsx`、`ArticleCreativePlan.tsx`。
+
+
+## 2026-11-17 真实写作、导出与 AI 插画
+
+- P08-C05／C06 的文章大纲和正文继续使用真实后台任务、revision/CAS 与人工编辑；P08-C13 只从当前已批准正文导出，保留 Markdown、HTML、ZIP 与资产关联，不用按钮或 HTTP 200 代替文件验收。
+- P08-C10 的 AI 插画由 Kimi 生成 SVG，经安全校验后由 Remotion 输出真实 PNG 并写入 `wb_assets`，不表述为通用文生图模型。
+- 本轮文章真实大纲、正文、导出和 AI 生图回归已通过；前端 48 个文件、161 项测试与生产构建通过。
+- Wikimedia 请求出现 429，真实图片采用仍未验证；搜索成功或占位内容不得记为已采用。

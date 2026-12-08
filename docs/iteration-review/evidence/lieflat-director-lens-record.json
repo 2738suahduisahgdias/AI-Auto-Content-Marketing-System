@@ -1,0 +1,85 @@
+{
+  "id": "2026-12-04-lieflat-director-lens-library",
+  "date": "2026-12-04",
+  "title": "导演原则与 Lieflat Lens 64 条镜头入库",
+  "summary": "素材库新增一级栏目“导演”，整理 12 条 AI 视频指导原则与反例；将 Lieflat Lens 64 条镜头归入动效白模和运镜光影，提供本地真实预览、实现状态、提示词和非商业许可边界。",
+  "entry": "http://127.0.0.1:8847/demo/library/director",
+  "changes": [
+    "新增导演一级栏目和 12 条映序整理原则，详情包含目标、执行项、避免项、检查清单、提示词与来源。",
+    "将 Lieflat Lens 64 条、8 章镜头归入动效白模和运镜光影，保留中英文名、章节、提示词和实现状态。",
+    "#16 为反例、#32 为节奏原则、#15／#37 为自定义实现，其他条目仅标注官方生产映射说明，不冒充完整公开生产组件。",
+    "使用官方 lens/index.html 离线生成 64 个 MP4 和 64 张真实 WebP 封面，主应用不执行第三方代码。",
+    "渲染支持断点续跑和来源哈希校验；封面选择四个采样点中信息最清晰的帧，并修复 poster.webp 文件名和真实编码。",
+    "媒体迁移到外置盘并保留 webapp/public/library/lieflat-lens 符号链接，旧目录保留回滚备份。"
+  ],
+  "verification": [
+    "64 个 MP4 均为 H.264、960×540、8fps、4.250 秒；64 张封面均为真实 WebP、960×540；manifest 64 条、0 失败。",
+    "Python 渲染与封面回归 10 项测试（覆盖率 92.86%）、Ruff format/check 通过。",
+    "素材库、导航和来源 35 项定向测试通过；全量 50 个前端测试文件、192 项测试通过；生产构建通过。",
+    "Impeccable detect 对本次相关 UI 文件无发现。",
+    "真实浏览器验证导演详情、提示词复制、#16 反例及视频、#01 推近、#32 节奏原则、#64 结尾落版和移动布局。"
+  ],
+  "unverified": [
+    "Lens 为 64 条而非 110+；公开仓库只有精选生产资源，未宣称完整 60 个组件已经公开或接入。",
+    "PolyForm Noncommercial 1.0.0 仅覆盖非商业用途，商业产品和客户项目仍需单独授权。",
+    "主应用参数化生产渲染、Kimi／Codex 自动拆解、安装版、其他电脑和 DMG 未验证，未公开发布。"
+  ],
+  "files": [
+    "webapp/src/pages/directorLibraryData.ts",
+    "webapp/src/pages/lensLibraryData.ts",
+    "webapp/src/pages/materialLibraryData.ts",
+    "webapp/src/pages/MaterialLibrary.tsx",
+    "webapp/src/pages/MaterialLibraryOfficial.tsx",
+    "webapp/src/components/AppShell.tsx",
+    "webapp/scripts/import-lieflat-lens.mjs",
+    "webapp/scripts/render-lieflat-lens-previews.py",
+    "tests/test_lieflat_lens_previews.py",
+    "webapp/public/library/lieflat-lens/catalog.json",
+    "/Volumes/EXTERNAL_USB/kimi/storage/library/lieflat-lens/",
+    "docs/iteration-review/evidence/lieflat-director-lens-record.json",
+    "docs/iteration-review/iterations/2026-12-04-lieflat-director-lens-library.md",
+    "docs/FUNCTION_IDS.md",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ],
+  "assets": {
+    "root": "/Volumes/EXTERNAL_USB/kimi/storage/library/lieflat-lens",
+    "publicSymlink": "webapp/public/library/lieflat-lens",
+    "backup": "webapp/.lieflat-lens-migration-backup",
+    "catalogCount": 64,
+    "posterCount": 64,
+    "videoCount": 64,
+    "videoCodec": "h264",
+    "width": 960,
+    "height": 540,
+    "fps": 8,
+    "durationSeconds": 4.25,
+    "posterFormat": "WEBP",
+    "failures": 0
+  },
+  "sourceBoundaries": {
+    "directorSource": "Lieflat Code Video 视频与公开制作指南 · 映序整理",
+    "lensEntries": 64,
+    "marketingCountNotUsed": "110+",
+    "productionMappingClaim": "官方说明 60 条有生产映射，但公开仓库只含精选生产资源",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "commercialUse": "需要另行书面授权"
+  },
+  "checks": {
+    "pythonTests": "10/10 passed",
+    "pythonCoverage": "92.86%",
+    "targetedTests": "35/35 passed",
+    "fullTests": "50 files, 192/192 passed",
+    "productionBuild": "passed",
+    "ruff": "passed",
+    "impeccable": "no findings",
+    "realBrowser": "导演、复制、#01、#16、#32、#64 与移动端通过"
+  },
+  "screenshots": [
+    "lieflat-director-detail.png",
+    "lieflat-lens-anti-example.png",
+    "lieflat-lens-dolly-in.png",
+    "lieflat-lens-end-lockup.png",
+    "lieflat-lens-mobile.png"
+  ]
+}

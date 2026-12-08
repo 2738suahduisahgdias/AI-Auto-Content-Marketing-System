@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import io
+import json
 import subprocess
 import tempfile
 import unittest
@@ -85,6 +86,7 @@ class VideoProjectCase(unittest.TestCase):
                 "usage_boundary": "本人制作",
             }
         )
+        progress = mock.Mock()
         with (
             mock.patch("app.resolved_task_file", return_value=media),
             media.open("rb") as handle,
@@ -100,6 +102,7 @@ class VideoProjectCase(unittest.TestCase):
                     "usage_boundary": "本人制作",
                     "focus": "镜头节奏",
                 },
+                context=progress,
             )
         snapshot = result["source"]["yingxu"]["snapshot"]
         report = snapshot["benchmark_report"]
@@ -109,6 +112,8 @@ class VideoProjectCase(unittest.TestCase):
         self.assertTrue(snapshot["shots"])
         self.assertIn("transcript_status", report)
         self.assertEqual(1, snapshot["transcript_runs"])
+        self.assertEqual(1, progress.progress.call_args.args[1])
+        self.assertRegex(progress.progress.call_args.args[0], r"已提取关键帧 \d+/\d+")
         for shot in snapshot["shots"]:
             self.assertIn("start_seconds", shot)
             self.assertIn("end_seconds", shot)
@@ -496,6 +501,51 @@ class VideoProjectCase(unittest.TestCase):
         self.assertEqual(0, payload["shot_index"])
         self.assertTrue(result["media_info"]["ai_candidate"])
 
+    def test_ai_video_candidate_ignores_unselected_empty_reference_shots(self):
+        task = app.create_task({"title": "Kimi 对标单镜", "source_type": "benchmark"})
+        saved = app.save_yingxu(
+            task,
+            {
+                "revision": 0,
+                "snapshot": {
+                    "shots": [
+                        {
+                            "title": "原片第一镜",
+                            "text": "",
+                            "desc": "原片开场",
+                            "duration": 1,
+                            "source": "reference",
+                        },
+                        {
+                            "title": "原片第二镜",
+                            "text": "",
+                            "desc": "原片过渡",
+                            "duration": 1,
+                            "source": "reference",
+                        },
+                        {
+                            "title": "选中第三镜",
+                            "text": "生成文案",
+                            "desc": "原片第三镜解读：人物指向流程图",
+                            "duration": 2,
+                            "source": "Remotion 代码",
+                        },
+                    ],
+                },
+            },
+        )
+
+        props = app.yingxu_render_props(
+            saved, preview=True, shot_index=2, candidate=True
+        )
+
+        self.assertEqual(1, len(props["scenes"]))
+        self.assertEqual("2", props["scenes"][0]["id"])
+        self.assertEqual(
+            "原片第三镜解读：人物指向流程图", props["scenes"][0]["description"]
+        )
+        self.assertEqual(2, props["durationSeconds"])
+
     def test_ai_music_synthesis_writes_real_wav(self):
         from content_workbench.media.ai_music import synthesize
 
@@ -545,6 +595,95 @@ class VideoProjectCase(unittest.TestCase):
         self.assertEqual("local_score_synth", generated["media_info"]["renderer"])
         self.assertEqual(1, generated["media_info"]["duration_seconds"])
 
+    def test_project_operation_result_is_recoverable_from_job_store(self):
+        from types import SimpleNamespace
+        from content_workbench.jobs.store import JobStore
+        from content_workbench.jobs.worker import Worker
+        from content_workbench.storage.db import expand_schema
+
+        with app.connect() as conn:
+            expand_schema(conn)
+        task = app.create_task({"title": "可恢复文案任务", "source_type": "original"})
+        store = JobStore(app.DB_PATH)
+        old_v2 = app.V2
+        app.V2 = SimpleNamespace(jobs=store)
+        try:
+            job = app.enqueue_project_operation(
+                "script_candidate", task, {"revision": 0}
+            )
+            worker = Worker(
+                app.DB_PATH,
+                {"project.script_candidate": app.project_operation_job},
+                app.ROOT,
+                allowed_kinds=["project.script_candidate"],
+            )
+            with mock.patch.object(
+                app,
+                "yingxu_script_candidate",
+                return_value={"candidate": "真实后台候选", "revision": 0},
+            ) as generate:
+                leased = store.lease(
+                    worker.owner, kinds=["project.script_candidate"]
+                )
+                self.assertIsNotNone(leased)
+                worker.execute(leased)
+            recovered = JobStore(app.DB_PATH).get(job["id"])
+            self.assertEqual("succeeded", recovered["status"])
+            self.assertEqual("真实后台候选", recovered["result"]["candidate"])
+            self.assertEqual(task["content_id"], recovered["aggregate_id"])
+            self.assertEqual(0, recovered["input"]["payload"]["revision"])
+            generate.assert_called_once_with(task, {"revision": 0})
+        finally:
+            app.V2 = old_v2
+
+    def test_narration_candidate_preserves_current_audio_text_and_revision(self):
+        task = app.create_task({"title": "旁白候选", "source_type": "original"})
+        source = self.root / "保留.wav"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", str(source)],
+            check=True,
+            capture_output=True,
+        )
+        with source.open("rb") as handle:
+            voice = app.upload_file(task, "audio", source.name, (handle, source.stat().st_size), studio=True)
+        task["files"].append(voice)
+        saved = app.save_yingxu(
+            task,
+            {
+                "revision": 0,
+                "snapshot": {
+                    "voiceFileId": voice["id"],
+                    "narrationText": "原始旁白，嗯，保留全部数字 42。",
+                    "manuscript": {"title": "正式稿", "text": "正式文章不变"},
+                    "transcript": {"words": [{"text": "原始旁白", "start": 0, "end": 1}]},
+                    "shots": [],
+                },
+            },
+        )
+        before = json.loads(json.dumps(saved["source"]["yingxu"]))
+        config = {
+            "prompt": "脚本 Agent",
+            "timeout_seconds": 30,
+            "engine": "kimi_cli",
+            "model": "default_unpinned",
+        }
+        with (
+            mock.patch.object(app, "get_ai_status", return_value={"ready": True}),
+            mock.patch.object(app, "agent_runtime", return_value=config),
+            mock.patch.object(app, "writing_context", return_value=("写作规范", "")),
+            mock.patch.object(
+                app, "run_kimi_agent_json", return_value={"master": "原始旁白，保留全部数字 42。"}
+            ) as complete,
+        ):
+            result = app.yingxu_narration_candidate(saved, {"revision": 1})
+        self.assertEqual("原始旁白，保留全部数字 42。", result["candidate"])
+        self.assertEqual(saved["source"]["yingxu"]["snapshot"]["narrationText"], result["source_text"])
+        self.assertEqual(voice["id"], result["source_file_id"])
+        self.assertFalse(result["audio_generated"])
+        self.assertEqual(before, saved["source"]["yingxu"])
+        self.assertIn("不生成音频", complete.call_args.args[1])
+        self.assertIn("不要输出 candidate、analysis、notes、platforms", complete.call_args.args[1])
+
     def test_render_self_test_tolerates_already_removed_temp_dir(self):
         old_public = app.REMOTION_PUBLIC
         app.REMOTION_PUBLIC = self.root / "remotion-public"
@@ -576,7 +715,10 @@ class VideoProjectCase(unittest.TestCase):
                 frontmatter = content.split("---", 2)[1]
                 self.assertIn("name:", frontmatter)
                 self.assertIn("description:", frontmatter)
-                if agent_file.name == "visual-analysis-agent.md":
+                if agent_file.name in (
+                    "visual-analysis-agent.md",
+                    "style-import-agent.md",
+                ):
                     self.assertIn("- ReadMediaFile", frontmatter)
                 elif agent_file.name == "douyin-collection-agent.md":
                     self.assertIn("- mcp__chrome-persistent__", frontmatter)

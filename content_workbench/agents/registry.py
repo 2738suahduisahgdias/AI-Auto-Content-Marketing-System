@@ -271,6 +271,18 @@ AGENTS = {
         "prompt": True,
         "connected": True,
     },
+    "style_import_agent": {
+        "name": "风格导入Agent",
+        "description": "读取风格 ZIP 中的 JSON 与参考图片并生成统一风格模板",
+        "engines": ["codex_cli", "kimi_cli"],
+        "engine": "kimi_cli",
+        "model": "default_unpinned",
+        "timeout": 900,
+        "attempts": 2,
+        "concurrency": 1,
+        "prompt": True,
+        "connected": True,
+    },
     "audio_separation_agent": {
         "name": "声音分离规划Agent",
         "description": "规划分离方案并由本地 Demucs 输出人声与伴奏",

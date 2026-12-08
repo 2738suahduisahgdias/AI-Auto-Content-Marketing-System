@@ -27,7 +27,7 @@ const sourceCopy: Record<TopicSource, { title: string; eyebrow: string; descript
 const douyinViews: { id: DouyinView; label: string }[] = [{ id: "hot", label: "热点选题" }, { id: "featured", label: "精选选题" }, { id: "competitor", label: "竞对选题" }, { id: "high_praise", label: "高赞选题" }];
 const xiaohongshuViews: { id: XiaohongshuView; label: string }[] = [{ id: "hot", label: "热点选题" }, { id: "featured", label: "精选选题" }, { id: "competitor", label: "竞对选题" }, { id: "high_praise", label: "高赞选题" }];
 const jobNames: Record<string, string> = { "topics.sync": "同步抖音快照", "topics.cover": "重新获取封面", "topics.xhs_sync": "同步个人小红书收藏夹", "topics.xhs_login": "个人小红书登录", "topics.industry": "同步行业热点与推荐", "topics.recommend": "生成选题推荐", "topics.login": "抖音采集窗口登录", "topics.metadata_backfill": "补全作者与互动", "research.analyze": "下载所选素材", "research.probe": "读取小红书素材与档位", "research.snapshot": "解析微信链接公开快照", "accounts.sync": "同步账号数据", "accounts.login": "平台登录窗口" };
-const activeStatuses = ["queued", "leased", "running", "retry_wait"];
+const activeStatuses = ["queued", "leased", "running", "retry_wait", "cancel_requested"];
 const collectionMetadataKeys = ["author_name", "author_followers", "like_count", "comment_count"];
 
 function syncSummary(last: Json | null) {
@@ -77,7 +77,19 @@ const jobStageNames: Record<string, string> = {
   kimi_xiaohongshu_probe: "Kimi 正在探测素材与档位",
   kimi_xiaohongshu_probe_completed: "素材探测完成，等待用户选择",
   kimi_xiaohongshu_download: "Kimi 正在下载所选素材",
-  kimi_xiaohongshu_download_completed: "素材下载完成",
+  kimi_xiaohongshu_download_completed: "素材下载与文件校验完成",
+  kimi_douyin_download: "Kimi 正在下载真实视频",
+  kimi_douyin_download_completed: "视频下载与文件校验完成",
+  industry_public_metadata: "正在读取公开行业资讯",
+  all_topic_analysis: "正在综合真实来源生成推荐",
+  douyin_topic_analysis: "正在分析抖音真实来源",
+  xiaohongshu_topic_analysis: "正在分析小红书真实来源",
+  industry_topic_analysis: "正在分析行业真实来源",
+  queued: "等待后台领取任务",
+  leased: "后台已领取任务",
+  running: "正在准备任务",
+  retry_wait: "等待自动重试",
+  cancel_requested: "正在取消任务",
   failed: "执行失败",
   cancelled: "任务已取消",
   succeeded: "处理完成",
@@ -93,7 +105,8 @@ function JobList({ jobs, all = false }: { jobs: Job[]; all?: boolean }) {
     const sourceSummary = stats ? Object.entries(sourceNames).map(([key, label]) => `${label} ${Number(stats[key] || 0)} 条`).join(" · ") : "";
     return <article className="topic-job" key={job.id}>
       <div className="topic-job-head"><div><strong>{jobNames[job.kind] || job.kind}</strong><small>{jobStatusNames[job.status] || "处理中"} · {displayTime(job.created_at)}</small></div><Badge tone={job.status === "succeeded" && job.result?.status !== "partial" ? "green" : ["failed", "unknown_remote"].includes(job.status) ? "red" : "orange"}>{job.result?.status === "partial" ? "部分完成" : jobStatusNames[job.status] || job.status}</Badge></div>
-      {activeStatuses.includes(job.status) && <Progress value={job.progress ?? 0} />}
+      {activeStatuses.includes(job.status) && job.kind === "topics.metadata_backfill" && typeof job.progress === "number" && <Progress value={job.progress} />}
+      {activeStatuses.includes(job.status) && job.kind !== "topics.metadata_backfill" && <Busy label="持久任务正在执行；没有可核验的工作量比例时不显示百分比。" />}
       {job.stage && <p><small>当前阶段：{jobStageNames[job.stage] || job.stage}</small></p>}
       {stats?.provider === "kimi_cli" && <p><small>采集执行：Kimi CLI 浏览器操作 · {typeof stats.total === "number" ? `已检查 ${stats.processed ?? stats.succeeded ?? 0}/${stats.total} 个作品 · 四项完整 ${stats.succeeded || 0} 个` : `已处理 ${stats.finished_sources || 0}/${stats.source_total || 4} 个来源${sourceSummary ? ` · ${sourceSummary}` : ""}`}</small></p>}
       {stats?.errors?.map((error: Json, index: number) => <p className="topic-job-error" key={`${error.source || "source"}-${index}`}>{error.source || "来源"}：{error.message || error.code}{error.action ? ` · 怎么改：${error.action}` : ""}</p>)}
@@ -218,12 +231,16 @@ export default function Topics() {
     } catch { setActionError("复制失败，请手动选择完整路径"); }
   }
   async function probeDownload(item: TopicItem) {
-    setDownloadTarget(item);
+    setActionError(""); setDownloadTarget(item);
     await perform(`probe-${item.id}`, () => api(`/api/topics/items/${encodeURIComponent(item.id)}/download/probe`, jsonOptions("POST")), "素材探测任务已提交；完成后请在弹窗中选择下载模式");
   }
+  async function downloadDouyin(item: TopicItem) {
+    setActionError(""); setDownloadTarget(item);
+    await perform(`analyze-${item.id}`, () => api(`/api/topics/items/${encodeURIComponent(item.id)}/analyze`, jsonOptions("POST")), "下载任务已提交；弹窗会显示真实阶段和本地文件结果");
+  }
   async function downloadMedia(item: TopicItem, mode: string) {
-    const job = await perform(`download-${item.id}`, () => api(`/api/topics/items/${encodeURIComponent(item.id)}/analyze`, jsonOptions("POST", { mode })), "下载任务已提交；完成后可在详情中查看真实本地地址");
-    if (job) setDownloadTarget(null);
+    setActionError("");
+    await perform(`download-${item.id}`, () => api(`/api/topics/items/${encodeURIComponent(item.id)}/analyze`, jsonOptions("POST", { mode })), "下载任务已提交；弹窗会显示真实阶段和本地文件结果");
   }
   async function submitManual(event: FormEvent) {
     event.preventDefault();
@@ -294,7 +311,7 @@ export default function Topics() {
 
     {["industry", "douyin", "xiaohongshu"].includes(topicSource) && <div className="topic-content-only"><div>
       <div className="section-heading"><h2>{topicSource === "industry" ? "行业资讯快照" : topicSource === "xiaohongshu" ? xiaohongshuViews.find(view => view.id === xiaohongshuView)?.label : douyinViews.find(view => view.id === douyinView)?.label}</h2><p>{sourceItems.length} 条 · 保留采集时间和原链接</p></div>
-      {sourceItems.length ? <div className={(topicSource === "douyin" && douyinView === "hot") || (topicSource === "xiaohongshu" && xiaohongshuView === "hot") ? "topic-hot-list" : topicSource === "xiaohongshu" || (topicSource === "douyin" && ["featured", "competitor"].includes(douyinView)) ? "topic-grid topic-video-grid-compact" : "topic-grid"}>{visibleSourceItems.slice(0, topicSource === "industry" ? 20 : undefined).map(item => <TopicCard key={item.id} item={item} onRetryCover={item => void perform(`cover-${item.id}`, () => api(`/api/topics/items/${encodeURIComponent(item.id)}/cover/retry`, jsonOptions("POST")), "正在重新获取封面；不重复创建选题")} busy={!!busy} allowAnalyze={["douyin", "xiaohongshu"].includes(topicSource)} onCreate={item => void createResearchTask(item)} onAnalyze={item => item.platform === "xiaohongshu" ? void probeDownload(item) : void perform(`analyze-${item.id}`, () => api(`/api/topics/items/${encodeURIComponent(item.id)}/analyze`, jsonOptions("POST")), "已选择该视频，由 Kimi CLI 下载真实文件；完成后显示本地地址，不执行拆解")} onDetail={item => void showDetail(item)} onArchive={archiveItem} archived={showArchived} />)}</div> : <Empty title={showArchived ? "没有已归档选题" : topicSource === "xiaohongshu" ? "当前收藏夹还没有作品快照" : "当前来源还没有作品快照"} description={topicSource === "industry" ? "点击“同步行业热点”读取公开资讯。" : topicSource === "xiaohongshu" ? "核对右侧收藏夹名称并同步个人小红书；未登录或页面结构变化会显示具体错误。" : "检查收藏夹名称并同步；不会用收藏数量冒充已抓取作品。"} />}
+      {sourceItems.length ? <div className={(topicSource === "douyin" && douyinView === "hot") || (topicSource === "xiaohongshu" && xiaohongshuView === "hot") ? "topic-hot-list" : topicSource === "xiaohongshu" || (topicSource === "douyin" && ["featured", "competitor"].includes(douyinView)) ? "topic-grid topic-video-grid-compact" : "topic-grid"}>{visibleSourceItems.slice(0, topicSource === "industry" ? 20 : undefined).map(item => <TopicCard key={item.id} item={item} onRetryCover={item => void perform(`cover-${item.id}`, () => api(`/api/topics/items/${encodeURIComponent(item.id)}/cover/retry`, jsonOptions("POST")), "正在重新获取封面；不重复创建选题")} busy={!!busy} allowAnalyze={["douyin", "xiaohongshu"].includes(topicSource)} onCreate={item => void createResearchTask(item)} onAnalyze={item => item.platform === "xiaohongshu" ? void probeDownload(item) : void downloadDouyin(item)} onDetail={item => void showDetail(item)} onArchive={archiveItem} archived={showArchived} />)}</div> : <Empty title={showArchived ? "没有已归档选题" : topicSource === "xiaohongshu" ? "当前收藏夹还没有作品快照" : "当前来源还没有作品快照"} description={topicSource === "industry" ? "点击“同步行业热点”读取公开资讯。" : topicSource === "xiaohongshu" ? "核对右侧收藏夹名称并同步个人小红书；未登录或页面结构变化会显示具体错误。" : "检查收藏夹名称并同步；不会用收藏数量冒充已抓取作品。"} />}
     </div></div>}
 
     {topicSource === "wechat" && <WechatInbox manualOpen={wechatManualOpen} onManualOpenChange={setWechatManualOpen} messages={data.wechat_messages || []} connection={data.wechat_connection} onCreateTask={researchItemId => {
@@ -305,7 +322,7 @@ export default function Topics() {
 
     <Modal open={manualOpen} onOpenChange={setManualOpen} title="直接创建视频任务" description="输入选题与切入方向，创建视频任务后进入文案编辑。收藏选题与文章创作仍从对应内容入口开始。"><form onSubmit={submitManual}><div className="topic-manual-grid"><div className="topic-span-2"><Field label="选题标题"><Input required maxLength={200} value={manual.title} onChange={event => setManual({ ...manual, title: event.target.value })} placeholder="这条内容要解决什么真实问题？" /></Field></div><Field label="内容支柱"><select value={manual.pillar} onChange={event => setManual({ ...manual, pillar: event.target.value })}>{Object.entries(pillarNames).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></Field><Field label="主要人群"><select value={manual.audience} onChange={event => setManual({ ...manual, audience: event.target.value })}>{Object.entries(audienceNames).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></Field><Field label="核心痛点（可选）"><Input value={manual.pain_point} onChange={event => setManual({ ...manual, pain_point: event.target.value })} /></Field><Field label="来源收藏夹（可选）"><select value={manual.favorite_collection} onChange={event => setManual({ ...manual, favorite_collection: event.target.value })}><option value="">不使用收藏夹分类</option>{favorites.map(item => <option key={item.name} value={item.name}>{item.name} · {item.role}</option>)}</select></Field><div className="topic-span-2"><Field label="内容切入（可选）"><Textarea value={manual.angle} onChange={event => setManual({ ...manual, angle: event.target.value })} placeholder="用什么真实场景、证据或步骤来讲" /></Field></div></div><Button type="submit" variant="primary" disabled={!!busy}>{busy === "manual" ? "正在创建…" : "创建任务并进入脚本"}</Button></form></Modal>
 
-    {downloadTarget && <DownloadProbeModal item={downloadTarget} jobs={jobs} busy={!!busy} onChoose={mode => void downloadMedia(downloadTarget, mode)} onClose={() => setDownloadTarget(null)} />}
+    {downloadTarget && <DownloadProbeModal item={downloadTarget} jobs={jobs} busy={!!busy} error={actionError} onChoose={mode => void downloadMedia(downloadTarget, mode)} onClose={() => setDownloadTarget(null)} />}
 
     <Modal open={!!detail} onOpenChange={open => { if (!open) setDetail(null); }} title={detail?.title || "下载详情"} description="Kimi CLI 下载真实视频或图文素材，并显示本地地址；不执行拆解。" wide>{detailLoading ? <div className="topic-detail-loading"><Busy label="正在读取真实下载详情…" /></div> : detail && <><div className="topic-detail-meta">{/^https?:\/\//.test(detail.url) && !String(detail.url).startsWith("https://wechat.local/") ? <a className="button button-small" href={detail.url} target="_blank" rel="noreferrer">打开原链接 <ExternalLink size={13} /></a> : <Badge>纯文本消息</Badge>}<Button size="small" onClick={() => void refreshDetail()}>刷新详情</Button><Button size="small" className="topic-json-download" onClick={downloadDetail}><Download size={13} />导出下载信息</Button></div><DownloadDetail detail={detail} onReveal={() => void revealDownload()} onCopy={() => void copyDownloadPath()} /></>}</Modal>
   </>;

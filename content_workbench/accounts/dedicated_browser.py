@@ -1,4 +1,7 @@
+#!/usr/bin/env python3
 """Manage Yingxu's persistent Chrome without touching the user's everyday browser."""
+
+from __future__ import annotations
 
 import json
 import os
@@ -10,11 +13,10 @@ import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Optional
 
-from content_workbench.accounts.setup import chrome_candidates
+from content_workbench.accounts.setup import chrome_candidates, playwright_python
 from content_workbench.domain.errors import DomainError
-from content_workbench.storage.db import PROJECT_ROOT, ROOT
+from content_workbench.storage.db import ROOT
 
 HOST = "127.0.0.1"
 DEFAULT_PORT = 9223
@@ -25,21 +27,19 @@ _launch_lock = threading.Lock()
 def port() -> int:
     value = int(os.environ.get("YINGXU_CHROME_DEBUG_PORT", str(DEFAULT_PORT)))
     if not 1024 <= value <= 65535:
-        raise DomainError(
-            "BROWSER_PORT_INVALID", "映序浏览器端口必须在 1024～65535 之间", 422
-        )
+        raise DomainError("BROWSER_PORT_INVALID", "映序浏览器端口必须在 1024～65535 之间", 422)
     return value
 
 
 def endpoint() -> str:
-    return "http://{}:{}".format(HOST, port())
+    return f"http://{HOST}:{port()}"
 
 
 def profile_path() -> Path:
     return (ROOT / PROFILE_DIRECTORY).resolve()
 
 
-def chrome_path() -> Optional[Path]:
+def chrome_path() -> Path | None:
     installed = next((path for path in chrome_candidates() if path.is_file()), None)
     discovered = installed or shutil.which("google-chrome") or shutil.which("chrome")
     return Path(discovered).resolve() if discovered else None
@@ -61,7 +61,7 @@ def _listener_processes() -> list[tuple[int, str]]:
             [
                 "/usr/sbin/lsof",
                 "-nP",
-                "-iTCP:{}".format(port()),
+                f"-iTCP:{port()}",
                 "-sTCP:LISTEN",
                 "-Fpn",
             ],
@@ -74,7 +74,7 @@ def _listener_processes() -> list[tuple[int, str]]:
             raise DomainError("BROWSER_STATUS_FAILED", "无法检查映序浏览器端口", 503)
         pids = []
         for line in result.stdout.splitlines():
-            if line.startswith("n") and line[1:] != "{}:{}".format(HOST, port()):
+            if line.startswith("n") and line[1:] != f"{HOST}:{port()}":
                 raise DomainError(
                     "BROWSER_ADDRESS_UNSAFE",
                     "映序浏览器调试端口不能只监听本机以外的地址",
@@ -97,10 +97,10 @@ def _listener_processes() -> list[tuple[int, str]]:
         ]
     if system == "Windows":
         command = (
-            "Get-NetTCPConnection -State Listen -LocalPort {0} | "
-            'ForEach-Object {{ $p=Get-CimInstance Win32_Process -Filter "ProcessId=$($_.OwningProcess)"; '
-            "Write-Output ($_.LocalAddress + '|' + $_.OwningProcess + '|' + $p.CommandLine) }}"
-        ).format(port())
+            f"Get-NetTCPConnection -State Listen -LocalPort {port()} | "
+            'ForEach-Object { $p=Get-CimInstance Win32_Process -Filter "ProcessId=$($_.OwningProcess)"; '
+            "Write-Output ($_.LocalAddress + '|' + $_.OwningProcess + '|' + $p.CommandLine) }"
+        )
         result = subprocess.run(
             ["powershell", "-NoProfile", "-NonInteractive", "-Command", command],
             capture_output=True,
@@ -114,27 +114,23 @@ def _listener_processes() -> list[tuple[int, str]]:
         for line in result.stdout.splitlines():
             address, pid, command_line = line.split("|", 2)
             if address not in (HOST, "::1"):
-                raise DomainError(
-                    "BROWSER_ADDRESS_UNSAFE", "映序浏览器调试端口只能监听本机", 409
-                )
+                raise DomainError("BROWSER_ADDRESS_UNSAFE", "映序浏览器调试端口只能监听本机", 409)
             processes.append((int(pid), command_line))
         return processes
     return []
 
 
-def _managed_process() -> Optional[tuple[int, str]]:
+def _managed_process() -> tuple[int, str] | None:
     processes = _listener_processes()
     if not processes:
         return None
     profile = str(profile_path())
     for pid, command in processes:
-        if "--user-data-dir=" + profile in command and (
-            "Google Chrome" in command or "chrome.exe" in command.lower()
-        ):
+        if "--user-data-dir=" + profile in command and ("Google Chrome" in command or "chrome.exe" in command.lower()):
             return pid, command
     raise DomainError(
         "BROWSER_PORT_OCCUPIED",
-        "端口 {} 已被其他程序或其他 Chrome 占用；映序没有关闭或连接它".format(port()),
+        f"端口 {port()} 已被其他程序或其他 Chrome 占用；映序没有关闭或连接它",
         409,
         "browser",
         "关闭占用该端口的专用测试浏览器，或关闭它后在接入向导重试；日常 Chrome 不受影响",
@@ -151,9 +147,7 @@ def status() -> dict:
         "transport": "dedicated_chrome_cdp",
         "address": HOST,
         "port": port(),
-        "reason": "Chrome 尚未安装"
-        if not installed
-        else "映序专用 Chrome 未运行；点击启动后会保留窗口和登录状态",
+        "reason": "Chrome 尚未安装" if not installed else "映序专用 Chrome 未运行；点击启动后会保留窗口和登录状态",
     }
     try:
         process = _managed_process()
@@ -165,9 +159,7 @@ def status() -> dict:
                 reason="映序专用 Chrome 已连接；重复打开平台会复用当前窗口和登录状态",
             )
     except DomainError as error:
-        result.update(
-            occupied=error.code == "BROWSER_PORT_OCCUPIED", reason=error.message
-        )
+        result.update(occupied=error.code == "BROWSER_PORT_OCCUPIED", reason=error.message)
     except (OSError, ValueError, subprocess.SubprocessError):
         result["reason"] = "浏览器状态暂时无法读取，请点击重新检测"
     return result
@@ -235,15 +227,7 @@ def _close_via_cdp() -> None:
     try:
         from playwright.sync_api import sync_playwright
     except ModuleNotFoundError as error:
-        candidates = [
-            root / relative
-            for root in (ROOT, PROJECT_ROOT)
-            for relative in (
-                Path(".venv-topics/bin/python"),
-                Path(".venv-topics/Scripts/python.exe"),
-            )
-        ]
-        python = next((path for path in candidates if path.is_file()), None)
+        python = playwright_python(ROOT)
         if not python:
             raise DomainError(
                 "BROWSER_RUNTIME_MISSING",
@@ -268,9 +252,7 @@ def _close_via_cdp() -> None:
             timeout=20,
         )
         if result.returncode:
-            raise DomainError(
-                "BROWSER_STOP_FAILED", "映序专用 Chrome 未能正常关闭", 503
-            )
+            raise DomainError("BROWSER_STOP_FAILED", "映序专用 Chrome 未能正常关闭", 503)
         return
     with sync_playwright() as playwright:
         browser = playwright.chromium.connect_over_cdp(endpoint())
@@ -293,7 +275,4 @@ def stop() -> dict:
 
 
 def enabled() -> bool:
-    return (
-        os.environ.get("CONTENT_AGENT_DESKTOP") == "1"
-        or os.environ.get("YINGXU_DEDICATED_CHROME") == "1"
-    )
+    return os.environ.get("CONTENT_AGENT_DESKTOP") == "1" or os.environ.get("YINGXU_DEDICATED_CHROME") == "1"

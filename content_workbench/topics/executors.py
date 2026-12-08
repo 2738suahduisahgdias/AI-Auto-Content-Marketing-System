@@ -50,7 +50,7 @@ class TopicExecutors:
         wait_seconds=30,
     ):
         config = require_agent_enabled(self.service.db_path, "hotspot_agent")
-        if action in ("hot", "favorites", "login", "details"):
+        if action in ("hot", "favorites", "details"):
             from content_workbench.topics.kimi_browser import KimiBrowserCollector
 
             context.progress(stage, None)
@@ -63,7 +63,8 @@ class TopicExecutors:
             python = Path(sys.executable)
         arguments = [
             str(python),
-            str(PROJECT_ROOT / "content_workbench/topics/browser_worker.py"),
+            "-m",
+            "content_workbench.topics.browser_worker",
             "--action",
             action,
             "--profile",
@@ -83,7 +84,7 @@ class TopicExecutors:
             arguments,
             timeout=min(config["timeout_seconds"], max(120, wait_seconds + 120)),
             stage=stage,
-            cwd=self.root,
+            cwd=PROJECT_ROOT,
         )
         try:
             result = json.loads(stdout.strip().splitlines()[-1])
@@ -447,9 +448,17 @@ class TopicExecutors:
 
     def xhs_login(self, job, context):
         require_agent_enabled(self.service.db_path, "hotspot_agent")
-        from content_workbench.topics.xiaohongshu_browser import XHSBrowserCollector
+        from content_workbench.accounts.existing_browser import run as run_existing_browser
 
-        result = XHSBrowserCollector(self.root, context).login()
+        result = run_existing_browser("xhs_personal_login")
+        if not result.get("login_verified"):
+            raise DomainError(
+                "LOGIN_REQUIRED",
+                result.get("error") or "小红书登录尚未确认",
+                409,
+                "browser",
+                result.get("action") or "在专用 Chrome 完成本人登录后重试，窗口和旧数据保留",
+            )
         account_id = self.service.ensure_account(platform="xiaohongshu")
         with self.service.conn() as conn:
             conn.execute(
@@ -521,7 +530,19 @@ class TopicExecutors:
                     )
                     item_ids.append(item_id)
                     touched_ids.add(item_id)
-                    self.service.cache_cover(item_id)
+                    try:
+                        self.service.cache_cover(item_id)
+                    except OSError as error:
+                        message = "封面下载失败：" + str(error)
+                        self.service.update_metadata(item_id, {"cover_error": message})
+                        stats["errors"].append(
+                            {
+                                "source": "cover:" + item_id,
+                                "code": "COVER_DOWNLOAD_FAILED",
+                                "message": message,
+                                "action": "可稍后重新获取封面；作品与作者互动继续同步",
+                            }
+                        )
                 self.service.reconcile_collection(
                     title,
                     item_ids,
@@ -668,7 +689,7 @@ class TopicExecutors:
             raise DomainError(
                 "NO_TOPIC_SNAPSHOT", "当前没有可分析的真实快照", 409, "snapshot", action
             )
-        context.progress(agent + "_topic_analysis", 0.4)
+        context.progress(agent + "_topic_analysis")
         from content_workbench.knowledge.service import KnowledgeService
 
         knowledge = KnowledgeService(self.service.db_path, self.root)

@@ -123,6 +123,276 @@
     "title": "原创转写修复与对标画面字幕",
     "summary": "原创词级时间码改用短术语提示和稳定识别参数；对标移除使用边界，并在无音轨时以 RapidOCR 读取真实画面字幕。",
     "record": "iterations/2026-11-16-transcript-and-benchmark-subtitles.md",
+    "current": false
+  },
+  {
+    "version": "v0.15.0",
+    "id": "2026-11-16-original-remotion-storyboard",
+    "date": "2026-11-16",
+    "title": "原创分镜候选与 Kimi + Remotion 制作流程",
+    "summary": "原创生产画面改为画风、候选分镜、AI 代码单镜、连续样片的明确顺序，接入自定义文字风格和真实词级时间码，保留全部历史版本。",
+    "record": "iterations/2026-11-16-original-remotion-storyboard.md",
+    "current": false
+  },
+  {
+    "version": "v0.16.0",
+    "id": "2026-11-16-benchmark-remotion-style-generation",
+    "date": "2026-11-16",
+    "title": "对标原片解读与风格驱动的 Remotion 单镜",
+    "summary": "P11-C03 在批量生成前接入内置和自定义文字风格，Kimi 按原片逐镜解读写 TSX，Remotion 输出真实 MP4；修复未选镜头阻断和再次生成复用旧画面的错误。",
+    "record": "iterations/2026-11-16-benchmark-remotion-style-generation.md",
+    "current": false
+  },
+  {
+    "version": "v0.17.0",
+    "id": "2026-11-16-interaction-logic-review",
+    "date": "2026-11-16",
+    "title": "全站逐控件交互逻辑审查",
+    "summary": "审查全部 26 页、319 项功能，HTML 从卡片定义升级为逐控件操作说明，补齐按钮、输入、前置条件、结果、副作用和验证状态。",
+    "record": "iterations/2026-11-16-interaction-logic-review.md",
+    "current": false
+  },
+  {
+    "version": "v0.18.0",
+    "id": "2026-11-16-style-zip-library",
+    "date": "2026-11-16",
+    "title": "四种艺术风格 ZIP 导入、模板生成与写作接入",
+    "summary": "用现有证据和四份 ART JSON 生成四个普通 ZIP，Kimi CLI 逐张识别图片并转为现有风格模板；视觉生成、原创写稿和发布字段分别使用对应规则。",
+    "record": "iterations/2026-11-16-style-zip-library.md",
+    "current": false
+  },
+  {
+    "version": "v0.19.0",
+    "id": "2026-11-16-style-reference-vision",
+    "date": "2026-11-16",
+    "title": "普通参考图接入 Kimi 视觉分析",
+    "summary": "普通参考图与 ZIP 共用 Kimi 风格 Agent，真实读取构图、配色和排版，返回可编辑风格字段并汇入分镜与 Remotion 提示。",
+    "record": "iterations/2026-11-16-style-reference-vision.md",
+    "current": false
+  },
+  {
+    "version": "v0.20.0",
+    "id": "2026-11-16-atomic-interaction-components",
+    "date": "2026-11-16",
+    "title": "页面、卡片与原子交互组件重构",
+    "summary": "全站 HTML 改为页面、卡片、原子组件三级结构，每个按钮、输入框和选择器有独立编号，点击打开对应操作说明。",
+    "record": "iterations/2026-11-16-atomic-interaction-components.md",
+    "current": false
+  },
+  {
+    "version": "v0.21.0",
+    "id": "2026-11-16-original-workflow-pages",
+    "date": "2026-11-16",
+    "title": "视频项目与原创独立阶段页、文案创作结构",
+    "summary": "视频项目和原创五个阶段分别独立成页；文案创作按卡片、功能、模块和原子控件重构，补齐参数、候选和配置跳转。",
+    "record": "iterations/2026-11-16-original-workflow-pages.md",
+    "current": false
+  },
+  {
+    "version": "v0.22.0",
+    "id": "2026-11-17-director-transcript-alignment",
+    "date": "2026-11-17",
+    "title": "原创分镜时间码与候选生成修复",
+    "summary": "修复 AI 生成分镜被零时长片段和文案转写差异阻断的问题，增加近似对齐、明确估算回退、连续时间轴与卡片内错误提示。",
+    "record": "#iteration-2026-11-17-director-transcript-alignment",
+    "current": false
+  },
+  {
+    "version": "v0.23.0",
+    "id": "2026-11-17-shared-real-workflows",
+    "date": "2026-11-17",
+    "title": "共享后台任务、真实媒体与发布维护合并验收",
+    "summary": "同步共享后台任务、授权与媒体、文章与视频制作、OCR、定时队列、迁移和桌面注册的真实结果；明确隔离项目、外部账号、安装版、Wikimedia 与旧 lint 债务边界。",
+    "record": "#iteration-2026-11-17-shared-real-workflows",
+    "current": false
+  },
+  {
+    "version": "v0.24.0",
+    "id": "2026-11-23-material-library-demo",
+    "date": "2026-11-23",
+    "title": "素材库一级栏目与四类视觉参考 Demo",
+    "summary": "在选题之后新增素材库一级栏目，提供视觉风格、动效白模、运镜光影、个人指纹四类卡片，以及搜索、详情、提示词复制和跨分类本地混搭；不接入模型、项目或持久化。",
+    "record": "#iteration-2026-11-23-material-library-demo",
+    "current": false
+  },
+  {
+    "version": "v0.25.0",
+    "id": "2026-11-23-material-library-content-workflow",
+    "date": "2026-11-23",
+    "title": "素材库完整内容模型与任务闭环 Demo",
+    "summary": "保留四库导航和视觉系统，补齐完整卡片字段、瀑布流筛选、动态白模、两两组合候选、确认版本、个人指纹空状态和移动抽屉。",
+    "record": "#iteration-2026-11-23-material-library-content-workflow",
+    "current": false
+  },
+  {
+    "version": "v0.26.0",
+    "id": "2026-11-23-motion-workshop-taxonomy",
+    "date": "2026-11-23",
+    "title": "素材库七类真实分类与个人动效工坊",
+    "summary": "补齐 Motion Prompt 七类真实分类；个人指纹分指纹规则与动效工坊，混搭仅在工坊出现，确认后进入动效白模库。",
+    "record": "#iteration-2026-11-23-motion-workshop-taxonomy",
+    "current": false
+  },
+  {
+    "version": "v0.27.0",
+    "id": "2026-11-23-library-official-taxonomy-chips",
+    "date": "2026-11-23",
+    "title": "素材库官方分类与标签筛选",
+    "summary": "Atlas 使用官方 kind／decade／chapter，Motion Prompt 保留官方 pack／子分类；下拉筛选改为 chips，非工坊瀑布流占满宽度。",
+    "record": "#iteration-2026-11-23-library-official-taxonomy-chips",
+    "current": false
+  },
+  {
+    "version": "v0.28.0",
+    "id": "2026-11-23-official-library-sources",
+    "date": "2026-11-23",
+    "title": "Atlas 与 Motion Prompt 完整目录接入",
+    "summary": "接入 Atlas 504 与 Motion Prompt 240 官方目录，按四库归类，本地缓存、Atlas 按需详情、分页展示和失败重试。",
+    "record": "#iteration-2026-11-23-official-library-sources",
+    "current": false
+  },
+  {
+    "version": "v0.29.0",
+    "id": "2026-11-23-library-official-previews",
+    "date": "2026-11-23",
+    "title": "素材库官方真实预览修复",
+    "summary": "可见 Atlas 卡片加载缓存真实封面，修正艺术风格路径，Motion Prompt 使用官方沙盒动态预览，无图时明确未加载。",
+    "record": "#iteration-2026-11-23-library-official-previews",
+    "current": false
+  },
+  {
+    "version": "v0.30.0",
+    "id": "2026-11-23-library-copy-clarity",
+    "date": "2026-11-23",
+    "title": "素材库操作文案与状态澄清",
+    "summary": "清除素材库可见 Demo 话术和重复导航，按真实行为区分本地候选、手动草稿、当前会话版本，以及尚未接入的 AI 与持久化。",
+    "record": "#iteration-2026-11-23-library-copy-clarity",
+    "current": false
+  },
+  {
+    "version": "v0.31.0",
+    "id": "2026-11-23-library-official-content-models",
+    "date": "2026-11-23",
+    "title": "素材库官方内容模型与全量真实预览",
+    "summary": "按来源拆分官方数据与映序派生字段，补齐 Motion Prompt 和 Atlas 官方详情，生成并接入 240 张真实封面与 216 个本地动画，修复搜索、白模周期和失败回退。",
+    "record": "#iteration-2026-11-23-library-official-content-models",
+    "current": false
+  },
+  {
+    "version": "v0.32.0",
+    "id": "2026-11-23-artist-evidence-library",
+    "date": "2026-11-23",
+    "title": "四位艺术家视觉图鉴与证据库导入",
+    "summary": "将 artist-style-evidence-v12.zip 导入映序视觉风格，形成四张艺术家风格卡和 158 条本地作品证据；新增与 Atlas 并列的艺术家分类及美术风格、年代、艺术家名字筛选。",
+    "record": "#iteration-2026-11-23-artist-evidence-library",
+    "current": false
+  },
+  {
+    "version": "v0.33.0",
+    "id": "2026-11-23-library-loading-performance",
+    "date": "2026-11-23",
+    "title": "素材库加载性能与固定筛选状态优化",
+    "summary": "目录请求去重、来源独立渲染、Atlas 并行分页、按视口加载详情、缓存批写，以及固定筛选区和本机筛选状态恢复。冷启动请求数与时间均下降，切换栏目不再重复请求目录。",
+    "record": "#iteration-2026-11-23-library-loading-performance",
+    "current": false
+  },
+  {
+    "version": "v0.34.0",
+    "id": "2026-11-23-library-filter-scroll-correction",
+    "date": "2026-11-23",
+    "title": "撤销固定筛选区并保留筛选状态",
+    "summary": "纠正将“筛选不重复加载”误解为固定筛选区的问题。移除 sticky 和内部滚动，恢复正常作品列表滚动，同时保留筛选状态与目录加载优化。",
+    "record": "#iteration-2026-11-23-library-filter-scroll-correction",
+    "current": false
+  },
+  {
+    "version": "v0.35.0",
+    "id": "2026-11-24-library-sorting-favorites",
+    "date": "2026-11-24",
+    "title": "素材库推荐排序、最近使用与星标收藏",
+    "summary": "新增映序推荐、最近使用、官方顺序三种排序及星标收藏，记录真实使用行为并在本机保存排序和收藏，解决大量视觉与动效素材难以查找的问题。",
+    "record": "#iteration-2026-11-24-library-sorting-favorites",
+    "current": false
+  },
+  {
+    "version": "v0.36.0",
+    "id": "2026-11-24-preview-apfs-model-io-recovery",
+    "date": "2026-11-24",
+    "title": "8847 预览数据库迁移与模型连接恢复",
+    "summary": "将隔离预览数据库从 exFAT 在线备份到独立 APFS 工作区，修复模型测试中的 SQLite I/O 错误，并固化默认启动路径与旧目录回滚方式。",
+    "record": "iterations/2026-11-24-preview-apfs-model-io-recovery.md",
+    "current": false
+  },
+  {
+    "version": "v0.37.0",
+    "id": "2026-11-24-preview-login-shared-browser-worker",
+    "date": "2026-11-24",
+    "title": "预览平台登录与共享浏览器恢复",
+    "summary": "修复预览登录任务无执行器、共享 Chrome 未启用及临时路径检查结束关窗的问题，恢复四平台共用的登录窗口。",
+    "record": "iterations/2026-11-24-preview-login-shared-browser-worker.md",
+    "current": false
+  },
+  {
+    "version": "v0.38.0",
+    "id": "2026-11-24-preview-login-runtime-recovery",
+    "date": "2026-11-24",
+    "title": "登录运行时与真实抖音／小红书任务修复",
+    "summary": "修复预览登录的解释器、事件循环和模块调用问题，抖音与小红书登录改为确定性 Playwright 路径，真实任务分别进入成功与等待本人登录状态。",
+    "record": "iterations/2026-11-24-preview-login-runtime-recovery.md",
+    "current": false
+  },
+  {
+    "version": "v0.39.0",
+    "id": "2026-12-02-derived-cat-library",
+    "date": "2026-12-02",
+    "title": "绒感日常猫、刘老师猫与十条派生动作入库",
+    "summary": "将原创视觉风格、刘量个人角色指纹和十条本地动作候选接入现有素材库，保留官方来源边界并提供真实图鉴与 MP4 预览。",
+    "record": "iterations/2026-12-02-derived-cat-library.md",
+    "current": false
+  },
+  {
+    "version": "v0.40.0",
+    "id": "2026-12-02-moozoriki-teacher-liu-variants",
+    "date": "2026-12-02",
+    "title": "Moozoriki 艺术家证据与刘老师猫高清系列",
+    "summary": "将 Moozoriki 原作者独立加入艺术家库，并用 CC0 照片绘制化方案重制刘老师猫经典版与四个动作版本。",
+    "record": "iterations/2026-12-02-moozoriki-teacher-liu-variants.md",
+    "current": false
+  },
+  {
+    "version": "v0.41.0",
+    "id": "2026-12-02-teacher-liu-cat-v3-gemini-master",
+    "date": "2026-12-02",
+    "title": "刘老师猫 v3：原创角色与四个统一动作版",
+    "summary": "废弃几何头像与 CC0 照片贴图方案，使用 Gemini 生成完整原创角色，再以同一原图添加四个水彩动作版本。",
+    "record": "iterations/2026-12-02-teacher-liu-cat-v3-gemini-master.md",
+    "current": false
+  },
+  {
+    "version": "v0.42.0",
+    "id": "2026-12-04-lieflat-director-lens-library",
+    "date": "2026-12-04",
+    "title": "导演原则与 Lieflat Lens 64 条镜头入库",
+    "summary": "素材库新增一级栏目“导演”，整理 12 条 AI 视频指导原则与反例；将 Lieflat Lens 64 条镜头归入动效白模和运镜光影，提供本地真实预览、实现状态、提示词和非商业许可边界。",
+    "record": "iterations/2026-12-04-lieflat-director-lens-library.md",
+    "current": false
+  },
+  {
+    "version": "v0.43.0",
+    "id": "2026-12-04-engineering-catalog-compact-grid",
+    "date": "2026-12-04",
+    "title": "工程模板目录纠错与紧凑卡片",
+    "summary": "修复工程模板去重、缺失规格、HTML 实体、多用途和预览状态，目录修正为 232 条；改为桌面四列、宽屏五列的 16:9 小图卡片，提高浏览效率。",
+    "record": "iterations/2026-12-04-engineering-catalog-compact-grid.md",
+    "current": false
+  },
+  {
+    "version": "v0.44.0",
+    "id": "2026-12-08-video-shotcraft-library",
+    "date": "2026-12-08",
+    "title": "video-shotcraft 157 张镜头卡、214 条样片接入素材库",
+    "summary": "把 video-shotcraft 官方 157 张镜头卡、214 个样式按分类接入动效白模与运镜光影，214 条 MP4 与 WebP 封面本地化，补齐来源筛选、中文名称、镜头详情与提示词。",
+    "record": "iterations/2026-12-08-video-shotcraft-library.md",
     "current": true
   }
 ]

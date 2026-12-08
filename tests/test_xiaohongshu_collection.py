@@ -41,6 +41,14 @@ class XHSBrowserCollectorTest(unittest.TestCase):
             self.collector.provider.complete_json.call_args.args[2].name,
         )
 
+    def test_collection_agent_uses_bounded_dom_before_full_page_snapshot(self) -> None:
+        from content_workbench.topics.xiaohongshu_browser import AGENT_PATH
+
+        instructions = AGENT_PATH.read_text(encoding="utf-8")
+        self.assertIn("先使用 `evaluate_script`", instructions)
+        self.assertIn("不要先对整页执行 `take_snapshot`", instructions)
+        self.assertIn("不得连续重复整页快照", instructions)
+
     def test_hot_uses_real_hot_source_without_login_or_personal_collection(
         self,
     ) -> None:
@@ -142,6 +150,10 @@ class XHSDownloadTest(unittest.TestCase):
         self.assertEqual("720p H.264", result["formats"][0]["label"])
         request = json.loads(provider.return_value.complete_json.call_args.args[0])
         self.assertEqual("probe", request["action"])
+        self.assertTrue(
+            all(len(call.args) < 2 or call.args[1] is None for call in self.context.progress.call_args_list),
+            "probe stages must not claim arbitrary completion percentages",
+        )
 
     def test_download_image_set_returns_all_real_files(self) -> None:
         with mock.patch(

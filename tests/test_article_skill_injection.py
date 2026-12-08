@@ -57,14 +57,16 @@ class SkillInjectionTest(unittest.TestCase):
                     return_value={"text": "真实结构测试正文"},
                 ) as generate,
             ):
+                context = Mock()
                 result = LocalExecutors(wb).generate_text(
                     {
                         "kind": "article.draft",
                         "aggregate_id": item["id"],
                         "input": {"expected_version": item["version"]},
                     },
-                    Mock(),
+                    context,
                 )
+            context.progress.assert_called_once_with("model_generate")
             prompt = json.loads(generate.call_args.args[0])
             self.assertEqual(prompt["writing_skills"], "测试技能要求")
             payload = wb.get_revision(result["revision_id"])["payload"]

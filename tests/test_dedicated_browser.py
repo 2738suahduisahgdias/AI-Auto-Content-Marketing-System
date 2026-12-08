@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import tempfile
 import unittest
 from pathlib import Path
@@ -27,17 +28,11 @@ class DedicatedBrowserTest(unittest.TestCase):
                 "_managed_process",
                 side_effect=[None, (123, "Chrome")],
             ),
-            mock.patch.object(
-                dedicated_browser, "_version", return_value={"Browser": "Chrome/157"}
-            ),
-            mock.patch.object(
-                dedicated_browser.subprocess, "Popen", return_value=process
-            ) as launch,
+            mock.patch.object(dedicated_browser, "_version", return_value={"Browser": "Chrome/157"}),
+            mock.patch.object(dedicated_browser.subprocess, "Popen", return_value=process) as launch,
             mock.patch.object(dedicated_browser.time, "sleep"),
         ):
-            self.assertEqual(
-                "http://127.0.0.1:9223", dedicated_browser.ensure_started()
-            )
+            self.assertEqual("http://127.0.0.1:9223", dedicated_browser.ensure_started())
         arguments = launch.call_args.args[0]
         profile = (self.root / "data/yingxu-chrome-profile").resolve()
         self.assertIn("--remote-debugging-address=127.0.0.1", arguments)
@@ -50,17 +45,11 @@ class DedicatedBrowserTest(unittest.TestCase):
         from content_workbench.accounts import dedicated_browser
 
         with (
-            mock.patch.object(
-                dedicated_browser, "_managed_process", return_value=(123, "Chrome")
-            ) as process,
-            mock.patch.object(
-                dedicated_browser, "_version", return_value={"Browser": "Chrome/157"}
-            ),
+            mock.patch.object(dedicated_browser, "_managed_process", return_value=(123, "Chrome")) as process,
+            mock.patch.object(dedicated_browser, "_version", return_value={"Browser": "Chrome/157"}),
             mock.patch.object(dedicated_browser.subprocess, "Popen") as launch,
         ):
-            self.assertEqual(
-                "http://127.0.0.1:9223", dedicated_browser.ensure_started()
-            )
+            self.assertEqual("http://127.0.0.1:9223", dedicated_browser.ensure_started())
         process.assert_called_once()
         launch.assert_not_called()
 
@@ -71,14 +60,12 @@ class DedicatedBrowserTest(unittest.TestCase):
             mock.patch.object(
                 dedicated_browser,
                 "_managed_process",
-                side_effect=DomainError(
-                    "BROWSER_PORT_OCCUPIED", "端口属于其他浏览器", 409
-                ),
+                side_effect=DomainError("BROWSER_PORT_OCCUPIED", "端口属于其他浏览器", 409),
             ),
             mock.patch.object(dedicated_browser.subprocess, "Popen") as launch,
+            self.assertRaises(DomainError) as caught,
         ):
-            with self.assertRaises(DomainError) as caught:
-                dedicated_browser.ensure_started()
+            dedicated_browser.ensure_started()
         self.assertEqual("BROWSER_PORT_OCCUPIED", caught.exception.code)
         launch.assert_not_called()
 
@@ -93,6 +80,23 @@ class DedicatedBrowserTest(unittest.TestCase):
         with mock.patch.dict("os.environ", {}, clear=True):
             browser_worker.close_context(context)
         context.close.assert_called_once_with()
+
+    def test_publishing_rejects_environment_without_playwright(self) -> None:
+        from content_workbench.publishing.executors import browser_python
+
+        binary = self.root / ".venv-topics/bin/python"
+        binary.parent.mkdir(parents=True)
+        binary.touch()
+        with (
+            mock.patch.dict("os.environ", {}, clear=True),
+            mock.patch(
+                "content_workbench.publishing.executors.playwright_python",
+                return_value=None,
+            ),
+            self.assertRaises(DomainError) as caught,
+        ):
+            browser_python(self.root)
+        self.assertEqual("BROWSER_RUNTIME_MISSING", caught.exception.code)
 
 
 if __name__ == "__main__":

@@ -20,7 +20,7 @@ class DownloadContext:
         self.calls = []
         self.stages = []
 
-    def progress(self, stage, _value):
+    def progress(self, stage, _value=None):
         self.stages.append(stage)
 
     def run_process(self, arguments, timeout=600, stage=None, cwd=None):

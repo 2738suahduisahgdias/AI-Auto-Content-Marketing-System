@@ -87,7 +87,7 @@ def request_xiaohongshu_media(
 
 
 def probe_xiaohongshu_media(url: str, context: JobContext) -> dict:
-    context.progress("kimi_xiaohongshu_probe", 0.08)
+    context.progress("kimi_xiaohongshu_probe")
     result = request_xiaohongshu_media(
         "probe", url, context, skill_script=str(skill_script("probe.sh"))
     )
@@ -101,7 +101,7 @@ def probe_xiaohongshu_media(url: str, context: JobContext) -> dict:
             "file",
             "检查作品页和 probe 输出后重试",
         )
-    context.progress("kimi_xiaohongshu_probe_completed", 1)
+    context.progress("kimi_xiaohongshu_probe_completed")
     return {**result, "provider": "kimi_cli"}
 
 
@@ -117,7 +117,7 @@ def download_xiaohongshu_media(
             "探测后由用户明确选择下载模式",
         )
     output = Path(output_directory).resolve()
-    context.progress("kimi_xiaohongshu_download", 0.08)
+    context.progress("kimi_xiaohongshu_download")
     with tempfile.TemporaryDirectory(prefix="xiaohongshu-kimi-download-") as directory:
         library = Path(directory).resolve()
         result = request_xiaohongshu_media(
@@ -175,7 +175,7 @@ def download_xiaohongshu_media(
                 raise DomainError(
                     "XHS_FILE_INVALID", "下载结果不包含视频流", 422, "file"
                 )
-        context.progress("kimi_xiaohongshu_download_completed", 1)
+        context.progress("kimi_xiaohongshu_download_completed")
         return {
             "path": str(primary),
             "directory": str(output),

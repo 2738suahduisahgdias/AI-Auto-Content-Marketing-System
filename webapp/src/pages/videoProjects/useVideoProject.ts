@@ -44,6 +44,22 @@ export interface ProjectShot {
   [key: string]: any;
 }
 
+export interface CustomStyle {
+  id: string;
+  name: string;
+  description: string;
+  palette: string;
+  typography: string;
+  motion: string;
+  referenceFileIds: number[];
+  version?: string;
+  visualStyle?: string;
+  writingStyle?: string;
+  avoid?: string;
+  sourceZipFileId?: number;
+  visualAnalyzedFileId?: number;
+}
+
 export interface ProjectSnapshot {
   workflow_stage: number;
   manuscript: { title: string; text: string; prompt?: string; versions?: { text: string; created_at?: string }[] };
@@ -62,6 +78,7 @@ export interface ProjectSnapshot {
   musicConflictResolved?: boolean;
   musicDirection?: string;
   style?: string;
+  customStyles?: CustomStyle[];
   previousStyle?: string;
   directorPlan?: Record<string, any>;
   shots: ProjectShot[];
@@ -124,24 +141,146 @@ export function sampleApproved(snapshot: ProjectSnapshot) {
   return sampleIds.length > 0 && sampleIds.every(id => approvedIds.includes(id));
 }
 
+export type ProjectJob<Result = any> = {
+  id: string;
+  kind: string;
+  aggregate_id: string;
+  status: "queued" | "leased" | "running" | "retry_wait" | "cancel_requested" | "succeeded" | "failed" | "cancelled";
+  stage: string;
+  progress: number;
+  input: { payload?: Record<string, any> };
+  result?: Result;
+  error?: { message?: string };
+};
+
+export function projectJobActive(job?: ProjectJob | null) {
+  return Boolean(job && ["queued", "leased", "running", "retry_wait", "cancel_requested"].includes(job.status));
+}
+
+export function projectJobProgress(job?: ProjectJob | null) {
+  if (!job) return 0;
+  if (job.status === "succeeded") return 1;
+  if (job.kind === "project.transcript" || /\d+\/\d+/.test(job.stage || "")) return Math.max(0, Math.min(1, Number(job.progress) || 0));
+  return 0;
+}
+
+export async function waitForProjectJob<Result = any>(contentId: string, initial: ProjectJob<Result>, onUpdate?: (job: ProjectJob<Result>) => void): Promise<Result> {
+  let current = initial;
+  onUpdate?.(current);
+  while (projectJobActive(current)) {
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    current = await api<ProjectJob<Result>>(`/api/tasks/${contentId}/project-jobs/${current.id}`);
+    onUpdate?.(current);
+  }
+  if (current.status !== "succeeded") throw new Error(current.error?.message || "后台任务未完成，当前内容已保留");
+  return current.result as Result;
+}
+
+export async function runProjectJob<Result = any>(contentId: string, path: string, payload: Record<string, any>, onUpdate?: (job: ProjectJob<Result>) => void): Promise<Result> {
+  const current = await api<ProjectJob<Result>>(path, jsonOptions("POST", payload));
+  return waitForProjectJob(contentId, current, onUpdate);
+}
+
+export function useProjectJob<Result = any>(contentId: string | undefined, kind: string, onSuccess?: (result: Result, job: ProjectJob<Result>) => void | Promise<void>, revision?: number) {
+  const contextKey = `${contentId || ""}:${kind}`;
+  const [job, setJob] = useState<ProjectJob<Result> | null>(null);
+  const [starting, setStarting] = useState(false);
+  const [error, setError] = useState({ key: "", message: "" });
+  const success = useRef(onSuccess);
+  const handled = useRef("");
+  const recovered = useRef("");
+  const waiting = useRef(0);
+  const currentJob = job && job.aggregate_id === contentId && job.kind === kind ? job : null;
+
+  useEffect(() => { success.current = onSuccess; }, [onSuccess]);
+  const reportError = useCallback((message: string) => setError({ key: contextKey, message }), [contextKey]);
+  const applySuccess = useCallback(async (current: ProjectJob<Result>) => {
+    if (current.status !== "succeeded" || current.result === undefined || handled.current === current.id) return;
+    const inputRevision = current.input.payload?.revision;
+    if (recovered.current === current.id && revision !== undefined && inputRevision !== undefined && inputRevision !== revision) {
+      handled.current = current.id;
+      return;
+    }
+    handled.current = current.id;
+    try {
+      await success.current?.(current.result, current);
+    } catch (cause) {
+      reportError(cause instanceof Error ? cause.message : "后台结果保存失败");
+      throw cause;
+    }
+  }, [reportError, revision]);
+
+  useEffect(() => {
+    let active = true;
+    handled.current = "";
+    if (!contentId) return () => { active = false; };
+    void api<{ jobs: ProjectJob<Result>[] }>(`/api/tasks/${contentId}/project-jobs`).then(async result => {
+      if (!active) return;
+      const latest = result.jobs.find(item => item.kind === kind) || null;
+      recovered.current = latest && !projectJobActive(latest) ? latest.id : "";
+      setJob(latest);
+      if (latest) await applySuccess(latest);
+    }).catch(cause => {
+      if (active) reportError(cause instanceof Error ? cause.message : "后台任务记录读取失败");
+    });
+    return () => { active = false; };
+  }, [contentId, kind, applySuccess, reportError]);
+
+  useEffect(() => {
+    if (!contentId || !projectJobActive(currentJob) || waiting.current > 0) return;
+    let active = true;
+    const timer = window.setInterval(() => {
+      void api<ProjectJob<Result>>(`/api/tasks/${contentId}/project-jobs/${currentJob!.id}`).then(async current => {
+        if (!active) return;
+        setJob(current);
+        await applySuccess(current);
+      }).catch(cause => {
+        if (active) reportError(cause instanceof Error ? cause.message : "后台进度读取失败，将在下次检查时重试");
+      });
+    }, 1000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, [contentId, currentJob, applySuccess, reportError]);
+
+  const startAndWait = useCallback(async (path: string, payload: Record<string, any>, projectId = contentId) => {
+    if (!projectId) throw new Error("请先创建项目");
+    setStarting(true); setError({ key: contextKey, message: "" }); waiting.current += 1;
+    try {
+      let completed: ProjectJob<Result> | undefined;
+      const result = await runProjectJob<Result>(projectId, path, payload, current => { completed = current; setJob(current); });
+      if (completed) await applySuccess(completed);
+      return result;
+    } catch (cause) {
+      reportError(cause instanceof Error ? cause.message : "后台任务未完成");
+      throw cause;
+    } finally {
+      waiting.current = Math.max(0, waiting.current - 1);
+      setStarting(false);
+    }
+  }, [contentId, contextKey, applySuccess, reportError]);
+
+  const currentError = currentJob?.status === "failed" || currentJob?.status === "cancelled"
+    ? currentJob.error?.message || "后台任务未完成，当前内容已保留"
+    : error.key === contextKey ? error.message : "";
+  return { job: currentJob, busy: starting || projectJobActive(currentJob), error: currentError, setError: reportError, startAndWait };
+}
+
 export function useProjectTask(id?: string) {
   const { resources } = useApp();
   const listed = (resources?.core.tasks || []).find((item: Task) => item.content_id === id) as Task | undefined;
   const [loaded, setLoaded] = useState<Task>();
-  const [failed, setFailed] = useState(false);
+  const [failedId, setFailedId] = useState("");
   useEffect(() => {
-    setLoaded(undefined);
-    setFailed(false);
     if (!id || listed) return;
     let active = true;
     void api<Task>(`/api/tasks/${id}`).then(result => {
       if (active) setLoaded(result);
     }).catch(() => {
-      if (active) setFailed(true);
+      if (active) setFailedId(id);
     });
     return () => { active = false; };
   }, [id, listed]);
-  return { task: listed || loaded, loading: Boolean(id && !listed && !loaded && !failed) };
+  const recovered = loaded?.content_id === id ? loaded : undefined;
+  return { task: listed || recovered, loading: Boolean(id && !listed && !recovered && failedId !== id) };
 }
 
 export function initialSnapshot(task: Task): ProjectSnapshot {
@@ -170,8 +309,10 @@ export function useVideoProject(task: Task) {
   const [message, setMessage] = useState("");
   const current = useRef(snapshot);
   const currentRevision = useRef(revision);
-  current.current = snapshot;
-  currentRevision.current = revision;
+  useEffect(() => {
+    current.current = snapshot;
+    currentRevision.current = revision;
+  }, [snapshot, revision]);
 
   const update = useCallback((patch: Partial<ProjectSnapshot> | ((value: ProjectSnapshot) => ProjectSnapshot)) => {
     setSnapshot(previous => {

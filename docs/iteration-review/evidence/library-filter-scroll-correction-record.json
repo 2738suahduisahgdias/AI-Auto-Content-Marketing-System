@@ -1,0 +1,28 @@
+{
+  "id": "2026-11-23-library-filter-scroll-correction",
+  "date": "2026-11-23",
+  "title": "撤销固定筛选区并保留筛选状态",
+  "summary": "纠正将“筛选不重复加载”误解为固定筛选区的问题。移除 sticky 和内部滚动，恢复正常作品列表滚动，同时保留筛选状态与目录加载优化。",
+  "changes": [
+    "完全移除 .library-filters 的 position: sticky、top、z-index、max-height、overflow-y 和内部滚动容器。",
+    "筛选区恢复正常文档流，作品列表可直接向下滚动，不再被筛选区拦截。",
+    "保留每个栏目的搜索与筛选本机持久化，以及目录去重、并行分页、按视口加载和缓存优化。",
+    "新增回归测试，禁止筛选区再次变成 sticky 或 overflow-y:auto。"
+  ],
+  "verification": [
+    "素材库与来源模型 19 项专项测试通过；全量 50 个测试文件、182 项测试通过。",
+    "桌面实测筛选区上滚动后 scrollY 正常增加，computed position 为 static、overflow-y 为 visible。",
+    "390×844 移动视口滚动后 scrollY=600，无横向溢出，艺术家与纸感筛选仍保留。",
+    "生产构建通过。"
+  ],
+  "unverified": [
+    "未验证安装版或其他电脑；未构建 DMG。"
+  ],
+  "files": [
+    "webapp/src/pages/MaterialLibrary.css",
+    "webapp/src/pages/MaterialLibrary.test.tsx",
+    "docs/iteration-review/",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ]
+}

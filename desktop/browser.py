@@ -12,7 +12,7 @@ tell application id "com.google.Chrome"
         set tabURLs to URL of every tab of w
         repeat with i from 1 to count tabURLs
             set tabURL to item i of tabURLs
-            if (tabURL starts with (originURL & "demo")) or (tabURL is originURL) then
+            if tabURL starts with originURL then
                 set active tab index of w to i
                 set index of w to 1
                 activate
@@ -42,18 +42,18 @@ def open_workbench(port):
             return "opening"
         try:
             result = subprocess.run(
-                ["/usr/bin/osascript", "-e", SCRIPT, origin + "demo/", origin],
+                ["/usr/bin/osascript", "-e", SCRIPT, origin, origin],
                 capture_output=True, text=True, timeout=10,
             )
         except subprocess.TimeoutExpired:
-            raise RuntimeError("Chrome 暂未响应。请确认 Chrome 没有待处理弹窗，再点击映序重试。工作台地址：" + origin + "demo/") from None
+            raise RuntimeError("Chrome 暂未响应。请确认 Chrome 没有待处理弹窗，再点击映序重试。工作台地址：" + origin) from None
         if result.returncode:
             subprocess.run(["/usr/bin/open", "-a", "Google Chrome"], capture_output=True, timeout=5)
             if "-1743" in str(result.stderr):
                 message = "请在系统设置 → 隐私与安全性 → 自动化中允许映序控制 Chrome。"
             else:
                 message = "Chrome 暂未响应，请处理 Chrome 弹窗后重试。"
-            raise RuntimeError(message + "工作台地址：" + origin + "demo/")
+            raise RuntimeError(message + "工作台地址：" + origin)
         return result.stdout.strip()
 
 if __name__ == "__main__":
@@ -67,7 +67,7 @@ if __name__ == "__main__":
         try:
             session = json.loads((root / "data/desktop-session.json").read_text())
             port = int(session["port"])
-            with urllib.request.urlopen("http://127.0.0.1:{}/demo/".format(port), timeout=1) as response:
+            with urllib.request.urlopen("http://127.0.0.1:{}/".format(port), timeout=1) as response:
                 if response.status != 200:
                     raise OSError("工作台尚未就绪")
             print(open_workbench(port), flush=True)

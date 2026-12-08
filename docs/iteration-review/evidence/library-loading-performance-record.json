@@ -1,0 +1,36 @@
+{
+  "id": "2026-11-23-library-loading-performance",
+  "date": "2026-11-23",
+  "title": "素材库加载性能与固定筛选状态优化",
+  "summary": "目录请求去重、来源独立渲染、Atlas 并行分页、按视口加载详情、缓存批写，以及固定筛选区和本机筛选状态恢复。冷启动请求数与时间均下降，切换栏目不再重复请求目录。",
+  "changes": [
+    "新增来源内存缓存与进行中请求复用，StrictMode 和侧栏切换不再重复读取目录；强制刷新仍可重新请求。",
+    "Atlas、Motion Prompt 和艺术家目录分别完成、分别上屏，不再等待全部来源后统一显示。",
+    "Atlas 第一页确定 total 后并行读取剩余 offset，保留完整 504 条目录。",
+    "Atlas 详情改为 IntersectionObserver 按视口附近加载，最多并发 4 个，缓存延迟合并写入，不再首屏请求 48 个详情或逐条重写缓存。",
+    "筛选区 position: sticky 固定，长筛选区自身滚动；搜索和筛选按栏目保存到本机，重新打开可恢复。",
+    "修复加载器 artists 与卡片 artist 合并键不一致造成的艺术家重复追加。"
+  ],
+  "verification": [
+    "冷启动动效白模由 7.45s 降至 3.17s，运镜光影由 6.64s 降至 2.23s，视觉风格由 6.96s 降至 5.27s。",
+    "视觉风格请求数由 123 降至 60，Atlas 目录请求由 12 降为 6，首屏 Atlas 详情请求由 48 降为 0。",
+    "真实侧栏连续切换视觉风格、动效白模和运镜光影，目录请求数保持 8→8；搜索纸感与艺术家筛选恢复。",
+    "滚动到 Atlas 卡片附近仅触发 4 个详情请求，艺术家数量保持 4 组／158 条，无重复追加。",
+    "素材库与来源模型 18 项专项测试通过；全量 50 个测试文件、181 项测试通过。",
+    "生产构建、相关 ESLint、TypeScript 和 Impeccable 扫描通过。"
+  ],
+  "unverified": [
+    "Atlas 冷启动仍受第三方网络影响，本次视觉风格约 5.27s，不能承诺所有网络环境下达到相同时间。",
+    "未验证安装版、其他电脑或弱网环境；未构建 DMG。"
+  ],
+  "files": [
+    "webapp/src/pages/librarySources.ts",
+    "webapp/src/pages/librarySources.test.ts",
+    "webapp/src/pages/MaterialLibrary.tsx",
+    "webapp/src/pages/MaterialLibrary.css",
+    "webapp/src/pages/MaterialLibrary.test.tsx",
+    "docs/iteration-review/",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ]
+}

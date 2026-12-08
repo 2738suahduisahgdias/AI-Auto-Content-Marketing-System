@@ -7,7 +7,7 @@
 - 一级是页面，二级是页面中的真实卡片或工作区，三级是卡片里的按钮、输入框、选择器、链接或具体功能。
 - “功能描述”写用户操作后的真实效果和关键限制；“技术方案”写当前代码中的前端调用、后端服务、数据存储、浏览器／模型／媒体引擎，不把目标设计写成已实现。
 - 同类动态卡片合并，例如四个平台卡、逐镜卡和记忆卡；不同技术链路分别列出。完整输入限制另见 `FUNCTION_MAP.md` 的 A～K 控件级说明书。
-- 新版入口省略 `/demo`。页面可打开不等于真实生成、账号同步、上传预填或公开发布已再次验收。
+- 统一入口为根路径 `/`；旧 `/demo/...` 链接打开时会自动跳到对应根路径。页面可打开不等于真实生成、账号同步、上传预填或公开发布已再次验收。
 
 ## 1. 全局与今天
 
@@ -121,14 +121,15 @@
 | 原创 | 旁白与时长卡 | 词语、开始、结束 | 只读查看转写与同步时间 | `snapshot.transcript.words`；不允许前端手改 |
 | 原创 | 旁白与时长卡 | AI 修改旁白、分段试听 | 两个按钮均明确未接入 | 无后端调用；禁用控件，不计为可用能力 |
 | 原创 | 旁白与时长卡 | 确认旁白与时长 | 转写有效后进入音乐 | `voiceFileId + transcript.words + !transcriptStale` 前端门槛；保存 `/yingxu` |
-| 原创 | 生产画面卡 | 选择画风、模板预览 | 查看真实模板效果并选择风格 | GET `/api/video-templates`；`media/templates.py` 注册表和本地预览 |
-| 原创 | 生产画面卡 | 生成分镜 | 根据文案、画风和真实时间码生成分镜 | POST `/yingxu-director-candidate` → Remotion 编导 Agent + 配置模型；`directorPlan` 保存快照 |
-| 原创 | 生产画面卡 | 选择分镜、分别生成 | 为选中镜头生成独立 AI 单镜 | POST `/ai-video` → Remotion 场景代码 Agent → 安全校验 → Node/Remotion 渲染无声 MP4 |
+| 原创 | 画风、分镜与代码制作卡 | 内置画风、创建我的风格、导入风格 ZIP、参考图片 | 内置、手动和 ZIP 风格兼容；普通参考图也可由 Kimi CLI 逐张读取，生成可编辑视觉、写作、配色、排版和运动建议并汇入分镜与 Remotion | POST `/style-import` 处理 ZIP；POST `/style-reference-analysis` 处理普通图片；同一 `style_import_agent` + ReadMediaFile；`visualAnalyzedFileId + customStyles + effectPrompt` |
+| 原创 | 画风、分镜与代码制作卡 | P10-04-C01-F02 AI 分镜候选、采用／保留 | 零时长片段不阻断；近似对齐显示相似度，无法可靠对齐时明确为估算候选；采用前不覆盖旧分镜 | POST `/yingxu-director-candidate`；`validated_words + SequenceMatcher + apply_proportional_timings`；连续起止时间与 `storyboardHistory` |
+| 原创 | 画风、分镜与代码制作卡 | 逐镜／批量 AI 写代码生成单镜 | 单镜入口只在编辑弹窗；批量入口只处理勾选镜或全部待制作镜 | `generateSelected`；POST `/ai-video` → 安全校验 → Node/Remotion MP4 |
+| 原创 | 画风、分镜与代码制作卡 | 手工新增、卡片删除分镜 | 可新增和直接删除；删除前确认，素材与生成文件保留 | `addShot + pendingDelete + removeShot`；只修改 shots，不删除 files |
 | 原创 | 镜头详情弹窗 | 起止时间、旁白文字 | 修改当前镜头时间线和文本 | `patchShot` 修改 snapshot；保存 `/yingxu`；不会自动重转写整段音频 |
 | 原创 | 镜头详情弹窗 | 上传／更换视频 | 添加真实镜头画面版本 | POST `/yingxu-files?kind=video`；本地文件记录与媒体校验；旧版本保留 |
 | 原创 | 镜头详情弹窗 | 新画面描述、视觉参考 | 设置 AI 场景的构图、材质和运动约束 | 随 `/ai-video` prompt 进入 Remotion 场景代码 Agent |
 | 原创 | 镜头详情弹窗 | AI 生成版本选择 | 在真实 AI 候选间切换 | `aiCandidateFileIds + fileId + source=ai_video`；本地 `files` 记录 |
-| 原创 | 镜头详情弹窗 | 保存本镜、确认本镜 | 保存不等于确认；有画面或有效 Remotion 代码后才能确认 | `shot.confirmed` + `shot.fileId/source`；`useVideoProject.save` revision |
+| 原创 | 镜头详情弹窗 | 排序、拆分、合并、锁定、单镜生成、确认本镜 | 单镜生成只在弹窗；必须有真实 MP4 才能确认；删除在卡片完成 | `moveShot/splitShot/mergeShot/generateSelected(selected)`；`confirmed + fileId` |
 | 对标 `/projects/benchmark[/:id]` | 提供参考卡 | 选择参考视频 | 上传真实参考，显示名称与大小 | POST `/yingxu-files?kind=video`；`stream_upload` + FFprobe；不用演示视频 |
 | 对标 | 提供参考卡 | 关注重点（可选） | 指导拆解并形成标题候选；不要求使用边界 | POST `/api/tasks {source_type:benchmark}`；`source_json.focus` |
 | 对标 | 提供参考卡 | 查看拆解报告 | 创建项目并执行真实场景拆分、转写或画面字幕识别 | POST `/benchmark-analyze` → `app.py analyze_benchmark`；FFmpeg `scene=0.25` 场景检测 + Whisper base 整片转写 + 真实关键帧；无音轨时 RapidOCR 读取画面文字 |
@@ -136,6 +137,8 @@
 | 对标 | 拆解报告卡 | 用 Kimi 分析关键帧 | 根据实际帧补充视觉分析 | POST `/benchmark-visual-analysis` → 视觉分析 Agent 读取真实图片；不虚构不可见信息 |
 | 对标 | 拆解报告卡 | 报告备注、导出报告 | 保存人工备注并导出真实报告 | snapshot `benchmark_notes`；本地下载当前报告 JSON／文档 |
 | 对标 | 逐镜替换卡 | 选择分镜、逐镜编辑 | 多镜选择或打开单镜处理 | React `checked/selected`；`shotReady` 统一校验 |
+| 对标 | 逐镜替换卡 | 内置画风、创建我的风格、导入风格 ZIP、参考图片 | 内置、手动和 ZIP 风格兼容；普通参考图也可由 Kimi CLI 逐张读取，生成可编辑视觉、写作、配色、排版和运动建议并汇入分镜与 Remotion | 复用 `StyleLibrary`；POST `/style-import` 处理 ZIP；POST `/style-reference-analysis` 处理普通图片；同一 `style_import_agent` + ReadMediaFile；`visualAnalyzedFileId + customStyles + effectPrompt` |
+| 对标 | 逐镜替换卡 | 分别生成已选分镜（Kimi + Remotion） | 按所选镜的原片解读与当前风格生成 TSX 并渲染独立 MP4；再次生成保留旧版本，相同输入可复用已校验代码 | POST `/ai-video`；`prepare_scene_code` 传入 `shots.desc + creative_brief.effectPrompt`；候选只渲染选镜，普通预览保留全片时间偏移 |
 | 对标 | 镜头详情弹窗 | 原视频对照、保留原镜头 | 使用原参考时间区间、时长和自带声音 | `source=reference`、`trim_start=original_start`、`audio_source=original` |
 | 对标 | 镜头详情弹窗 | 新旁白、上传本镜旁白 | 编辑文本或上传替换音频；替换旁白必须有真实文件 | `/yingxu-files?kind=audio`；`narrationFileId + audio_source=replace` |
 | 对标 | 镜头详情弹窗 | 上传／更换视频、用户版本 | 添加或切换上传画面，重置相关确认 | `uploadedFileIds`；`source=user_upload`；文件 ID 关联 |
@@ -152,7 +155,8 @@
 | 原创／对标 | 音乐卡 | 分离当前音频人声／伴奏 | 生成独立人声和伴奏，原曲不变 | POST `/audio-separate` → Kimi 规划 + 本地 Demucs；新文件记录 |
 | 对标 | 音乐冲突卡 | 原声不另加／先处理再换／叠加 | 解决原视频声音与新音乐冲突 | `musicConflict/musicConflictResolved`；`replacementReady` 检查各镜声音选择 |
 | 原创／对标 | 音乐卡 | 确认适配效果／不另加音乐、确认音乐 | 记录人工确认，清除旧最终验收 | `musicConfirmed/finalApprovedFileId`；`confirmationReady/conflictResolved` 门槛 |
-| 原创／对标 | 样片卡 | 选择分镜、生成样片 | 生成真实单镜或选中镜样片 | POST `/yingxu-render {preview:true}`；Node/Remotion + FFmpeg；`sampleFileIds` |
+| 原创 | 样片卡 | 生成连续样片 | 所有单镜确认后生成一次不超过 10 秒的连续样片，不重复逐镜渲染 | `SampleStage continuousOnly requireConfirmed`；POST `/yingxu-render {preview:true}`；`sampleFileIds` |
+| 对标 | 样片卡 | 选择分镜、生成样片 | 保留真实单镜或选中镜样片 | POST `/yingxu-render {preview:true}`；Node/Remotion + FFmpeg；`sampleFileIds` |
 | 原创／对标 | 样片卡 | 样片通过 | 人工确认每个必需样片 | `sampleApprovedFileIds`；`sampleApproved()` 检查全部必需 ID |
 | 原创／对标 | 合成验收卡 | Remotion 时间线按钮 | 未配置，点击无效果 | 禁用按钮，无接口；独立 Studio 未交付 |
 | 原创／对标 | 合成验收卡 | 生成完整成片 | 渲染完整 MP4，不用单镜冒充整片 | POST `/yingxu-render {preview:false}`；Remotion 时间线 + 音轨混合 + FFprobe 校验 |
@@ -224,7 +228,7 @@
 | 发布 `/publish` | 审核成果来源卡 | 准备发布字段 | 打开对应审核项的发布编辑区 | `PublishingService.source_for_publish` 校验批准输出、当前路径与 SHA-256 |
 | 发布 `/publish` | 文章来源卡 | 文章来源下拉框 | 选择已批准文章，不读取视频替代 | `PublishingService.source("article")`；`wb_content_items/wb_revisions/wb_approvals` |
 | 发布 `/publish` | 发布 Agent 字段生成卡 | 补充要求 | 输入文本生成附加规则，最多 2000 字 | POST `/api/publishing/generate-fields` 时传入 prompt；`useContentDraft` 保存本机草稿 |
-| 发布 `/publish` | 发布 Agent 字段生成卡 | 生成选中平台字段 | 回填文本并保存本机草稿，需再保存正式批次 | `PublishingExecutors.generate_fields` → 发布 Agent + `publish_knowledge` 字段契约；不自动公开 |
+| 发布 `/publish` | 发布 Agent 字段生成卡 | 生成选中平台字段 | 回填文本并保存本机草稿，需再保存正式批次；视频项目已选风格时附带写作规则 | `PublishingService.source.style_writing` + `PublishingExecutors.generate_fields`；旧任务无 `source_json` 时为空，不自动公开 |
 | 发布 `/publish` | 平台卡共用区 | 平台启用复选 | 选择进入批次的平台，锁定状态不能重复提交 | `publish_targets` 状态机；`lockedStatuses` 前端与后端共同校验 |
 | 发布 `/publish` | 抖音视频卡 | 标题、描述、话题 | 标题必填 30 字；描述必填并与话题合计 1000 字 | `publishing/contracts.py (douyin,video)`；`validate_generated_fields` 长度和组合校验 |
 | 发布 `/publish` | 小红书视频卡 | 标题、正文、话题 | 标题必填 20 字；正文与话题合计 1000 字 | `(xiaohongshu,video)` 契约 + 发布浏览器字段读回 |
@@ -357,6 +361,29 @@
 | 旧版 `/legacy` | 旧版侧栏 | 今天、选题、账号日报、发布复盘、文章、视频、知识、设置 | 打开旧版各工作区 | `web/index.html` 原生导航 + `web/app.js` 视图切换；不使用 React AppShell |
 | 旧版 `/legacy` | 旧版顶部操作区 | ＋新建任务 | 打开原任务创建流程 | `web/app.js` + 原 `/api/tasks`；旧 `tasks` 数据 |
 | 旧版 `/legacy` | 旧版内容工作区 | 原任务、账号、发布与设置控件 | 保留旧接口和旧数据视图 | `web/workspaces.js`、`web/publishing.js` 等原生 JS；与新版数据口径需分别核查 |
+
+## 13. 素材库 Demo
+
+| 一级：页面 | 二级：卡片／工作区 | 三级：卡片元素和功能 | 功能描述 | 功能背后调用的技术方案 |
+|---|---|---|---|---|
+| 素材库 `/library/:category` | 一级分类导航 | 视觉风格、动效白模、运镜光影、个人指纹 | 素材库位于选题之后、生产之前；四个二级入口分别打开对应分类 | `AppShell.tsx` 导航组；`App.tsx` `/library` 与 `/library/:category` 路由 |
+| 素材库 `/library/:category` | 搜索与卡片墙 | 搜索当前分类 | 按名称、用途和视觉特征过滤当前分类；无结果显示清空入口 | `MaterialLibrary.tsx` React 本地状态；无接口、无持久化 |
+| 素材库 `/library/:category` | 搜索与卡片墙 | 卡片预览与详情 | 打开演示参考大图、用途、说明与来源 | 本地内联 SVG 预览 + 共享 `Modal`；不是实际媒体文件 |
+| 素材库 `/library/:category` | 提示词与来源 | 复制提示词 | 复制当前演示卡提示词；失败时保留文本框供手动复制 | 浏览器 Clipboard API；不调用模型 |
+| 素材库 `/library/:category` | 提示词与来源 | Atlas／Motion Prompt 来源链接 | 打开对应外部参考站点，不执行抓取或导入 | 普通外链 `target=_blank`；无后端请求 |
+| 素材库 `/library/:category` | 参考混搭台 | 跨分类参考选择 | 支持跨分类选择 2～5 张卡，可逐张移除；超过 5 张给出提示 | React `selectedIds` 本地状态；刷新后不保留 |
+| 素材库 `/library/:category` | 参考混搭台 | 生成组合参考、复制组合提示词 | 按本地固定文本格式合并已选卡，明确标注未调用 AI | 本地字符串拼接 + Clipboard API；不写入项目、不生成视频 |
+| 素材库 `/library/:category` | 搜索与卡片墙 | 完整视觉字段与瀑布流 | 卡片包含完整视觉字段、真实预览和具体来源；非工坊页面不保留混搭空间 | `CardFields` + CSS columns；Atlas 使用官方 kind／decade／chapter，真实图片保留作者与许可 |
+| 素材库 `/library/:category` | 搜索与卡片墙 | 动态示例与白模编辑 | 播放／暂停／重播动态示例；编辑骨架、时长、延迟、幅度、方向、缓动和皮肤，保存新版本 | `PreviewArt` CSS/SVG 动画 + `WhiteModel` 本地草稿；未读取外部代码 |
+| 素材库 `/library/:category` | 参考混搭台 | 两两组合候选与确认版本 | 3～5 张卡生成 6／12／20 组克制／强化演示候选，可放弃或确认入库 v1 | `buildDemoCandidates` 本地生成；明确未调用 Kimi／Codex，不写后端 |
+| 素材库 `/library/:category` | 参考混搭台 | 移动端混搭抽屉 | 固定摘要按钮打开底部抽屉，保留选择、移除和候选生成 | 共享 Modal + 响应式 CSS；桌面右侧混搭台不变 |
+| 素材库 `/library/identity` | 个人指纹学习卡 | 真实空状态、素材选择与候选确认 | 默认不显示伪造个人规则；选择品牌素材或自制视频，编辑演示候选并确认 v1 | 本地 File 与 React 状态；不上传、不读取文件、不调用 AI、不持久化 |
+| 素材库 `/library/:category` | 搜索与卡片墙 | 官方分类与标签筛选交互 | Atlas 按历史／数字、年代和章节；Motion Prompt 保留七类、官方 pack 和子分类；全部使用可点击 chips | `FilterChips` + `atlasKind`／`decade`／`chapter`／`sourcePack`／`sourceSubcategory`；无下拉框，支持重选和清空 |
+| 素材库 `/library/identity` | 个人指纹学习卡 | 指纹规则与动效工坊分类 | 个人指纹内切换规则／工坊；混搭仅在工坊出现，确认后成为动效白模库的自定义动效卡 | React `identityView` + `category=motion`；桌面右侧与移动底部抽屉共用状态 |
+| 素材库 `/library/:category` | 官方来源接入卡 | 完整目录、缓存与按需详情 | 读取 Atlas 504 与 Motion Prompt 240；可见 Atlas 卡加载并缓存真实封面，Motion Prompt 用官方沙盒动态预览，缺失时明确未加载 | `SourcePreview` + 请求去重 + localStorage；艺术风格使用 `/packs/artstyle/img/`；不执行外部代码于主应用 |
+| 素材库 `/library/engineering` | 工程模板分类卡 | 工程卡字段与详情 | 工程卡展示模板类型、许可、商业使用状态、官方版本、输入、可替换参数、输出、运行环境与边界；官方事实与映序派生边界分开 | `EngineeringFields` + `EngineeringDetails`；数据来自 2026-12-02 真实核实与抓取，不虚构 |
+| 素材库 `/library/engineering` | 工程模板分类卡 | 形态、许可、区域筛选 | 按形态（Agent Skill／完整模板／动效片段）、许可（MIT／开放许可／商业使用／个人使用）、区域（主目录／创新区）筛选 | `FilterChips` + `EngineeringFields.license/zone`；卡片直接显示许可与商用徽章 |
+| 素材库 `/library/engineering` | 工程模板目录接入卡 | MotionGit 231 条目录与许可池预览 | 读取本地 `catalog.json` 231 条（2026-12-02 抓取）；许可池 40 条用本地官方海报与 MP4 预览，其余明确标注预览未下载 | `loadEngineering` + `normalizeEngineering`；预览文件在 `webapp/public/library/engineering/`，不执行第三方代码 |
 
 ## 维护规则
 

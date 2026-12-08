@@ -1,0 +1,15 @@
+{
+  "id": "soft-everyday-cats",
+  "name": "绒感日常猫",
+  "englishName": "Soft Everyday Cats",
+  "sourceType": "映序原创",
+  "sourceCategory": "自定义原创",
+  "classification": ["猫咪拟人", "松弛手绘"],
+  "researchReference": "Moozoriki 公开作品与见乔视频，仅作高层视觉研究参考",
+  "officialArtistStyle": false,
+  "posterUrl": "/library/derived/styles/soft-everyday-cats/poster.webp",
+  "promptUrl": "/library/derived/styles/soft-everyday-cats/prompt.md",
+  "licenseNote": "/library/derived/styles/soft-everyday-cats/licenses/source-and-originality.md",
+  "version": 1,
+  "status": "confirmed"
+}

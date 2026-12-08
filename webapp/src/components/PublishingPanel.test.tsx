@@ -146,6 +146,18 @@ describe("PublishingPanel", () => {
     await waitFor(()=>expect(screen.getByRole("button",{name:"一键同步到后台"})).toBeEnabled());
   });
 
+  it("shows real field-generation and per-platform prefill progress", async () => {
+    apiMock.mockResolvedValue({
+      field_jobs: [{ ...generatedJob, status: "running", stage: "model_generate", progress: .4, result: null, input: { platforms: ["douyin"] } }],
+      batch: { id: "batch-progress", source_hash: "hash", targets: [{ id: "target-progress", platform: "douyin", status: "preparing", payload: { title: "验收", description: "正文" } }] },
+      target_jobs: { "target-progress": { id: "job-prepare", kind: "publish.prepare", status: "running", stage: "prepare:douyin", progress: .25 } },
+    });
+    render(<MemoryRouter><PublishingPanel kind="video" source={{ id: "video-1", title: "验收", body: "正文" }} /></MemoryRouter>);
+    expect(await screen.findByText("字段生成 0/1 个平台")).toBeInTheDocument();
+    expect(screen.getByText("预填完成 0/1")).toBeInTheDocument();
+    expect(screen.getAllByRole("progressbar").map(item => item.getAttribute("aria-valuenow"))).toEqual(["40", "25"]);
+  });
+
 });
 
 it("显示旧结构嵌套错误中的具体原因与处理建议",async()=>{

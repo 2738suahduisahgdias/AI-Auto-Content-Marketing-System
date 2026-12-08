@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 源码及依赖已安装 | `bash scripts/setup.sh --check` | Python/Node/FFmpeg 存在，Chrome 与 Playwright 可检测 | 是 | 已验证：Python 3.9.6、Node 22.22.0、FFmpeg 9.0.2；当前源码使用映序专用 Chrome，不要求 WebBridge |
 | 开发目录 | `PATH="/usr/local/opt/openssl@3/bin:$PATH" bash scripts/start.sh` | 8765 页面与 `/setup` 可访问 | 半自动 | 已验证；LibreSSL 环境需显式 OpenSSL 3 |
-| 已安装客户端 | 打开映序工作台，读取工作区会话 | 8848 `/demo/` 可访问，服务属于预期工作区 | 半自动 | 此前 HTTP 200；本次收尾时 `/Volumes/CodexData` 未挂载，当前 8848 无法访问，未覆盖或修改正式工作区 |
+| 已安装客户端 | 打开映序工作台，读取工作区会话 | 8848 `/` 可访问（旧 `/demo/` 自动跳转根路径），服务属于预期工作区 | 半自动 | 此前 HTTP 200；本次收尾时 `/Volumes/CodexData` 未挂载，当前 8848 无法访问，未覆盖或修改正式工作区 |
 | 新构建 APP | launcher `--root <隔离目录> --port 0 --no-browser --smoke-test` | 页面、授权配置、26 个 Agent、本地 Python 导入和 Chromium 实际启动通过 | 是 | 已验证：最终 `mac-self-contained` 修复版通过；新工作区 unactivated 属预期 |
 | DMG | `hdiutil verify <最终构建目录>/Yingxu-Mac-x86_64.dmg` | checksum VALID | 是 | 已验证：最终自包含 DMG 校验 VALID，只读挂载后冷启动通过；不构成 Developer ID 公证 |
 
@@ -370,3 +370,56 @@ cd ../remotion-app && npm run lint
 | 自动测试 | 全量后端 436 项通过、1 项跳过；视频前端 17 项、生产构建和 Ruff 通过；worker 覆盖率 91% |
 | 页面证据 | `iteration-review/evidence/transcript-short-prompt.png`、`iteration-review/evidence/benchmark-ocr-subtitles.png` |
 | 未验证 | 连续逐字 OCR、所有口音与品牌识别、安装版、其他机器和公开发布；场景中间帧不等于全量字幕 |
+
+
+## 24. 对标风格驱动 Remotion 单镜验收（2026-11-16）
+
+| 检查 | 结果与证据 |
+|---|---|
+| 画风入口 | 已验证：P11-C03 在批量生成前显示内置画风与“创建我的风格”；实际选择 `enterprise-explainer@1.0.0`，风格文字进入 `effectPrompt` |
+| 原片解读进入代码 | 已验证：项目 `20261116-001` 的 Kimi TSX 分别实现原片第 1 镜“97 分试卷”和第 3 镜“试卷左移、右侧篮球架”，不是通用静态画面 |
+| 只生成选镜 | 已验证：第 2 镜等未选中参考镜没有新素材，不再阻断第 3 镜；普通选镜预览的全片时间偏移由既有回归测试保留 |
+| 首次真实生成 | 已验证：文件 #25 `yingxu-ai-shot-v15.mp4`，1080×1920、0.033 秒、18,620 字节；时长来自原第 3 镜 0.03 秒，抽帧为 `benchmark-remotion-style-shot-v15.png` |
+| 再次真实生成 | 已验证：文件 #26 `yingxu-ai-shot-v17.mp4` 为独立新文件；旧 #25 保留，相同输入 `cache_hit=true` 复用已校验代码并重新渲染，不直接返回旧 MP4 |
+| 自动测试 | 已验证：后端 438 项通过、1 项跳过、44 个子测试通过；全量前端 45 个文件、135 项通过，生产构建通过；测试显式提供 Pillow |
+| 代码规范边界 | Ruff format 已执行；旧 `app.py` 全量 Ruff 仍有 125 项历史风格问题，未做无关批量改写 |
+| 后续补充 | 普通参考图 Kimi 视觉分析已在第 27 节验证；多镜长时间批量生成、安装版、其他硬件和公开发布仍未验证；未重新打包 DMG |
+
+
+## 25. 四种风格 ZIP 与写作链路验收（2026-11-16）
+
+| 检查 | 结果与证据 |
+|---|---|
+| 四个 ZIP | 已验证：`assets/style-zips/ART-01-style.zip`～`ART-04-style.zip` 均含 `style.json` 和 5 张 JPG，`ZipFile.testzip()` 通过 |
+| 真实导入 | 已验证：8768 项目 `20261116-001` 四次上传和 `/style-import` 均为 201；四种模板均有视觉、写作规则和 5 张参考图 |
+| 包安全与边界 | 已验证：只读取 JSON 和 references/ 图片，最多 12 张、单张 20MB、合计 100MB；缺图和模型字段不完整会失败，不执行 TSX 或 render_command |
+| ART-01 视觉生成 | 已验证：#52 `yingxu-ai-shot-v23.mp4`，1080×1920、0.033 秒、36,519 字节；抽帧 `art01-imported-style-shot-v23.png` 可见绿色纸感和简线人物 |
+| ART-04 写作 | 已验证：原创新项目 `20261116-003` 真实返回雨伞寓言候选稿，使用安静、克制和物件反转；证据 `art04-writing-evidence.json` |
+| 页面 | 已验证：四种模板均显示名称、参考图和当前选择；长说明截为四行，完整文字仍在模板中，证据 `style-zip-four-imported.png` |
+| 发布兼容 | 已验证：发布字段接收 `style_writing`；早期任务无 `source_json` 列时按无风格处理，相关 40 项与 3 个子测试通过 |
+| 自动测试 | 已验证：全量后端 443 项通过、1 项跳过、45 个子测试通过；全量前端 45 个文件、137 项通过，生产构建通过 |
+| 未验证 | ART-02～04 未分别生成单镜，ART-01～03 未分别生成文案；安装版、其他硬件、公开发布未验证；未重新打包 DMG |
+
+
+## 27. 普通参考图 Kimi 视觉分析验收（2026-11-16）
+
+| 检查 | 结果与证据 |
+|---|---|
+| 真实图片分析 | 已验证：原创项目 `20261116-001` 的图片 #5 经 `POST /style-reference-analysis` 调用 `style_import_agent`，约 19 秒返回，识别深蓝背景、白色线框、青色路径和上下构图 |
+| 可编辑与保存 | 已验证：视觉、写作、配色、字体和运动字段可编辑；保存后 `visualAnalyzedFileId=5`，结果进入 `customStyles` 和 `effectPrompt` |
+| 文件边界 | 已验证：普通 PNG/JPG/JPEG/WebP 单张不超过 20MB；非图片不调用模型，原图不重复上传；ZIP 流程保持兼容 |
+| 证据 | `docs/acceptance/style-reference.png` 为真实输入，`style-reference-analysis.json` 为保存后的风格与提示；未再用该风格生成新分镜或单镜 |
+| 自动测试 | 风格测试 6 项通过；全量后端 446 项通过、1 项跳过；全量前端 45 个文件、138 项通过，生产构建通过；8765 已更新，未打包 DMG |
+
+## 28. 原创分镜时间码与候选生成修复（2026-11-17）
+
+| 检查 | 结果与证据 |
+|---|---|
+| 用户问题复现 | 已验证：8768 项目 `20261115-002` 点击 AI 生成分镜后，原错误位于远端样片区；现已移到分镜卡 |
+| 真实原因 | 已验证：503 个片段中索引 1、283 的 start=end，分别为 0.42、87.70 秒；原校验全部拒绝 |
+| 文案与转写差异 | 已验证：731/697 字符，相似度 75.63%；允许有提醒的近似对齐，失败时明确回退为估算，低于 70% 仍拒绝 |
+| 真实模型结果 | 已验证：8768 Kimi 返回 16 镜候选，页面显示 75.6% 相似度和估算提醒；未采用前原分镜不变 |
+| 累计时间轴 | 已验证：真实数据 20 镜候选从 0 连续到 150.784 秒；不再有每镜都从 0 开始的问题 |
+| 自动测试 | 编导 10 项、覆盖率 82%；相关后端 47 项；前端 45 个文件 139 项；Ruff 与生产构建通过 |
+| 既有环境错误 | 完整后端 439 项中 2 项错误、1 项跳过：既有磁盘 I/O 和 Python 3.9 的 datetime.UTC 导入；与本次修复无关，未隐瞒为全绿 |
+| 证据与边界 | `docs/acceptance/director-transcript-fix.json`；未打包 DMG，未执行公开发布 |

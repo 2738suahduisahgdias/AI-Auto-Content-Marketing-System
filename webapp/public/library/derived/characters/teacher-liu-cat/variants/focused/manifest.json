@@ -1,0 +1,12 @@
+{
+  "slug": "focused",
+  "name": "刘老师猫 · 专注讲解版",
+  "description": "视线落向打开的书稿，酒红铅笔作为行动提示；适合知识讲解和步骤说明。",
+  "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/focused/portrait.webp",
+  "width": 928,
+  "height": 1152,
+  "status": "confirmed",
+  "origin": "映序原创个人指纹",
+  "render": "gemini-master-plus-painted-accessories",
+  "source": "Gemini 原创角色 + 本地绘制道具"
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "classic",
+    "portraitUrl": "/Volumes/Samsung_T5/kimicode/AI-Auto-Content-Marketing-System/webapp/public/library/derived/characters/teacher-liu-cat/portrait.webp",
+    "width": 2160,
+    "height": 2700,
+    "render": "painted-raster"
+  },
+  {
+    "slug": "focused",
+    "portraitUrl": "/Volumes/Samsung_T5/kimicode/AI-Auto-Content-Marketing-System/webapp/public/library/derived/characters/teacher-liu-cat/variants/focused/portrait.webp",
+    "width": 2160,
+    "height": 2700,
+    "render": "painted-raster"
+  },
+  {
+    "slug": "search",
+    "portraitUrl": "/Volumes/Samsung_T5/kimicode/AI-Auto-Content-Marketing-System/webapp/public/library/derived/characters/teacher-liu-cat/variants/search/portrait.webp",
+    "width": 2160,
+    "height": 2700,
+    "render": "painted-raster"
+  },
+  {
+    "slug": "generate",
+    "portraitUrl": "/Volumes/Samsung_T5/kimicode/AI-Auto-Content-Marketing-System/webapp/public/library/derived/characters/teacher-liu-cat/variants/generate/portrait.webp",
+    "width": 2160,
+    "height": 2700,
+    "render": "painted-raster"
+  },
+  {
+    "slug": "publish",
+    "portraitUrl": "/Volumes/Samsung_T5/kimicode/AI-Auto-Content-Marketing-System/webapp/public/library/derived/characters/teacher-liu-cat/variants/publish/portrait.webp",
+    "width": 2160,
+    "height": 2700,
+    "render": "painted-raster"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "focused",
+    "name": "刘老师猫 · 专注讲解版",
+    "description": "视线落向打开的书稿，酒红铅笔作为行动提示；适合知识讲解和步骤说明。",
+    "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/focused/portrait.webp",
+    "width": 928,
+    "height": 1152,
+    "status": "confirmed",
+    "origin": "映序原创个人指纹",
+    "render": "gemini-master-plus-painted-accessories",
+    "source": "Gemini 原创角色 + 本地绘制道具"
+  },
+  {
+    "slug": "search",
+    "name": "刘老师猫 · 搜索探索版",
+    "description": "视线向结果侧移动，手持酒红放大镜；适合搜索、筛选和资料查找。",
+    "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/search/portrait.webp",
+    "width": 928,
+    "height": 1152,
+    "status": "confirmed",
+    "origin": "映序原创个人指纹",
+    "render": "gemini-master-plus-painted-accessories",
+    "source": "Gemini 原创角色 + 本地绘制道具"
+  },
+  {
+    "slug": "generate",
+    "name": "刘老师猫 · 内容生成版",
+    "description": "保持温和专注，使用铅笔和渐显文稿；适合文案生成与编辑过程。",
+    "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/generate/portrait.webp",
+    "width": 928,
+    "height": 1152,
+    "status": "confirmed",
+    "origin": "映序原创个人指纹",
+    "render": "gemini-master-plus-painted-accessories",
+    "source": "Gemini 原创角色 + 本地绘制道具"
+  },
+  {
+    "slug": "publish",
+    "name": "刘老师猫 · 发布分享版",
+    "description": "酒红纸飞机与确认勾构成发布动作；适合完成、关注和分享场景。",
+    "portraitUrl": "/library/derived/characters/teacher-liu-cat/variants/publish/portrait.webp",
+    "width": 928,
+    "height": 1152,
+    "status": "confirmed",
+    "origin": "映序原创个人指纹",
+    "render": "gemini-master-plus-painted-accessories",
+    "source": "Gemini 原创角色 + 本地绘制道具"
+  }
+]

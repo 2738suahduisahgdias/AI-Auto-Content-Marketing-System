@@ -1,13 +1,36 @@
 let csrfToken: string | null = null;
 let sessionRecovery: Promise<void> | null = null;
+const readRetryDelays = [250, 500, 1000];
+
+function wait(delay: number) {
+  return new Promise(resolve => window.setTimeout(resolve, delay));
+}
+
+async function fetchRead(path: string, options: RequestInit = {}): Promise<Response> {
+  for (let attempt = 0; attempt <= readRetryDelays.length; attempt += 1) {
+    try {
+      const response = await fetch(path, { ...options, method: "GET", credentials: "same-origin" });
+      if (![502, 503, 504].includes(response.status) || attempt === readRetryDelays.length) return response;
+    } catch {
+      if (attempt === readRetryDelays.length) {
+        throw new ApiError("无法连接当前本地服务，请保持当前页面并稍后重试", 0, {
+          action: "服务恢复后可重新读取；当前输入和本机草稿不会因重试被清空",
+        });
+      }
+    }
+    await wait(readRetryDelays[attempt]);
+  }
+  throw new ApiError("本地服务恢复重试已结束", 0);
+}
 
 async function recoverSession() {
   if (!sessionRecovery) sessionRecovery = (async () => {
-    const page = await fetch(location.pathname.startsWith("/demo") ? "/session-bootstrap" : "/", { credentials: "same-origin", cache: "no-store" });
-    if (!page.ok) throw new ApiError("无法恢复本地会话", page.status);
-    const response = await fetch("/api/topics/bootstrap", { credentials: "same-origin", cache: "no-store" });
-    const data = await response.json();
-    if (!response.ok || !data.csrf_token) throw new ApiError("无法恢复本地会话，请刷新后重试", response.status);
+    const page = await fetchRead(location.pathname.startsWith("/demo") ? "/session-bootstrap" : "/", { cache: "no-store" });
+    if (!page.ok) throw new ApiError("本地服务尚未恢复，无法重建会话，请保持当前页面后重试", page.status);
+    const response = await fetchRead("/api/topics/bootstrap", { cache: "no-store" });
+    let data: any = {};
+    try { data = await response.json(); } catch { /* an invalid bootstrap response is handled below */ }
+    if (!response.ok || !data.csrf_token) throw new ApiError("无法恢复本地会话，请保持当前页面后重试", response.status);
     csrfToken = data.csrf_token;
   })().finally(() => { sessionRecovery = null; });
   return sessionRecovery;
@@ -40,9 +63,14 @@ export async function api<T = any>(path: string, options: RequestInit = {}, reco
   }
   let response: Response;
   try {
-    response = await fetch(path, { ...options, method, headers, credentials: "same-origin" });
-  } catch {
-    throw new ApiError("无法连接当前本地服务，请重新打开工作台", 0, { action: "检查本地服务后重试" });
+    response = method === "GET"
+      ? await fetchRead(path, { ...options, headers })
+      : await fetch(path, { ...options, method, headers, credentials: "same-origin" });
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError("无法连接当前本地服务，请保持当前页面并稍后重试", 0, {
+      action: "请确认操作结果后重试；当前输入和本机草稿不会因重试被清空",
+    });
   }
   let result: any = {};
   try { result = await response.json(); } catch { /* media responses are handled by download URLs */ }

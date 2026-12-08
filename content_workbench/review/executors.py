@@ -23,11 +23,17 @@ class ReviewExecutors:
 
     def scan(self, job, context):
         batch = self.service.get_batch(job["input"]["batch_id"])
+        items = [item for item in batch["items"] if item["decision"] != "approved"]
+        total = len(items)
         results = []
-        for item in batch["items"]:
-            if item["decision"] == "approved":
-                continue
-            context.progress("media_review:" + item["id"], None)
+        for index, item in enumerate(items):
+            def report_progress(stage, fraction, item_id=item["id"], item_index=index):
+                context.progress(
+                    "media_review:{}:{}".format(item_id, stage),
+                    (item_index + fraction) / total,
+                )
+
+            report_progress("queued", 0.0)
             try:
                 self.service.assert_delivery(self.service.delivery(item["id"]))
                 options = dict(batch["rules"])
@@ -37,6 +43,7 @@ class ReviewExecutors:
                 report = review_media(
                     item["candidate_path"] or item["source_path"],
                     check_ocr=check_ocr,
+                    progress=report_progress,
                     **options,
                 )
                 status = "needs_review"
@@ -70,12 +77,18 @@ class ReviewExecutors:
                     ),
                 )
             results.append({"id": item["id"], "status": status})
+            report_progress("item_complete", 1.0)
         with self.service.conn() as conn:
             conn.execute(
                 "UPDATE review_batches SET status='needs_review',updated_at=? WHERE id=?",
                 (utcnow(), batch["id"]),
             )
-        return {"items": results, "human_review_required": True}
+        context.progress("review_complete", 1.0)
+        return {
+            "items": results,
+            "progress": {"completed": len(results), "total": total},
+            "human_review_required": True,
+        }
 
     def repair(self, job, context):
         item_id = job["input"]["item_id"]
@@ -119,6 +132,7 @@ class ReviewExecutors:
             str(candidate) if value == "media-review-output.mp4" else value
             for value in command
         ]
+        context.progress("safe_transcode", 0.05)
         context.run_process(command, timeout=1800, stage="safe_transcode")
         if not candidate.is_file() or candidate.stat().st_size == 0:
             raise DomainError(
@@ -128,7 +142,16 @@ class ReviewExecutors:
                 "item_id",
                 "查看转码日志后重试，旧候选不能作为新结果",
             )
-        report = review_media(candidate, ocr_python=str(ocr_python(self.root)))
+        context.progress("candidate_created", 0.55)
+
+        def candidate_progress(stage, fraction):
+            context.progress("candidate_review:" + stage, 0.55 + fraction * 0.4)
+
+        report = review_media(
+            candidate,
+            ocr_python=str(ocr_python(self.root)),
+            progress=candidate_progress,
+        )
         with self.service.conn() as conn:
             conn.execute(
                 "UPDATE review_items SET status='needs_review',candidate_path=?,report_json=?,updated_at=? WHERE id=?",
@@ -139,8 +162,10 @@ class ReviewExecutors:
                     item_id,
                 ),
             )
+        context.progress("repair_complete", 1.0)
         return {
             "candidate_path": str(candidate),
+            "progress": {"completed": 1, "total": 1},
             "source_unchanged": True,
             "human_review_required": True,
         }

@@ -1,0 +1,32 @@
+{
+  "sqlite_path_audit": {
+    "worker_heartbeat": "ExecutionContext.progress -> JobStore.heartbeat -> storage/db.py connect",
+    "hot_upsert": "TopicService.upsert_item -> storage/db.py connect + immediate(conn)",
+    "sync_start_finish": "TopicService.start_sync/finish_sync -> storage/db.py connect + immediate(conn)",
+    "checkpoint": "No explicit wal_checkpoint or checkpoint call exists in the hot executor path",
+    "raw_app_connection": "app.py connect() uses sqlite3.connect(DB_PATH) directly for legacy HTTP/init paths, but the topics.xhs_sync worker path does not call it",
+    "conclusion": "The hot worker path uses storage/db.py; there is no alternate sqlite connection in that path"
+  },
+  "safe_traceback": {
+    "implementation": "content_workbench/jobs/worker.py safe_traceback records only file, line and function name for generic WORKER_ERROR; no task input, SQL parameters, source expressions or environment values",
+    "test": "tests/test_reliability_repairs.py verifies the final function, absence of secret input and absence of source expressions"
+  },
+  "single_hot_debug": {
+    "job_id": "job_e4c00667d46d492ab239",
+    "max_attempts": 1,
+    "scope": "collect_hot + heartbeat + start/finish sync + upsert only; no favorites and no media download",
+    "status": "failed",
+    "error_code": "PROCESS_TIMEOUT",
+    "message": "执行超过 90 秒",
+    "database_traceback_obtained": false,
+    "evidence": "d-group-xhs-hot-debug-trace.json"
+  },
+  "final_status": {
+    "python_database_stack_obtained": false,
+    "exact_failing_sql_statement": "unresolved",
+    "external_filesystem_block_proven": false,
+    "additional_database_fix_applied": false,
+    "full_sync_repeated": false,
+    "tests": "48 passed across reliability, topics, XHS collection and Kimi browser collection"
+  }
+}

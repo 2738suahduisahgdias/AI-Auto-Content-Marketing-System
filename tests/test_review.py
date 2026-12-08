@@ -14,8 +14,11 @@ from content_workbench.storage.db import connect, expand_schema, file_hash
 
 
 class Context:
+    def __init__(self):
+        self.progress_calls = []
+
     def progress(self, *args):
-        pass
+        self.progress_calls.append(args)
 
     def run_process(self, arguments, timeout=600, stage=None, cwd=None):
         result = subprocess.run(
@@ -88,7 +91,13 @@ class ReviewCase(unittest.TestCase):
         item = self.service.get_batch(batch["id"])["items"][0]
         self.assertTrue(item["report"]["safe_transcode_candidate"]["eligible"])
         executor = ReviewExecutors(self.service)
-        executor.repair({"id": "repair-1", "input": {"item_id": item["id"]}}, Context())
+        repair_context = Context()
+        executor.repair(
+            {"id": "repair-1", "input": {"item_id": item["id"]}}, repair_context
+        )
+        self.assertIn(("safe_transcode", 0.05), repair_context.progress_calls)
+        self.assertIn(("candidate_created", 0.55), repair_context.progress_calls)
+        self.assertIn(("repair_complete", 1.0), repair_context.progress_calls)
         first_candidate = self.service.get_batch(batch["id"])["items"][0][
             "candidate_path"
         ]
@@ -178,6 +187,21 @@ class ReviewCase(unittest.TestCase):
             self.service.create_batch(
                 self.folder, {**self.rules, "min_duration": 10, "max_duration": 2}
             )
+
+    def test_scan_reports_real_item_progress_and_completed_count(self):
+        shutil.copy2(self.video, self.folder / "other.mp4")
+        batch = self.service.create_batch(self.folder, self.rules)
+        self.service.start(batch["id"])
+        context = mock.Mock()
+        context.run_process = Context().run_process
+        result = ReviewExecutors(self.service).scan(
+            {"input": {"batch_id": batch["id"]}}, context
+        )
+        self.assertEqual({"completed": 2, "total": 2}, result["progress"])
+        context.progress.assert_any_call("review_complete", 1.0)
+        stages = [call.args[0] for call in context.progress.call_args_list]
+        self.assertTrue(any("probe" in stage for stage in stages), stages)
+        self.assertTrue(any("save_report" in stage for stage in stages), stages)
 
 
 if __name__ == "__main__":

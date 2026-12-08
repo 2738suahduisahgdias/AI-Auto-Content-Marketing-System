@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { ExternalLink, RefreshCw } from "lucide-react";
 import { useApp } from "@/AppContext";
-import { Badge, Button, Card, Empty, ErrorBox, PageHeader, Progress } from "@/components/ui";
+import { Badge, Button, Busy, Card, Empty, ErrorBox, PageHeader } from "@/components/ui";
 import { api, errorText, formatNumber, jsonOptions } from "@/lib/api";
 import { jobStatusNames, metricLabels, platformNames } from "@/lib/names";
 import type { Job, Json } from "@/lib/types";
 import "./Accounts.css";
 
 const platforms = ["douyin", "wechat_channels", "xiaohongshu", "wechat_official_account"];
-const activeStatuses = ["queued", "leased", "running", "retry_wait"];
+const activeStatuses = ["queued", "leased", "running", "retry_wait", "cancel_requested"];
 const accountJobNames: Record<string, string> = { "accounts.sync": "同步账号快照", "accounts.recommend": "账号分析 Agent", "accounts.daily": "每日账号分析", "accounts.login": "平台登录窗口（5 分钟）" };
 const extraMetricLabels: Record<string, string> = { ...metricLabels, total_likes: "累计获赞", works_count: "作品数", content_manager_total: "内容管理总数", total_likes_and_favorites: "获赞与收藏", published_notes_count: "已发布笔记", videos_count: "视频数", original_content_count: "原创内容", total_publications: "总发表", exposures: "曝光", heart_reactions: "心形反应", thumb_reactions: "拇指反应", favorites: "收藏", net_new_followers: "净增关注", new_heart_reactions: "新增心形反应", new_comments: "新增评论", new_views: "新增观看" };
 const ignoredMetrics = new Set(["account_name", "biography", "biography_is_truncated", "period_start", "period_end", "date", "connection"]);
@@ -19,7 +19,7 @@ function AccountJobs({ jobs }: { jobs: Job[] }) {
     const partialErrors = Object.entries(job.result?.accounts || {}).filter(([key]) => key.endsWith("_error"));
     const emptyWarnings = Object.entries(job.result?.accounts || {}).filter(([key]) => key.endsWith("_warning"));
     const hasIssues = partialErrors.length + emptyWarnings.length > 0;
-    return <article className="account-job" key={job.id}><div className="account-job-head"><div><strong>{accountJobNames[job.kind] || job.kind}</strong><small>{job.stage || job.status} · {job.created_at}</small></div><Badge tone={job.status === "succeeded" && !hasIssues ? "green" : job.error || ["failed", "unknown_remote"].includes(job.status) ? "red" : "orange"}>{job.status === "succeeded" && hasIssues ? "部分异常/空结果" : jobStatusNames[job.status] || job.status}</Badge></div>{activeStatuses.includes(job.status) && <Progress value={job.progress ?? 0} />}{job.error && Object.keys(job.error).length > 0 && <p className="account-job-issue">{job.error.message || job.error.code}{job.error.action ? `\n怎么改：${job.error.action}` : ""}</p>}{partialErrors.map(([key, value]) => <p className="account-job-issue" key={key}>部分失败：{key} · {String(value)}<br />怎么改：在专用窗口登录对应平台后重试；其他平台快照仍可使用。</p>)}{emptyWarnings.map(([key, value]) => <p className="account-job-issue" key={key}>空结果：{key} · {String(value)}<br />空结果不覆盖最近有效快照，也不能作为同步成功数据。</p>)}</article>;
+    return <article className="account-job" key={job.id}><div className="account-job-head"><div><strong>{accountJobNames[job.kind] || job.kind}</strong><small>当前阶段：{job.stage || job.status} · {job.created_at}</small></div><Badge tone={job.status === "succeeded" && !hasIssues ? "green" : job.error || ["failed", "unknown_remote"].includes(job.status) ? "red" : "orange"}>{job.status === "succeeded" && hasIssues ? "部分异常/空结果" : jobStatusNames[job.status] || (job.status === "cancel_requested" ? "正在取消" : job.status)}</Badge></div>{activeStatuses.includes(job.status) && <Busy label="持久后台任务正在执行；没有可核验的工作量比例时不显示百分比。" />}{job.error && Object.keys(job.error).length > 0 && <p className="account-job-issue">{job.error.message || job.error.code}{job.error.action ? `\n怎么改：${job.error.action}` : ""}</p>}{partialErrors.map(([key, value]) => <p className="account-job-issue" key={key}>部分失败：{key} · {String(value)}<br />怎么改：在专用窗口登录对应平台后重试；其他平台快照仍可使用。</p>)}{emptyWarnings.map(([key, value]) => <p className="account-job-issue" key={key}>空结果：{key} · {String(value)}<br />空结果不覆盖最近有效快照，也不能作为同步成功数据。</p>)}</article>;
   })}</div>;
 }
 

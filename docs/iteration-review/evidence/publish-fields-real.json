@@ -1,0 +1,66 @@
+{
+  "workspace": "/Volumes/EXTERNAL_USB/kimi/storage/YingxuPublishFieldsReal20261117",
+  "agent": {
+    "id": "publish_agent",
+    "provider": "kimi_cli",
+    "model": "unpinned"
+  },
+  "source": {
+    "kind": "article",
+    "id": "item_7b3a15e2c9c248f59d0e",
+    "revision_id": "rev_69c64bc9959b4bbab270",
+    "source_hash": "d04535e815c072db4933bc4a8a3d1e23cf86f3df8f3b415ec4d16a01b2960916",
+    "title": "D组真实文章验收-20261117-155903"
+  },
+  "job": {
+    "id": "job_0a961dedc0a4471181e2",
+    "kind": "publish.fields",
+    "status": "succeeded",
+    "stage": "succeeded",
+    "progress": 1.0,
+    "attempt_count": 1,
+    "max_attempts": 2
+  },
+  "progress_events": [
+    {
+      "stage": "running",
+      "progress": 0.05
+    },
+    {
+      "stage": "model_generate",
+      "progress": 0.15
+    },
+    {
+      "stage": "kimi_cli",
+      "progress": null
+    },
+    {
+      "stage": "model_validate",
+      "progress": 0.85
+    },
+    {
+      "stage": "fields_validated",
+      "progress": 0.95
+    }
+  ],
+  "generated": {
+    "title": "本地AI写作流程验收清单",
+    "body": "本地 AI 写作流程验收：从需求到交付\n\n文章读起来顺，不代表流程可以交付。对企业编辑来说，本次验收只涉及本地文章的大纲、正文、版本、审批和交付文件，不评价业务效果，也不使用无法核验的数据。\n\n核心看三点：\n1. 产物是否齐全；\n2. 修改是否可追溯；\n3. 交付稿是否与审批稿一致。\n\n按写作顺序，逐项核对五个环节：\n\n一、核对大纲\n确认读者、核心问题、结构和事实边界，再进入正文写作。\n\n二、核对正文\n检查内容是否回应大纲，并分清已有事实、操作建议与待核实信息。缺少来源的内容应补证，不能直接写成结论。\n\n三、核对版本\n保留修改稿，标注版本和修改点，避免覆盖后无法比较。\n\n四、核对审批\n记录审批结论和待改项；未通过则退回修改，不进入交付。\n\n五、核对交付\n检查最终正文及所需文件，确认其与审批通过的版本一致。\n\n这套验收能确认文件是否齐全、流程是否完成、版本是否对应、待核实项是否标明，但不能据此认定业务效果、发布表现或全部事实已经核实。\n\n最后，用同一份清单复查五个环节。发现缺项，就退回对应环节处理，再重新核对交付稿。",
+    "description": "面向企业编辑的本地 AI 写作流程验收清单：围绕大纲、正文、版本、审批和交付文件，检查产物是否齐全、修改是否可追溯、交付稿是否与审批稿一致，并明确验收边界。",
+    "tags": "#AI写作 #企业编辑 #写作流程 #内容验收 #版本管理"
+  },
+  "batch": {
+    "id": "pubbatch_31165079c95f4b15b069",
+    "source_id": "item_7b3a15e2c9c248f59d0e",
+    "source_hash": "d04535e815c072db4933bc4a8a3d1e23cf86f3df8f3b415ec4d16a01b2960916",
+    "status": "draft",
+    "target_id": "pubtarget_d7cd3e71b13c4cca8ad4",
+    "target_status": "draft",
+    "target_platform": "xiaohongshu",
+    "payload_hash": "829690bb0457154a8a0660e734dc16d0a1a908ad79c596cabd9c07b515a3b932"
+  },
+  "external_platform_jobs": [],
+  "database_integrity": "ok",
+  "auto_saved": false,
+  "auto_published": false
+}

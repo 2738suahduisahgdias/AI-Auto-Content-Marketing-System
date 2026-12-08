@@ -40,6 +40,23 @@ describe("AppShell topic navigation", () => {
   });
 });
 
+describe("AppShell material library navigation", () => {
+  it("places the material library after topics with six category links", () => {
+    renderShell();
+    const nav = screen.getByRole("navigation", { name: "主导航" });
+    const groups = nav.querySelectorAll(".nav-group");
+    expect(groups[1]).toHaveTextContent("选题");
+    expect(groups[2]).toHaveTextContent("素材库");
+    expect(groups[3]).toHaveTextContent("生产");
+    expect(screen.getByRole("link", { name: "导演" })).toHaveAttribute("href", "/library/director");
+    expect(screen.getByRole("link", { name: "视觉风格" })).toHaveAttribute("href", "/library/styles");
+    expect(screen.getByRole("link", { name: "动效白模" })).toHaveAttribute("href", "/library/motion");
+    expect(screen.getByRole("link", { name: "运镜光影" })).toHaveAttribute("href", "/library/camera-light");
+    expect(screen.getByRole("link", { name: "个人指纹" })).toHaveAttribute("href", "/library/identity");
+    expect(screen.getByRole("link", { name: "工程模板" })).toHaveAttribute("href", "/library/engineering");
+  });
+});
+
 describe("AppShell retired analytics navigation", () => {
  it("removes analytics while retaining topic and publishing access", () => {
   renderShell("/accounts/douyin");

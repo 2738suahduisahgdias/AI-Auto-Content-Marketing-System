@@ -20,3 +20,13 @@ it("loads exact linked batch and saves chosen rules to original preflight",async
  fireEvent.click(screen.getByRole("button",{name:"开始机器预审"}));
  await waitFor(()=>expect(api).toHaveBeenCalledWith("/api/review/batches/review_linked/start",expect.objectContaining({body:JSON.stringify({rules:{...rules,max_duration:120}})})));
 });
+
+it("shows real machine progress and explicit OCR timeline coverage",async()=>{
+ const batch={id:"review_progress",status:"reviewing",rules,counts:{total:1,reviewing:1},items:[{id:"reviewitem_progress",source_path:"/local/long.mp4",report:{status:"needs_review",issues:[],ocr_coverage:{coverage_status:"partial_sampling",sampled_frames:60,duration_seconds:240,covered_through_seconds:240,time_coverage_ratio:1,effective_interval_seconds:4,resource_limited:true}},ai_risk:{},error:{},status:"reviewing",decision:"pending"}]};
+ vi.mocked(api).mockResolvedValue({batch,default_rules:rules,jobs:[{id:"job-scan",kind:"review.scan",aggregate_id:"review_progress",status:"running",stage:"media_review:reviewitem_progress:ocr_recognize",progress:.5,result:null}]});
+ render(<MemoryRouter initialEntries={["/review?batch_id=review_progress"]}><Review/></MemoryRouter>);
+ expect(await screen.findByText("机器预审完成 0/1")).toBeInTheDocument();
+ expect(screen.getByText(/OCR 时间轴覆盖 100\.0% · 60 帧 · 部分抽样/)).toBeInTheDocument();
+ expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow","50");
+ expect(screen.getAllByText(/OCR 识别/)).not.toHaveLength(0);
+});

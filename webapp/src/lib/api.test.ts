@@ -51,7 +51,49 @@ describe("session recovery", () => {
   });
 });
 
- it("recovers legacy GET session failures with a flat code", async () => {
- const fetcher=vi.fn().mockResolvedValueOnce(new Response(JSON.stringify({error:"本地会话已失效",code:"SESSION_REQUIRED"}),{status:401})).mockResolvedValueOnce(new Response("ok")).mockResolvedValueOnce(new Response(JSON.stringify({csrf_token:"new"}))).mockResolvedValueOnce(new Response(JSON.stringify({ready:true})));
- vi.stubGlobal("fetch",fetcher);await expect(api("/api/bootstrap")).resolves.toMatchObject({ready:true});expect(fetcher).toHaveBeenCalledTimes(4);
- });
+it("recovers legacy GET session failures with a flat code", async () => {
+  const fetcher = vi.fn()
+    .mockResolvedValueOnce(new Response(JSON.stringify({ error: "本地会话已失效", code: "SESSION_REQUIRED" }), { status: 401 }))
+    .mockResolvedValueOnce(new Response("ok"))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ csrf_token: "new" })))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ ready: true })));
+  vi.stubGlobal("fetch", fetcher);
+  await expect(api("/api/bootstrap")).resolves.toMatchObject({ ready: true });
+  expect(fetcher).toHaveBeenCalledTimes(4);
+});
+
+it("retries a safe read while the local service is restarting", async () => {
+  vi.useFakeTimers();
+  const fetcher = vi.fn()
+    .mockRejectedValueOnce(new TypeError("connection refused"))
+    .mockRejectedValueOnce(new TypeError("connection refused"))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ ready: true })));
+  vi.stubGlobal("fetch", fetcher);
+  try {
+    const request = api("/api/bootstrap");
+    await vi.runAllTimersAsync();
+    await expect(request).resolves.toMatchObject({ ready: true });
+    expect(fetcher).toHaveBeenCalledTimes(3);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("retries session bootstrap when the restart interrupts recovery", async () => {
+  vi.useFakeTimers();
+  const fetcher = vi.fn()
+    .mockResolvedValueOnce(new Response(JSON.stringify({ error: { code: "SESSION_REQUIRED" } }), { status: 401 }))
+    .mockRejectedValueOnce(new TypeError("connection refused"))
+    .mockResolvedValueOnce(new Response("<html></html>"))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ csrf_token: "renewed" })))
+    .mockResolvedValueOnce(new Response(JSON.stringify({ ready: true })));
+  vi.stubGlobal("fetch", fetcher);
+  try {
+    const request = api("/api/bootstrap");
+    await vi.runAllTimersAsync();
+    await expect(request).resolves.toMatchObject({ ready: true });
+    expect(fetcher).toHaveBeenCalledTimes(5);
+  } finally {
+    vi.useRealTimers();
+  }
+});

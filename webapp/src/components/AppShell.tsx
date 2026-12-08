@@ -3,7 +3,7 @@ import { useEffect, useId, useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Bot, ChevronDown, FileText, Home, Library, Menu, PenTool, Settings, Share2, ShieldCheck, TrendingUp, Video, X } from "lucide-react";
+import { Bot, Boxes, Camera, ChevronDown, Clapperboard, FileText, Fingerprint, GalleryVerticalEnd, Home, Library, Menu, PenTool, Play, Settings, Share2, ShieldCheck, TrendingUp, Video, X } from "lucide-react";
 import { useApp } from "@/AppContext";
 
 import { Busy, ErrorBox } from "@/components/ui";
@@ -14,6 +14,14 @@ const groups: { label: string; items: { to: string; label: string; icon: LucideI
   { label: "工作", items: [{ to: "/", label: "今天", icon: Home, end: true }] },
   { label: "选题", items: [
     { to: "/topics/douyin", label: "选题中心", icon: TrendingUp },
+  ] },
+  { label: "素材库", items: [
+    { to: "/library/director", label: "导演", icon: Clapperboard },
+    { to: "/library/styles", label: "视觉风格", icon: GalleryVerticalEnd },
+    { to: "/library/motion", label: "动效白模", icon: Play },
+    { to: "/library/camera-light", label: "运镜光影", icon: Camera },
+    { to: "/library/identity", label: "个人指纹", icon: Fingerprint },
+    { to: "/library/engineering", label: "工程模板", icon: Boxes },
   ] },
   { label: "生产", items: [
     { to: "/articles", label: "文章任务", icon: FileText },
@@ -28,7 +36,7 @@ const groups: { label: string; items: { to: string; label: string; icon: LucideI
     { to: "/settings", label: "设置", icon: Settings },
   ] },
 ];
-const titles: Record<string, string> = { "/": "今天", "/topics/industry": "行业热点", "/topics/douyin": "抖音选题", "/topics/wechat": "微信选题", "/topics/xiaohongshu": "小红书选题", "/accounts": "日报总览", "/accounts/douyin": "抖音日报", "/accounts/wechat_channels": "视频号日报", "/accounts/xiaohongshu": "小红书日报", "/accounts/wechat_official_account": "公众号日报", "/competitors": "竞对分析", "/social": "社媒能力", "/retrospective": "内容复盘", "/articles": "文章任务", "/tasks": "视频项目", "/projects": "视频项目", "/review": "短视频审核", "/publish": "发布中心", "/knowledge": "增长记忆大脑", "/knowledge/collection": "采集知识库", "/knowledge/publishing": "发布知识库", "/setup": "接入向导", "/settings": "设置" };
+const titles: Record<string, string> = { "/": "今天", "/topics/industry": "行业热点", "/topics/douyin": "抖音选题", "/topics/wechat": "微信选题", "/topics/xiaohongshu": "小红书选题", "/library/director": "导演", "/library/styles": "视觉风格", "/library/motion": "动效白模", "/library/camera-light": "运镜光影", "/library/identity": "个人指纹", "/library/engineering": "工程模板", "/accounts": "日报总览", "/accounts/douyin": "抖音日报", "/accounts/wechat_channels": "视频号日报", "/accounts/xiaohongshu": "小红书日报", "/accounts/wechat_official_account": "公众号日报", "/competitors": "竞对分析", "/social": "社媒能力", "/retrospective": "内容复盘", "/articles": "文章任务", "/tasks": "视频项目", "/projects": "视频项目", "/review": "短视频审核", "/publish": "发布中心", "/knowledge": "增长记忆大脑", "/knowledge/collection": "采集知识库", "/knowledge/publishing": "发布知识库", "/setup": "接入向导", "/settings": "设置" };
 
 const topicSources = [
   { to: "/topics/industry", label: "行业热点" },

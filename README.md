@@ -62,7 +62,9 @@ powershell -ExecutionPolicy Bypass -File scripts/start.ps1
 powershell -ExecutionPolicy Bypass -File scripts/setup.ps1 -Check
 ```
 
-安装脚本会创建 `.venv-topics` 隔离采集环境、安装 `requirements-topics.txt`、执行两个前端项目的 `npm ci`、构建工作台并初始化脱敏 seed。启动脚本会打开接入向导。
+安装脚本会创建 `.venv-topics` 隔离采集环境、安装 `requirements-topics.txt`、执行两个前端项目的 `npm ci`、构建工作台并初始化脱敏 seed。启动脚本会打开接入向导。`--check` / `-Check` 会在该隔离 Python 中真实导入 Playwright，空环境不会显示为已安装。
+
+OpenVoice 保持可选，不会随核心安装静默下载。需要本人授权音色时，macOS 执行 `bash scripts/setup.sh --with-openvoice`，Windows 执行 `scripts/setup.ps1 -WithOpenVoice`。脚本将官方 OpenVoice、MeloTTS、Torch 和模型安装到本机 `tools/`，固定源码与依赖版本，最后使用官方示例参考音频真实生成并用 FFprobe 校验 WAV；下载或生成失败会返回非零状态，不会把文件存在当作连接成功。`tools/` 不纳入 Git。
 
 ## 浏览器桥接服务（平台采集与微信发布必装）
 

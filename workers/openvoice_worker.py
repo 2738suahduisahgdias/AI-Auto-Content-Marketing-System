@@ -1,11 +1,27 @@
 #!/usr/bin/env python3
 import argparse
 import json
-import sys
+import os
 from pathlib import Path
 
 
-def main():
+def configure_model_cache(root: Path) -> None:
+    root = Path(root).resolve()
+    if root.parent.name != "tools":
+        return
+    workspace = root.parent.parent
+    os.environ.setdefault("HF_HOME", str(workspace / "cache/huggingface"))
+    os.environ.setdefault("TRANSFORMERS_CACHE", str(workspace / "cache/huggingface"))
+    os.environ.setdefault("TORCH_HOME", str(workspace / "cache/torch"))
+    os.environ.setdefault("NLTK_DATA", str(workspace / "cache/nltk"))
+    os.environ["HOME"] = str(workspace / "cache/home")
+    torch_link = workspace / "cache/home/.cache/torch"
+    if not torch_link.exists() and not torch_link.is_symlink():
+        torch_link.parent.mkdir(parents=True, exist_ok=True)
+        torch_link.symlink_to(Path("../../torch"), target_is_directory=True)
+
+
+def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--openvoice-root", required=True)
     parser.add_argument("--ref", required=True)
@@ -16,6 +32,7 @@ def main():
     args = parser.parse_args()
 
     root = Path(args.openvoice_root).resolve()
+    configure_model_cache(root)
     checkpoints = root / "checkpoints_v2"
     converter_config = checkpoints / "converter" / "config.json"
     converter_checkpoint = checkpoints / "converter" / "checkpoint.pth"
@@ -29,7 +46,6 @@ def main():
         raise ValueError("text must not be empty")
     work_dir.mkdir(parents=True, exist_ok=True)
     output.parent.mkdir(parents=True, exist_ok=True)
-    sys.path.insert(0, str(root))
 
     import torch
     from melo.api import TTS
@@ -61,11 +77,16 @@ def main():
 
     base_audio = work_dir / "base.wav"
     model.tts_to_file(args.text.strip(), speaker_ids[speaker_key], str(base_audio), speed=1.0)
-    converter.convert(audio_src_path=str(base_audio), src_se=source_se, tgt_se=target_se,
-                      output_path=str(output), message="@MyShell")
+    converter.convert(
+        audio_src_path=str(base_audio), src_se=source_se, tgt_se=target_se, output_path=str(output), message="@MyShell"
+    )
     if not output.is_file() or output.stat().st_size == 0:
         raise RuntimeError("OpenVoice 未生成有效 WAV")
-    print(json.dumps({"output": str(output), "speaker": normalized, "language": "ZH", "device": device}, ensure_ascii=False))
+    print(
+        json.dumps(
+            {"output": str(output), "speaker": normalized, "language": "ZH", "device": device}, ensure_ascii=False
+        )
+    )
 
 
 if __name__ == "__main__":

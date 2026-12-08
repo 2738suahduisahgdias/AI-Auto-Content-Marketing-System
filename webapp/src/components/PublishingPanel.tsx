@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ExternalLink, LoaderCircle, LogIn, RotateCcw, Save, Send, ShieldAlert, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useApp } from "@/AppContext";
-import { Badge, Button, Card, Empty, ErrorBox, Field, Modal, Textarea } from "@/components/ui";
+import { Badge, Button, Card, Empty, ErrorBox, Field, Modal, Progress, Textarea } from "@/components/ui";
 import { api, jsonOptions, uploadOptions } from "@/lib/api";
 import { platformNames, publishStatusNames } from "@/lib/names";
 import { PlatformField } from "@/components/PlatformField";
@@ -32,6 +32,18 @@ const groupNames: Record<string, string> = { basic: "基础信息", media: "媒�
 const activeStatuses = new Set(["preparing", "publishing"]);
 const generationStatuses = new Set(["queued", "retry_wait", "leased", "running", "cancel_requested"]);
 const lockedStatuses = new Set(["published", "unknown_remote", "preparing", "publishing"]);
+type PublishingJob = Job & { input?: { platforms?: string[] } };
+const publishingStage = (stage?: string) => {
+  if (!stage) return "等待任务状态";
+  if (stage === "model_generate") return "模型生成字段";
+  if (stage === "model_validate") return "校验模型结果";
+  if (stage === "fields_validated") return "字段校验完成";
+  if (stage === "preview_verified") return "平台字段读回一致";
+  if (stage.startsWith("prepare:") || stage.startsWith("browser_prepare:")) return "浏览器后台预填";
+  if (stage.startsWith("preview_response:")) return "读取平台预填结果";
+  if (stage.startsWith("execute:") || stage.startsWith("browser_execute:")) return "执行公开发布";
+  return ({ queued: "等待执行", leased: "已领取任务", running: "执行中", succeeded: "已完成", failed: "执行失败" } as Record<string, string>)[stage] || stage;
+};
 
 function targetDefaults(source: PublishingSource, platform: string, definitions: Json[], target?: PublishTarget): TargetForm {
   const payload = target?.payload || {};
@@ -74,6 +86,7 @@ function PublishingPanelEditor({ kind, source }: { kind: ContentKind; source: Pu
   const fieldsFor = useCallback((platform: string): Json[] => contracts[`${platform}:${kind}`]?.fields || [], [contracts, kind]);
   const [batch, setBatch] = useState<PublishBatch | null>(null);
   const [fieldJobs, setFieldJobs] = useState<Job[]>([]);
+  const [targetJobs, setTargetJobs] = useState<Record<string, Job>>({});
   const [generationPrompt, setGenerationPrompt,promptSaveError] = useContentDraft(`publishing:${kind}:${source?.id}:${source?.fileId||0}:prompt`, "");
   const [forms, setForms,formsSaveError] = useContentDraft<Record<string, TargetForm>>(`publishing:${kind}:${source?.id}:${source?.fileId||0}:forms`, source ? Object.fromEntries(platforms.map(platform => [platform, targetDefaults(source, platform, fieldsFor(platform))])) : {});
   const [loading, setLoading] = useState(false);
@@ -94,10 +107,11 @@ function PublishingPanelEditor({ kind, source }: { kind: ContentKind; source: Pu
     if (!sourceId) return;
     if (!silent) setLoading(true);
     try {
-      const data = await api<{ batch: PublishBatch | null; field_jobs: Job[]; execution_enabled?: boolean }>(`/api/publishing/bootstrap?kind=${kind}&source_id=${encodeURIComponent(sourceId)}${sourceFileId ? `&source_file_id=${sourceFileId}` : ""}`);
+      const data = await api<{ batch: PublishBatch | null; field_jobs: Job[]; target_jobs?: Record<string, Job>; execution_enabled?: boolean }>(`/api/publishing/bootstrap?kind=${kind}&source_id=${encodeURIComponent(sourceId)}${sourceFileId ? `&source_file_id=${sourceFileId}` : ""}`);
       setBatch(data.batch);
       setExecutionEnabled(data.execution_enabled !== false);
       setFieldJobs(data.field_jobs || []);
+      setTargetJobs(data.target_jobs || {});
       const currentSource = { id: sourceId, title: sourceTitle, body: sourceBody };
       setForms(current => Object.fromEntries(platforms.map(platform => {
         const target = data.batch?.targets.find(item => item.platform === platform);
@@ -120,6 +134,12 @@ function PublishingPanelEditor({ kind, source }: { kind: ContentKind; source: Pu
   const active = Boolean(batch?.targets.some(target => activeStatuses.has(target.status)));
   const generationJob = fieldJobs[0];
   const generationActive = Boolean(generationJob && generationStatuses.has(generationJob.status));
+  const generatedPlatforms = generationJob?.result?.platforms || {};
+  const generationTotal = (generationJob as PublishingJob | undefined)?.input?.platforms?.length || Object.keys(generatedPlatforms).length || platforms.length;
+  const generationCompleted = generationJob?.status === "succeeded" ? Object.keys(generatedPlatforms).length : 0;
+  const generationProgress = generationJob?.progress ?? (generationTotal ? generationCompleted / generationTotal : 0);
+  const prefillTargets = batch?.targets.filter(target => !["wechat_channels", "wechat_official_account"].includes(target.platform)) || [];
+  const prefillCompleted = prefillTargets.filter(target => ["ready", "published"].includes(target.status)).length;
   useEffect(() => {
     if (!active && !generationActive) return;
     const timer = window.setInterval(() => void loadBatch(true), 3000);
@@ -247,9 +267,11 @@ function PublishingPanelEditor({ kind, source }: { kind: ContentKind; source: Pu
       <div className="publishing-generator-head"><div><h3><Sparkles size={17} />发布 Agent 字段生成</h3><p>根据已审核内容，生成各平台的标题、正文和话题。</p></div><Badge tone={dirtyPlatforms.size ? "orange" : "neutral"}>{dirtyPlatforms.size ? `${dirtyPlatforms.size} 个平台未保存` : "字段可编辑"}</Badge></div>
       <details className="publishing-secondary"><summary>补充生成要求（选填）</summary><Field label="补充要求（选填，最多 2000 字）"><Textarea value={generationPrompt} disabled={Boolean(busy) || generationActive} maxLength={2000} placeholder="例如：标题面向企业主，少用术语；保留原文事实，不增加案例和数字。" onChange={event => setGenerationPrompt(event.target.value)} /></Field></details>
       <div className="publishing-generator-actions"><p>只回填文本；{kind === "article" ? "封面、原创和评论选项" : "封面与视频"}由你处理。生成后请检查，再一键同步到后台。</p><Button variant="primary" disabled={Boolean(busy) || generationActive || !generatablePlatforms.length} title={!generatablePlatforms.length ? "先勾选至少一个可编辑平台" : "生成后会覆盖选中平台的当前文本字段，请检查后保存"} onClick={() => void generateFields()}><Sparkles size={15} />{busy === "generate-fields" ? "正在提交…" : generationActive ? "发布 Agent 生成中…" : "发布 Agent 生成选中平台字段"}</Button></div>
+      {generationJob && <div className="publishing-task-progress"><strong>字段生成 {generationCompleted}/{generationTotal} 个平台</strong><span>{publishingStage(generationJob.stage)} · {Math.round(generationProgress * 100)}%</span><Progress value={generationProgress} /></div>}
       {generationActive && <p className="publishing-loading"><LoaderCircle className="spin" size={15} />正在生成 {generatablePlatforms.map(platform => platformNames[platform]).join("、")} 的字段，页面可保留打开。</p>}
       {generationJob?.status === "failed" && <ErrorBox><strong>字段生成失败：{String(generationJob.error?.code || "MODEL_GENERATION_FAILED")}</strong><br />{String(generationJob.error?.message || "模型没有完成字段生成")}{generationJob.error?.action && <><br />怎么改：{String(generationJob.error.action)}</>}</ErrorBox>}
     </Card>
+    {batch && <p className="publishing-prefill-count">预填完成 {prefillCompleted}/{prefillTargets.length}</p>}
     <div className="publishing-target-grid">
       {platforms.map(platform => {
         const target = batch?.targets.find(item => item.platform === platform);
@@ -260,11 +282,14 @@ function PublishingPanelEditor({ kind, source }: { kind: ContentKind; source: Pu
         const definitions = fieldsFor(platform);
         const rawError = target?.error;
         const targetError = rawError && Object.keys(rawError).length ? ((rawError as any).error || rawError) : null;
+        const targetJob = target ? targetJobs[target.id] : undefined;
+        const targetPrefillCompleted = ["ready", "published"].includes(status) ? 1 : 0;
         return <Card className={`publishing-target${target ? " has-batch" : ""}`} key={platform}>
           <div className="publishing-target-head">
             <label className="publishing-check"><input type="checkbox" checked={form.enabled} disabled={locked || Boolean(busy)} onChange={event => update(platform, { enabled: event.target.checked })} /><strong>{platformNames[platform]}{kind === "article" && platform === "xiaohongshu" ? "长文" : ""}</strong></label>
             <Badge tone={["wechat_channels","wechat_official_account"].includes(platform) && status !== "published" ? "neutral" : statusTone(status)}>{["wechat_channels","wechat_official_account"].includes(platform) && status !== "published" ? "需手动发布" : publishStatusNames[status] || status}</Badge>
           </div>
+          {target && !["wechat_channels", "wechat_official_account"].includes(platform) && <div className="publishing-task-progress"><span>预填 {targetPrefillCompleted}/1 · {targetJob ? `${publishingStage(targetJob.stage)} · ${Math.round((targetJob.progress ?? targetPrefillCompleted) * 100)}%` : "尚未提交"}</span>{targetJob && <Progress value={targetJob.progress ?? targetPrefillCompleted} />}</div>}
           {["wechat_channels", "wechat_official_account"].includes(platform) && <p>此平台请手动发布：复制文案、下载素材后，在平台后台完成审核与上传。</p>}<Button size="small" variant="ghost" disabled={Boolean(busy)} onClick={() => void execute(`login:${platform}`, () => api(`/api/publishing/connections/${platform}/login`, jsonOptions("POST")), "映序专用浏览器已提交，请在固定窗口完成本人扫码")}><LogIn size={14} />打开专用浏览器登录</Button>
           <div className="button-row"><Button size="small" onClick={async()=>{const text=[form.values.title,form.values.short_title,form.values.body || form.values.description,form.values.summary,form.values.tags].filter(Boolean).join("\n\n");try{await navigator.clipboard.writeText(text);notify("已复制当前内容，请到平台后台粘贴并审核");}catch{notify("复制权限不可用，请展开手动复制并选择文本",true);}}}>复制发布内容</Button><a className="button button-small" href={({douyin:"https://creator.douyin.com/",xiaohongshu:"https://creator.xiaohongshu.com/",wechat_channels:"https://channels.weixin.qq.com/",wechat_official_account:"https://mp.weixin.qq.com/"} as Record<string,string>)[platform]} target="_blank" rel="noreferrer">手动打开后台</a>{source.previewUrl && <a className="button button-small" href={source.previewUrl} download>下载视频</a>}{kind === "article" && <Link className="button button-small" to={`/articles/${source.id}`}>下载文章配图／长图</Link>}</div>
           <details><summary>手动复制内容（剪贴板不可用时）</summary><Textarea readOnly value={[form.values.title,form.values.body || form.values.description,form.values.summary,form.values.tags].filter(Boolean).join("\n\n")} /></details>

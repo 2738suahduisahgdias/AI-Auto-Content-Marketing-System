@@ -31,17 +31,22 @@ class SlimDependenciesTest(unittest.TestCase):
     def test_existing_browser_is_not_downloaded_again(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            marker = (
-                root / "tools/playwright-browsers/chromium-1140/INSTALLATION_COMPLETE"
-            )
+            marker = root / "tools/playwright-browsers/chromium-1140/INSTALLATION_COMPLETE"
             marker.parent.mkdir(parents=True)
             marker.write_text("ok")
             self.assertTrue(slim._ready(root, "browser_media"))
             result = slim.status(root)
-            browser = next(
-                item for item in result["items"] if item["id"] == "browser_media"
-            )
+            browser = next(item for item in result["items"] if item["id"] == "browser_media")
             self.assertEqual(browser["status"], "succeeded")
+
+    def test_text_models_require_every_language_configuration(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            snapshot = root / ("cache/huggingface/models--bert-base-multilingual-uncased/snapshots/revision")
+            snapshot.mkdir(parents=True)
+            (snapshot / "config.json").write_text("{}")
+            (snapshot / "pytorch_model.bin").write_bytes(b"model")
+            self.assertFalse(slim._ready(root, "text_models"))
 
     def test_failure_is_saved_with_log_and_stops_remaining_items(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

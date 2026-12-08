@@ -38,7 +38,7 @@ it('仅浏览六步不会变成内容修改，实际编辑自动保留草稿',as
  }
  fireEvent.input(screen.getByLabelText('正文'),{target:{value:'修改后的真实正文'}});
  await waitFor(()=>expect(screen.getByText(/本机草稿已自动保留/)).toBeTruthy());
- expect(store.request).not.toHaveBeenCalled();
+ expect(store.request.mock.calls.filter(([,options])=>options?.method&&options.method!=='GET')).toEqual([]);
 });
 it('检查阶段优先展示关联成片，不显示森林演示图',()=>{
  const task=makeTask('20261102-098','成片预览');

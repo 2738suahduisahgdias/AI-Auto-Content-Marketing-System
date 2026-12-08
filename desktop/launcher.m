@@ -16,7 +16,7 @@
 
 @implementation YingxuLauncher
 - (void)showWorkbenchAtPort:(NSInteger)port {
-    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"http://127.0.0.1:%ld/demo/", (long)port]];
+    NSURL *url = [NSURL URLWithString:[NSString stringWithFormat:@"http://127.0.0.1:%ld/", (long)port]];
     NSURLSessionDataTask *check = [[NSURLSession sharedSession] dataTaskWithURL:url completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{
             NSHTTPURLResponse *http = (NSHTTPURLResponse *)response;

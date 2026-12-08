@@ -3,6 +3,7 @@ import { FileText, Film, Info, Send } from "lucide-react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useApp } from "@/AppContext";
 import { PublishingPanel, type PublishingSource } from "@/components/PublishingPanel";
+import { ScheduleSettings } from "@/components/ScheduleSettings";
 
 import { api, errorText, jsonOptions } from "@/lib/api";
 import { Badge, Button, Card, ErrorBox, Field, PageHeader } from "@/components/ui";
@@ -97,6 +98,7 @@ export default function Publish() {
     </section>}
     {kind === "article" && <Card className="publish-source-card"><div><h2>选择已批准的文章正文</h2><p>公众号与小红书长文只读取当前文章的已审批正文。</p></div><Field label="文章来源"><select value={selectedId} disabled={!sources.length} onChange={event => setSearchParams({ kind, id: event.target.value })}>{!sources.length && <option value="">没有符合发布条件的来源</option>}{sources.map(item => <option value={sourceKey(item)} key={sourceKey(item)}>{(item as any).campaign?.title || item.title} · {item.id}</option>)}</select></Field></Card>}
     {kind === "article" && <PublishingPanel kind={kind} source={source} />}
+    <ScheduleSettings kind={kind} source={source} />
     <div className="publish-boundary"><Info size={16} /><p>本地预览与实际同步使用同一参数。预览就绪、同步中和公开发布是不同状态；只有平台真实链接才能标记已发布。</p></div>
 
     <div className="publish-related"><h2>发布记录</h2><p>文章的其他真实链接可在<Link to={selectedId && kind === "article" ? `/articles/${selected?.id}` : "/articles"}>文章任务</Link>补录；视频的手动发布记录与数据在<Link to={kind === "video" && selected ? `/tasks/${selected.delivery?.content_id || selected.id}` : "/tasks"}>视频任务</Link>继续处理。</p></div>

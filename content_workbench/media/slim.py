@@ -28,10 +28,7 @@ _WORKER = None
 
 
 def is_slim() -> bool:
-    return (
-        os.environ.get("CONTENT_AGENT_SLIM") == "1"
-        or (PROJECT_ROOT / "slim-build.json").is_file()
-    )
+    return os.environ.get("CONTENT_AGENT_SLIM") == "1" or (PROJECT_ROOT / "slim-build.json").is_file()
 
 
 def _has(root: Path, pattern: str) -> bool:
@@ -62,20 +59,14 @@ def _ready(root: Path, item_id: str) -> bool:
             )
         )
     if item_id == "remotion":
-        return (
-            root / "runtime/remotion-0.1.1/node_modules/remotion/package.json"
-        ).is_file()
+        return (root / "runtime/remotion-0.1.1/node_modules/remotion/package.json").is_file()
     if item_id == "browser_main":
-        return _has(
-            root, "tools/playwright-browsers/chromium-*/INSTALLATION_COMPLETE"
-        ) and _has(
+        return _has(root, "tools/playwright-browsers/chromium-*/INSTALLATION_COMPLETE") and _has(
             root,
             "tools/playwright-browsers/chromium_headless_shell-*/INSTALLATION_COMPLETE",
         )
     if item_id == "browser_media":
-        return (
-            root / "tools/playwright-browsers/chromium-1140/INSTALLATION_COMPLETE"
-        ).is_file()
+        return (root / "tools/playwright-browsers/chromium-1140/INSTALLATION_COMPLETE").is_file()
     if item_id == "whisper":
         return all(
             _has(
@@ -95,21 +86,27 @@ def _ready(root: Path, item_id: str) -> bool:
                     root,
                     "cache/huggingface/hub/models--M4869--WavMark/snapshots/*/*.model.pkl",
                 ),
-                (
-                    root / "tools/OpenVoice/checkpoints_v2/converter/checkpoint.pth"
-                ).is_file(),
-                (
-                    root / "tools/OpenVoice/checkpoints_v2/converter/config.json"
-                ).is_file(),
-                (
-                    root / "tools/OpenVoice/checkpoints_v2/base_speakers/ses/zh.pth"
-                ).is_file(),
+                (root / "tools/OpenVoice/checkpoints_v2/converter/checkpoint.pth").is_file(),
+                (root / "tools/OpenVoice/checkpoints_v2/converter/config.json").is_file(),
+                (root / "tools/OpenVoice/checkpoints_v2/base_speakers/ses/zh.pth").is_file(),
             )
         )
     if item_id == "text_models":
-        return _has(
-            root,
-            "cache/huggingface/models--bert-base-multilingual-uncased/snapshots/*/pytorch_model.bin",
+        repositories = (
+            "bert-base-multilingual-uncased",
+            "bert-base-uncased",
+            "dbmdz/bert-base-french-europeana-cased",
+            "dccuchile/bert-base-spanish-wwm-uncased",
+            "kykim/bert-kor-base",
+            "tohoku-nlp/bert-base-japanese-v3",
+        )
+        return all(
+            _has(
+                root,
+                "cache/huggingface/models--{}/snapshots/*/{}".format(repository.replace("/", "--"), filename),
+            )
+            for repository in repositories
+            for filename in ("config.json", "pytorch_model.bin")
         )
     if item_id == "audio_tools":
         return all(
@@ -138,9 +135,7 @@ def _write_state(root: Path, state: dict) -> None:
     path = _state_path(root)
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(".tmp")
-    temporary.write_text(
-        json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    temporary.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(temporary, path)
 
 
@@ -159,13 +154,9 @@ def status(root: Path) -> dict:
             if running and saved.get("active") == definition["id"]
             else item_state.get("status", "pending")
         )
-        if current == "running" and (
-            not running or saved.get("active") != definition["id"]
-        ):
+        if current == "running" and (not running or saved.get("active") != definition["id"]):
             current = "pending"
-        items.append(
-            {**definition, "status": current, "error": item_state.get("error")}
-        )
+        items.append({**definition, "status": current, "error": item_state.get("error")})
     complete = all(_ready(root, definition["id"]) for definition in _ITEMS)
     return {
         "slim": is_slim(),
@@ -279,8 +270,6 @@ def start(root: Path, resources: Path) -> dict:
         return status(root)
     with _LOCK:
         if _WORKER is None or not _WORKER.is_alive():
-            _WORKER = threading.Thread(
-                target=_run, args=(Path(root), Path(resources)), daemon=True
-            )
+            _WORKER = threading.Thread(target=_run, args=(Path(root), Path(resources)), daemon=True)
             _WORKER.start()
     return status(root)

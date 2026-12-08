@@ -1,0 +1,46 @@
+{
+  "id": "2026-11-23-library-official-content-models",
+  "date": "2026-11-23",
+  "title": "素材库官方内容模型与全量真实预览",
+  "summary": "按来源拆分官方数据与映序派生字段，补齐 Motion Prompt 和 Atlas 官方详情，生成并接入 240 张真实封面与 216 个本地动画，修复搜索、白模周期和失败回退。",
+  "changes": [
+    "Motion Prompt 保留多语言名称、meaning、summary、ask、spec、use、tags、尺寸和展示周期；来源链接改为官方 #编号，另列规格源码。",
+    "Atlas 保留 Identify、Principle、Example、Try it out、Background、Distinction、Aftermath、Gallery、Sources、字体和专业术语；版权不再进入配色，Principle 不再冒充材质。",
+    "新增受控离线渲染脚本，以官方 kit 和元素时间函数生成 WebP 与 MP4，保存目录版本和来源哈希；主应用不执行第三方代码。",
+    "240 条 Motion Prompt 全部具有真实封面，216 条非艺术风格条目具有本地完整周期动画，24 条艺术风格使用官方封面。",
+    "动态详情由整页 iframe 改为本地独立视频播放器；列表显示真实封面，桌面悬停播放，减少动态效果时禁用自动播放。",
+    "官方 use 用于内容，usageGroup 用于少量筛选 chips；动态卡片显示官方周期。",
+    "白模动作时长、延迟和幅度默认留空，不再把循环周期冒充动作时长。",
+    "搜索覆盖官方 summary、spec 和 tags；缓存升级为 v2；官方失败仅使用官方缓存或空状态，不再混入手写卡。"
+  ],
+  "verification": [
+    "渲染清单为 240 条，失败 0 条；240 张 poster.webp 与 216 个 preview.mp4 全部存在，总大小 25,563,716 字节。",
+    "216 个视频逐一通过 ffprobe：H.264、有效尺寸、12 fps，时长覆盖官方周期。",
+    "素材库与来源模型 13 项专项测试通过；全量 50 个测试文件、176 项测试通过。",
+    "生产构建和 Impeccable 扫描通过，生产目录包含 #001 封面与 #240 视频。",
+    "真实 Pop-in 页面显示官方星形／心形动画、Pop-in／ポップイン、539×208、4.7 秒、完整六条 Motion spec、使用建议和标签，不再加载 iframe。",
+    "真实 Steel Engraving 页面显示官方封面、完整章节、10 张画廊、术语、来源与版权；配色、材质、光影、构图均为暂未整理。",
+    "搜索 2.35 能找到 Pop-in；运镜光影 72 张卡片显示真实封面；390×844 移动详情无横向溢出。",
+    "既有视频项目两项测试曾在一次全量运行中等待超时，31 项单测复跑及再次全量运行均通过，未修改无关代码。"
+  ],
+  "unverified": [
+    "映序 AI 视觉字段分析、白模自动拆解、个人素材持久化和视频生成仍未接入；暂未整理不冒充官方结论。",
+    "预览由官方代码离线生成，后续官方版本变化需重新运行渲染脚本。",
+    "未覆盖安装版、未构建 DMG、未验证其他电脑。"
+  ],
+  "files": [
+    "webapp/src/pages/materialLibraryData.ts",
+    "webapp/src/pages/librarySources.ts",
+    "webapp/src/pages/librarySources.test.ts",
+    "webapp/src/pages/MaterialLibrary.tsx",
+    "webapp/src/pages/MaterialLibraryOfficial.tsx",
+    "webapp/src/pages/MaterialLibrary.css",
+    "webapp/src/pages/MaterialLibrary.test.tsx",
+    "webapp/scripts/render-motion-previews.mjs",
+    "webapp/public/library/motion-prompt/",
+    "webapp/package.json",
+    "docs/iteration-review/",
+    "PROJECT_MAP.md",
+    "CHANGELOG_AI.md"
+  ]
+}

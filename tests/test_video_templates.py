@@ -5,16 +5,33 @@ from pathlib import Path
 from unittest import mock
 
 import app
-from content_workbench.media.templates import TemplateError, load_templates, resolve_template, stable_templates, template_props
+from content_workbench.media.templates import (
+    TemplateError,
+    load_templates,
+    resolve_template,
+    stable_templates,
+    template_props,
+)
 
 
 class TemplateRegistryCase(unittest.TestCase):
     def test_stable_registry_and_props(self):
         self.assertEqual(10, len(load_templates()))
-        self.assertEqual({"founder-ip@1.0.0", "enterprise-explainer@1.0.0", "warm-story@0.1.0", "promo@1.0.0",
-                          "tech-showcase@1.0.0", "data-story@1.0.0", "audiogram@1.0.0", "map-story@1.0.0",
-                          "karaoke-caption@1.0.0", "kinetic-text@1.0.0"},
-                         {item["key"] for item in stable_templates()})
+        self.assertEqual(
+            {
+                "founder-ip@1.0.0",
+                "enterprise-explainer@1.0.0",
+                "warm-story@0.1.0",
+                "promo@1.0.0",
+                "tech-showcase@1.0.0",
+                "data-story@1.0.0",
+                "audiogram@1.0.0",
+                "map-story@1.0.0",
+                "karaoke-caption@1.0.0",
+                "kinetic-text@1.0.0",
+            },
+            {item["key"] for item in stable_templates()},
+        )
         template = resolve_template("founder-ip@1.0.0", for_render=True)
         props = template_props(template, {"appearance": {"accentColor": "#123456"}})
         self.assertEqual("#123456", props["appearance"]["accentColor"])
@@ -27,7 +44,9 @@ class TemplateRegistryCase(unittest.TestCase):
     def test_legacy_and_multiple_template_requests(self):
         legacy = app.render_template_requests({"mode": "remotion"}, "remotion")
         self.assertEqual("founder-ip@1.0.0", legacy[0][0]["key"])
-        multiple = app.render_template_requests({"template_ids": ["founder-ip@1.0.0", "enterprise-explainer@1.0.0"]}, "remotion")
+        multiple = app.render_template_requests(
+            {"template_ids": ["founder-ip@1.0.0", "enterprise-explainer@1.0.0"]}, "remotion"
+        )
         self.assertEqual(2, len(multiple))
         with self.assertRaises(app.ApiError):
             app.render_template_requests({"template_ids": ["missing@9.9.9"]}, "remotion")
@@ -36,6 +55,7 @@ class TemplateRegistryCase(unittest.TestCase):
 
     def test_template_status_lifecycle(self):
         import shutil
+
         from content_workbench.media.templates import TEMPLATE_PATH, set_template_status
 
         with tempfile.TemporaryDirectory() as temp:
@@ -54,7 +74,9 @@ class TemplateRegistryCase(unittest.TestCase):
     def test_input_hash_tracks_content_and_props(self):
         first = app.render_input_hash({"audio_file_id": 1}, {"appearance": {"accentColor": "green"}})
         self.assertEqual(first, app.render_input_hash({"audio_file_id": 1}, {"appearance": {"accentColor": "green"}}))
-        self.assertNotEqual(first, app.render_input_hash({"audio_file_id": 2}, {"appearance": {"accentColor": "green"}}))
+        self.assertNotEqual(
+            first, app.render_input_hash({"audio_file_id": 2}, {"appearance": {"accentColor": "green"}})
+        )
         self.assertNotEqual(first, app.render_input_hash({"audio_file_id": 1}, {"appearance": {"accentColor": "blue"}}))
 
 
@@ -70,9 +92,19 @@ class RenderRunCase(unittest.TestCase):
         app.init_db()
         self.content_id = "20261029-001"
         with app.connect() as conn:
-            conn.execute("""INSERT INTO tasks(content_id,title,pillar,audience,state,created_at,updated_at)
+            conn.execute(
+                """INSERT INTO tasks(content_id,title,pillar,audience,state,created_at,updated_at)
                             VALUES (?,?,?,?,?,?,?)""",
-                         (self.content_id, "模板测试", "enterprise_ai", "business_owners", "assets_approved", app.now(), app.now()))
+                (
+                    self.content_id,
+                    "模板测试",
+                    "enterprise_ai",
+                    "business_owners",
+                    "assets_approved",
+                    app.now(),
+                    app.now(),
+                ),
+            )
             audio = self.root / "voice" / self.content_id / "audio.wav"
             audio.parent.mkdir(parents=True)
             audio.write_bytes(b"test-audio")
@@ -83,10 +115,19 @@ class RenderRunCase(unittest.TestCase):
                 ("audio", audio, {"duration_seconds": 2}),
                 ("srt", subtitle, {}),
             ):
-                conn.execute("""INSERT INTO files(content_id,kind,original_name,relative_path,size,media_info_json,created_at)
+                conn.execute(
+                    """INSERT INTO files(content_id,kind,original_name,relative_path,size,media_info_json,created_at)
                                 VALUES (?,?,?,?,?,?,?)""",
-                             (self.content_id, kind, path.name, path.relative_to(self.root).as_posix(), path.stat().st_size,
-                              json.dumps(media_info), app.now()))
+                    (
+                        self.content_id,
+                        kind,
+                        path.name,
+                        path.relative_to(self.root).as_posix(),
+                        path.stat().st_size,
+                        json.dumps(media_info),
+                        app.now(),
+                    ),
+                )
         with app.connect() as conn:
             self.task = app.get_task(conn, self.content_id)
 
@@ -98,16 +139,23 @@ class RenderRunCase(unittest.TestCase):
         for key in payload["template_ids"]:
             result = app.create_visual_preview(self.task, {**payload, "template_ids": [key]})
             with app.DB_LOCK, app.connect() as conn:
-                conn.execute("UPDATE visual_previews SET status='succeeded',approved_at=? WHERE id=?",
-                             (app.now(), result["preview"]["id"]))
+                conn.execute(
+                    "UPDATE visual_previews SET status='succeeded',approved_at=? WHERE id=?",
+                    (app.now(), result["preview"]["id"]),
+                )
 
     def render(self, fake_render):
-        payload = {"mode": "remotion", "platform": "douyin",
-                   "template_ids": ["founder-ip@1.0.0", "enterprise-explainer@1.0.0"]}
+        payload = {
+            "mode": "remotion",
+            "platform": "douyin",
+            "template_ids": ["founder-ip@1.0.0", "enterprise-explainer@1.0.0"],
+        }
         self.approve_previews(payload)
-        with mock.patch.object(app, "run_remotion_render", side_effect=fake_render) as renderer, \
-                mock.patch.object(app, "validate_rendered_mp4", return_value={"duration_seconds": 2, "streams": []}), \
-                mock.patch.object(app, "record_render_result"):
+        with (
+            mock.patch.object(app, "run_remotion_render", side_effect=fake_render) as renderer,
+            mock.patch.object(app, "validate_rendered_mp4", return_value={"duration_seconds": 2, "streams": []}),
+            mock.patch.object(app, "record_render_result"),
+        ):
             result = app.render_task(self.task, payload)
         return result, renderer
 
@@ -156,8 +204,10 @@ class RenderRunCase(unittest.TestCase):
         class Context:
             def __init__(self):
                 self.events = []
-            def progress(self, stage, value):
+
+            def progress(self, stage, value=None):
                 self.events.append((stage, value))
+
             def check_cancelled(self):
                 return None
 
@@ -167,12 +217,16 @@ class RenderRunCase(unittest.TestCase):
         context = Context()
         job = {"aggregate_id": self.content_id, "input": {"mode": "remotion", "template_ids": ["founder-ip@1.0.0"]}}
         self.approve_previews(job["input"])
-        with mock.patch.object(app, "run_remotion_render", side_effect=success), \
-                mock.patch.object(app, "validate_rendered_mp4", return_value={"duration_seconds": 2, "streams": []}), \
-                mock.patch.object(app, "record_render_result"):
+        with (
+            mock.patch.object(app, "run_remotion_render", side_effect=success),
+            mock.patch.object(app, "validate_rendered_mp4", return_value={"duration_seconds": 2, "streams": []}),
+            mock.patch.object(app, "record_render_result"),
+        ):
             result = app.produce_video_task(job, context)
         self.assertEqual(self.content_id, result["content_id"])
         self.assertEqual("render", result["stage_timings"][-1]["stage"])
+        self.assertEqual(("render", None), context.events[0])
+        self.assertNotIn(0.55, [value for _, value in context.events])
         self.assertEqual(1, len(result["video_package"]["variants"]))
         self.assertEqual(3, result["video_package"]["variants"][0]["file_id"])
         brief = app.video_brief(self.task)
@@ -201,10 +255,14 @@ class RenderRunCase(unittest.TestCase):
             def progress(self, _stage, _value):
                 return None
 
-        with mock.patch.object(app, "run_remotion_render", side_effect=success), \
-                mock.patch.object(app, "validate_rendered_mp4", return_value={"duration_seconds": 2, "streams": []}), \
-                mock.patch.object(app, "probe_media", return_value={"width": 540, "height": 960}):
-            result = app.produce_visual_preview({"aggregate_id": self.content_id, "input": {"preview_id": preview_id}}, Context())
+        with (
+            mock.patch.object(app, "run_remotion_render", side_effect=success),
+            mock.patch.object(app, "validate_rendered_mp4", return_value={"duration_seconds": 2, "streams": []}),
+            mock.patch.object(app, "probe_media", return_value={"width": 540, "height": 960}),
+        ):
+            result = app.produce_visual_preview(
+                {"aggregate_id": self.content_id, "input": {"preview_id": preview_id}}, Context()
+            )
         self.assertEqual("succeeded", result["status"])
         self.assertEqual([0.5, 0.5], scales)
         with app.connect() as conn:
@@ -253,13 +311,39 @@ class RenderRunCase(unittest.TestCase):
 
         video = self.root / "renders" / self.content_id / "source.mp4"
         video.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=black:s=360x640:d=1",
-                        "-c:v", "libx264", "-pix_fmt", "yuv420p", str(video)], check=True, capture_output=True)
+        subprocess.run(
+            [
+                "ffmpeg",
+                "-v",
+                "error",
+                "-y",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=c=black:s=360x640:d=1",
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                str(video),
+            ],
+            check=True,
+            capture_output=True,
+        )
         with app.connect() as conn:
-            conn.execute("""INSERT INTO files(content_id,kind,original_name,relative_path,size,media_info_json,created_at)
+            conn.execute(
+                """INSERT INTO files(content_id,kind,original_name,relative_path,size,media_info_json,created_at)
                             VALUES (?,?,?,?,?,?,?)""",
-                         (self.content_id, "video", "source.mp4", video.relative_to(self.root).as_posix(),
-                          video.stat().st_size, json.dumps({"duration_seconds": 1}), app.now()))
+                (
+                    self.content_id,
+                    "video",
+                    "source.mp4",
+                    video.relative_to(self.root).as_posix(),
+                    video.stat().st_size,
+                    json.dumps({"duration_seconds": 1}),
+                    app.now(),
+                ),
+            )
         with app.connect() as conn:
             task = app.get_task(conn, self.content_id)
         result = app.generate_cover(task, {"source": "frame"})
@@ -269,8 +353,23 @@ class RenderRunCase(unittest.TestCase):
         self.assertTrue((self.root / cover["relative_path"]).is_file())
 
         def fake_render(_props, output, _timeout, _composition_id, **_kwargs):
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=white:s=1080x1920:d=0.1",
-                            "-frames:v", "1", str(output)], check=True, capture_output=True)
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-y",
+                    "-f",
+                    "lavfi",
+                    "-i",
+                    "color=c=white:s=1080x1920:d=0.1",
+                    "-frames:v",
+                    "1",
+                    str(output),
+                ],
+                check=True,
+                capture_output=True,
+            )
 
         with mock.patch.object(app, "run_remotion_render", side_effect=fake_render):
             result = app.generate_cover(task, {"source": "ai", "template": "founder-ip@1.0.0"})
@@ -284,8 +383,11 @@ class RenderRunCase(unittest.TestCase):
         with app.connect() as conn:
             conn.execute("UPDATE tasks SET state='script_approved' WHERE content_id=?", (self.content_id,))
         wav = self.root / "voice-in.wav"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
-                        str(wav)], check=True, capture_output=True)
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1", str(wav)],
+            check=True,
+            capture_output=True,
+        )
         with app.connect() as conn:
             task = app.get_task(conn, self.content_id)
         app.upload_file(task, "audio", "voice.wav", wav.read_bytes())
@@ -293,8 +395,12 @@ class RenderRunCase(unittest.TestCase):
         events = []
         while time.time() < deadline:
             with app.connect() as conn:
-                events = [row["event"] for row in conn.execute("SELECT event FROM events WHERE content_id=?",
-                                                               (self.content_id,)).fetchall()]
+                events = [
+                    row["event"]
+                    for row in conn.execute(
+                        "SELECT event FROM events WHERE content_id=?", (self.content_id,)
+                    ).fetchall()
+                ]
             if any(event.startswith("自动字幕") for event in events):
                 break
             time.sleep(0.2)

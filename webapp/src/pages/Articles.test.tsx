@@ -14,14 +14,15 @@ const makeItem = (index: number) => ({
 const items = Array.from({ length: 12 }, (_, index) => makeItem(index));
 items[0].revisions[2].payload = { text: "", markdown_asset_id: "markdown-1", html_asset_id: "html-1" };
 
+const articleJobs = vi.hoisted(() => ({ items: [] as any[] }));
 vi.mock("@/AppContext", () => ({
   useApp: () => ({
-    resources: { articles: { items, jobs: [] }, core: { tasks: [] } },
+    resources: { articles: { items, jobs: articleJobs.items }, core: { tasks: [] } },
     refresh: vi.fn(), run: vi.fn(), notify: vi.fn(),
   }),
 }));
 
-afterEach(()=>{cleanup();vi.restoreAllMocks()});
+afterEach(()=>{cleanup();articleJobs.items.length=0;vi.restoreAllMocks()});
 const renderArticles=(path="/articles/article-0")=>render(<MemoryRouter initialEntries={[path]}><Routes><Route path="/articles/:id?" element={<Articles/>}/></Routes></MemoryRouter>);
 describe("Articles delivery and pagination", () => {
   it("keeps real exports in delivery and paginates the task list", () => {
@@ -73,4 +74,15 @@ it("offers one formal save action instead of duplicate body save buttons",()=>{
  expect(screen.queryByRole('button',{name:'保存正文'})).not.toBeInTheDocument();
  expect(screen.queryByRole('button',{name:'保存大纲'})).not.toBeInTheDocument();
  expect(screen.getByRole('button',{name:'确认大纲，用于生成正文'})).toBeInTheDocument();
+});
+
+it("shows persisted article stages and real revision results without fixed percentages",()=>{
+ articleJobs.items.push(
+  {id:'draft-job',kind:'article.draft',aggregate_id:'article-1',status:'running',stage:'model_generate',progress:0.15,created_at:'today',result:null},
+  {id:'outline-job',kind:'article.outline',aggregate_id:'article-1',status:'succeeded',stage:'succeeded',created_at:'today',result:{revision_id:'outline-real',active:true}},
+ );
+ renderArticles('/articles/article-1');
+ expect(screen.getByText('当前阶段：文案 Agent 正在生成内容')).toBeInTheDocument();
+ expect(screen.getByText('已保存新大纲版本 outline-real')).toBeInTheDocument();
+ expect(screen.queryByRole('progressbar')).not.toBeInTheDocument();
 });

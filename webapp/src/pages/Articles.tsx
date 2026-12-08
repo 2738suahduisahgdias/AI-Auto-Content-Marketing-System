@@ -4,14 +4,15 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { Check, Download, FilePlus2, Plus, Sparkles } from "lucide-react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useApp } from "@/AppContext";
-import { Badge, Button, Card, Empty, ErrorBox, Field, Modal, PageHeader, Progress, Textarea } from "@/components/ui";
+import { Badge, Button, Busy, Card, Empty, ErrorBox, Field, Modal, PageHeader, Textarea } from "@/components/ui";
 import { api, jsonOptions } from "@/lib/api";
 import { articleStateNames, jobStatusNames } from "@/lib/names";
 import type { Article, Job, Json } from "@/lib/types";
 import "./Articles.css";
 
 const jobNames: Record<string, string> = { "article.outline": "文案 Agent 生成大纲", "article.draft": "文案 Agent 生成正文", "article.export": "导出文章" };
-const activeJobs = new Set(["queued", "leased", "running", "retry_wait"]);
+const activeJobs = new Set(["queued", "leased", "running", "retry_wait", "cancel_requested"]);
+const jobStages: Record<string, string> = { queued: "等待后台领取任务", leased: "后台已领取任务", running: "正在准备文章任务", retry_wait: "等待自动重试", cancel_requested: "正在取消任务", model_generate: "文案 Agent 正在生成内容", kimi_cli: "Kimi CLI 正在生成内容", codex_cli: "Codex 正在生成内容", model_api: "模型服务正在生成内容", article_export: "正在生成并校验文章交付文件", succeeded: "处理完成", failed: "执行失败" };
 
 function activeRevision(item: Article | undefined, kind: string): Json | undefined {
   const id = item?.active_revisions[kind];
@@ -20,9 +21,13 @@ function activeRevision(item: Article | undefined, kind: string): Json | undefin
 
 function ArticleJob({ job }: { job: Job }) {
   const error = job.error && Object.keys(job.error).length ? job.error : null;
+  const result = job.status === "succeeded" ? job.result : null;
   return <article className="article-job">
-    <div className="article-job-top"><div><strong>{jobNames[job.kind] || job.kind}</strong><small>{job.stage || job.status} · {job.created_at}</small></div><Badge tone={job.status === "succeeded" ? "green" : error ? "red" : "orange"}>{jobStatusNames[job.status] || job.status}</Badge></div>
-    {typeof job.progress === "number" && activeJobs.has(job.status) && <Progress value={job.progress} />}
+    <div className="article-job-top"><div><strong>{jobNames[job.kind] || job.kind}</strong><small>{job.created_at}</small></div><Badge tone={job.status === "succeeded" ? "green" : error ? "red" : "orange"}>{jobStatusNames[job.status] || (job.status === "cancel_requested" ? "正在取消" : job.status)}</Badge></div>
+    {activeJobs.has(job.status) && <Busy label="持久后台任务正在执行；生成和导出没有可核验的工作量比例，因此不显示百分比。" />}
+    <p><small>当前阶段：{jobStages[job.stage] || job.stage || jobStatusNames[job.status] || job.status}</small></p>
+    {result?.revision_id && job.kind !== "article.export" && <p role="status">已保存新{job.kind === "article.outline" ? "大纲" : "正文"}版本 {result.revision_id}{result.active === false ? "（未替换后续编辑版本）" : ""}</p>}
+    {result?.revision_id && job.kind === "article.export" && <p role="status">导出修订 {result.revision_id} 已完成，可在“排版交付”下载真实文件。</p>}
     {error && <p className="article-job-error">{String(error.message || error.code || "任务失败")}{error.action ? `\n怎么改：${String(error.action)}` : ""}</p>}
   </article>;
 }
@@ -55,7 +60,7 @@ export default function Articles() {
   const [newTitle, setNewTitle] = useContentDraft("article:new:title", "");
   const [newBrief, setNewBrief] = useContentDraft("article:new:brief", "");
 
-  const jobs = useMemo(() => (resources?.articles.jobs || []).filter(job => (job as Job & { aggregate_id?: string }).aggregate_id === selected?.id).slice(0, 5), [resources?.articles.jobs, selected?.id]);
+  const jobs = (resources?.articles.jobs || []).filter(job => (job as Job & { aggregate_id?: string }).aggregate_id === selected?.id).slice(0, 5);
   const hasActiveJob = jobs.some(job => activeJobs.has(job.status));
   useEffect(() => {
     if (!hasActiveJob) return;

@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-17",
+  "project_id": "20261115-002",
+  "feature_id": "P10-04-C01-F02",
+  "initial_error": "词级时间码的起止时间无效，请重新生成",
+  "word_count": 503,
+  "zero_duration_word_indexes": [1, 283],
+  "zero_duration_times_seconds": [0.42, 87.7],
+  "voice_duration_seconds": 150.784,
+  "formal_character_count": 731,
+  "transcript_character_count": 697,
+  "transcript_similarity": 0.7563,
+  "real_data_candidate_validation": {
+    "result": "passed",
+    "shot_count": 20,
+    "alignment": "estimated_transcript_mismatch",
+    "duration_seconds": 150.784,
+    "warning": "转写与正式文案存在差异，本候选按文案估算时长，请逐镜校对"
+  },
+  "automated_checks": {
+    "director_pytest": "10 passed; coverage 82%",
+    "related_backend_unittest": "47 passed",
+    "frontend_full": "45 files, 139 passed",
+    "production_build": "passed",
+    "ruff": "passed"
+  },
+  "full_backend_environment_errors": [
+    "test_social_capabilities.TextProviderCase.test_codex_missing_binary_is_unavailable: existing disk I/O error",
+    "tests/test_topics.py: datetime.UTC is unavailable in Python 3.9"
+  ],
+  "browser_model_acceptance": {
+    "result": "passed",
+    "candidate_shot_count": 15,
+    "first_shot_start_seconds": 0,
+    "last_shot_end_seconds": 150.784,
+    "transcript_similarity_display": "75.6%",
+    "estimated_warning_visible": true,
+    "candidate_adopted": false,
+    "screenshot": "docs/acceptance/director-transcript-fix.png"
+  }
+}

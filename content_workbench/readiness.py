@@ -1,9 +1,11 @@
+#!/usr/bin/env python3
 """Read-only runtime evidence, never treats historical login as a live session."""
 
-import sys
-import importlib.util
 import shutil
+import sys
 from pathlib import Path
+
+from content_workbench.accounts.setup import playwright_python
 from content_workbench.storage.db import PROJECT_ROOT, utcnow
 
 
@@ -13,29 +15,19 @@ def runtime_readiness(app):
     worker = getattr(app, "overview_worker", app.worker)
     running = bool(worker.thread and worker.thread.is_alive())
     allowed = getattr(worker, "allowed_kinds", None)
-    enabled = sorted(
-        k for k in worker.executors if running and (allowed is None or k in allowed)
-    )
-    from content_workbench.providers.text import discover_cli
+    enabled = sorted(k for k in worker.executors if running and (allowed is None or k in allowed))
     from content_workbench.agents.registry import agent_config
+    from content_workbench.providers.text import discover_cli
 
     article_engine = (
-        agent_config(app.workbench.db_path, "article_agent")["engine"]
-        if hasattr(app, "workbench")
-        else "kimi_cli"
+        agent_config(app.workbench.db_path, "article_agent")["engine"] if hasattr(app, "workbench") else "kimi_cli"
     )
     publish_engine = (
-        agent_config(app.workbench.db_path, "publish_agent")["engine"]
-        if hasattr(app, "workbench")
-        else "codex_cli"
+        agent_config(app.workbench.db_path, "publish_agent")["engine"] if hasattr(app, "workbench") else "codex_cli"
     )
     from content_workbench.providers.system import public_settings
 
-    api_config = public_settings(
-        app.workbench.db_path
-        if hasattr(app, "workbench")
-        else root / "data/content-agent.db"
-    )
+    api_config = public_settings(app.workbench.db_path if hasattr(app, "workbench") else root / "data/content-agent.db")
     checks = {
         "model_api": bool(api_config.get("base_url") and api_config.get("model")),
         "text_cli": bool(discover_cli("kimi")),
@@ -43,11 +35,7 @@ def runtime_readiness(app):
         "ffmpeg": bool(shutil.which("ffmpeg") and shutil.which("ffprobe")),
         "node": bool(shutil.which("node")),
         "remotion": (resources / "remotion-app/node_modules").is_dir(),
-        "browser_python": importlib.util.find_spec("playwright") is not None
-        or any(
-            (root / p).is_file()
-            for p in (".venv-topics/bin/python", ".venv-topics/Scripts/python.exe")
-        ),
+        "browser_python": playwright_python(root) is not None,
     }
     from content_workbench.accounts.dedicated_browser import chrome_path
 
@@ -120,24 +108,16 @@ def runtime_readiness(app):
         [
             {
                 "name": "图文图片搜索与生成",
-                "status": "requires_validation"
-                if checks["codex_cli"] and "article.image" in enabled
-                else "blocked",
+                "status": "requires_validation" if checks["codex_cli"] and "article.image" in enabled else "blocked",
                 "missing_dependencies": [] if checks["codex_cli"] else ["codex_cli"],
-                "inactive_executors": []
-                if "article.image" in enabled
-                else ["article.image"],
+                "inactive_executors": [] if "article.image" in enabled else ["article.image"],
                 "note": "Commons 搜图与 Codex 生图已接通；仍需当前网络、账户额度和工具可用",
             },
             {
                 "name": "平台专用排版与长图",
-                "status": "requires_validation"
-                if "article.export" in enabled
-                else "blocked",
+                "status": "requires_validation" if "article.export" in enabled else "blocked",
                 "missing_dependencies": [],
-                "inactive_executors": []
-                if "article.export" in enabled
-                else ["article.export"],
+                "inactive_executors": [] if "article.export" in enabled else ["article.export"],
                 "note": "本地 PNG 分页、HTML、ZIP 已接通；渲染时检查 Pillow 与中文字体",
             },
         ]

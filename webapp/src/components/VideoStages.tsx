@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Download, Plus, Trash2 } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Badge, Button, Field, Input, Textarea } from "@/components/ui";
+import { Link, useNavigate } from "react-router-dom";
+import { Badge, Button, ErrorBox, Field, Input, Textarea } from "@/components/ui";
 import type { Json, Task } from "@/lib/types";
-import { api } from "@/lib/api";
+import { api, ApiError, errorText, jsonOptions } from "@/lib/api";
 import { platformNames, scriptNames } from "@/lib/names";
 
 export type TaskRequest = (key: string, path: string, options: RequestInit, success: string) => Promise<boolean>;
@@ -55,7 +55,7 @@ function ScriptsStage({ task, core, busy, request, action }: StageProps) {
   const [activeScript, setActiveScript] = useState("douyin");
   const save = () => request("save-scripts", `/api/tasks/${task.content_id}/scripts`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ scripts }) }, "手填文稿已保存，其他版本未改变");
   const approve = async () => { if (await save()) await action("approve_script"); };
-  const generate = (force: boolean) => request("generate-scripts", `/api/tasks/${task.content_id}/generate-scripts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: [activeScript], force }) }, force ? "AI 结果已返回；如有新编辑会保留为候选版本" : "缺失文稿已生成，手填内容未改变");
+  const generate = (force: boolean) => request("generate-scripts", `/api/tasks/${task.content_id}/generate-scripts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: [activeScript], force }) }, force ? "文稿重写已提交；如有新编辑会保留为候选版本" : "缺失文稿生成已提交，手填内容未改变");
   const ai = core.ai || {};
   const meta = task.script_meta?.[activeScript] || {};
   return <>
@@ -109,7 +109,7 @@ function AudioStage({ task, core, busy, request, action }: StageProps) {
   const generateAudio = () => {
     const payload = { script_key: ttsScript, voice_id: voice?.id || "", text: ttsText };
     const endpoint = voiceKind === "clone" ? "generate-clone-audio" : "generate-audio";
-    void request("generate-audio", `/api/tasks/${task.content_id}/${endpoint}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, "AI 录音已生成并通过检查，可试听下载；仍需 SRT 字幕");
+    void request("generate-audio", `/api/tasks/${task.content_id}/${endpoint}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }, "AI 录音任务已提交；生成并检查 WAV 后会自动显示，仍需 SRT 字幕");
   };
   const saveSample = () => {
     if (!sampleFile) return;
@@ -123,7 +123,7 @@ function AudioStage({ task, core, busy, request, action }: StageProps) {
     </div>
     <details className="tasks-history"><summary>高级选项：手动上传 SRT 或手动转写</summary>
       <section className="task-subpanel"><p className="eyebrow">单独完成</p><h3>上传 SRT 字幕</h3><p>{srtFiles.length ? "已有字幕文件，可下载、查看或继续校对。" : "当前缺少字幕；可上传或使用 WhisperX 生成。"}</p><Input type="file" accept=".srt" disabled={Boolean(busy)} onChange={event => setSrtUpload(event.target.files?.[0] || null)} /><Button size="small" disabled={Boolean(busy) || !srtUpload} title={disabledReason(Boolean(busy), srtUpload ? "上传并检查 SRT" : "请先选择 SRT 文件")} onClick={() => upload("srt", srtUpload, `${srtUpload?.name} 已上传并通过检查`)}>{busy === "upload-srt" ? "正在上传并检查…" : "上传并检查 SRT"}</Button>{srtFiles.map(file => <div className="task-download-row" key={file.id}><span>{file.original_name}<small>{formatSize(file.size)} · {file.relative_path}</small></span><a className="button button-small" href={file.download_url} download>下载 SRT</a></div>)}</section>
-    <section className="task-subpanel"><div className="task-section-head"><div><h3>WhisperX 手动转写</h3><p>自动字幕失败时的备用入口；本地 CPU 转写当前任务音频。</p></div><Badge tone={mediaAI.whisperx.ready ? "green" : "orange"}>{mediaAI.whisperx.status || "未就绪"}</Badge></div><div className="task-form-grid"><Field label="源音频"><select value={whisperFile ?? ""} disabled={Boolean(busy) || !audioFiles.length} onChange={event => setWhisperFile(Number(event.target.value))}><option value="" disabled>{audioFiles.length ? "选择音频" : "尚无音频"}</option>{audioFiles.map(file => <option value={file.id} key={file.id}>{file.original_name}</option>)}</select></Field><Field label="模型"><select value={whisperModel} disabled={Boolean(busy)} onChange={event => setWhisperModel(event.target.value)}><option value="small">small（默认）</option><option value="base">base</option></select></Field></div><Button size="small" disabled={Boolean(busy) || !mediaAI.whisperx.ready || !whisperFile} title={disabledReason(Boolean(busy), !mediaAI.whisperx.ready ? "WhisperX 尚未通过真实转写测试" : !whisperFile ? "请先准备音频" : "生成真实 SRT")} onClick={() => void request("transcribe", `/api/tasks/${task.content_id}/transcribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file_id: whisperFile, model: whisperModel }) }, "WhisperX 已生成 SRT，请人工校对后确认")}>{busy === "transcribe" ? "正在本地转写…" : "使用 WhisperX 生成 SRT"}</Button>{!mediaAI.whisperx.ready && <p className="task-help">{mediaAI.whisperx.last_error || "安装完成后请先在设置中做真实转写测试。"}</p>}</section>
+    <section className="task-subpanel"><div className="task-section-head"><div><h3>WhisperX 手动转写</h3><p>自动字幕失败时的备用入口；本地 CPU 转写当前任务音频。</p></div><Badge tone={mediaAI.whisperx.ready ? "green" : "orange"}>{mediaAI.whisperx.status || "未就绪"}</Badge></div><div className="task-form-grid"><Field label="源音频"><select value={whisperFile ?? ""} disabled={Boolean(busy) || !audioFiles.length} onChange={event => setWhisperFile(Number(event.target.value))}><option value="" disabled>{audioFiles.length ? "选择音频" : "尚无音频"}</option>{audioFiles.map(file => <option value={file.id} key={file.id}>{file.original_name}</option>)}</select></Field><Field label="模型"><select value={whisperModel} disabled={Boolean(busy)} onChange={event => setWhisperModel(event.target.value)}><option value="small">small（默认）</option><option value="base">base</option></select></Field></div><Button size="small" disabled={Boolean(busy) || !mediaAI.whisperx.ready || !whisperFile} title={disabledReason(Boolean(busy), !mediaAI.whisperx.ready ? "WhisperX 尚未通过真实转写测试" : !whisperFile ? "请先准备音频" : "生成真实 SRT")} onClick={() => void request("transcribe", `/api/tasks/${task.content_id}/transcribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file_id: whisperFile, model: whisperModel }) }, "WhisperX 转写已提交；真实进度和生成结果会显示在本页")}>{busy === "transcribe" ? "正在本地转写…" : "使用 WhisperX 生成 SRT"}</Button>{!mediaAI.whisperx.ready && <p className="task-help">{mediaAI.whisperx.last_error || "安装完成后请先在设置中做真实转写测试。"}</p>}</section>
     </details>
     <section className="task-subpanel"><div className="task-section-head"><div><h3>方式二 · AI 生成录音</h3><p>macOS 系统语音或 OpenVoice 本人克隆，成功后可试听与下载。</p></div><div className="tag-row"><Badge tone={voices.capabilities.system_ready ? "green" : "orange"}>系统 {voices.capabilities.system_status || "未就绪"}</Badge><Badge tone={voices.capabilities.clone_ready ? "green" : "orange"}>克隆 {voices.capabilities.clone_status || "未就绪"}</Badge></div></div><div className="task-form-grid"><Field label="脚本版本"><select value={ttsScript} disabled={Boolean(busy)} onChange={event => { const key = event.target.value; setTtsScript(key); setTtsText(String(task.scripts[key] || "")); }}>{scriptKeys.map(key => <option key={key} value={key}>{scriptNames[key]}</option>)}</select></Field><Field label="系统音色 / 本人克隆"><select value={voice?.id || ""} disabled={Boolean(busy) || !allVoices.length} onChange={event => setVoiceId(event.target.value)}>{allVoices.map((item: Json) => <option key={item.id} value={item.id}>{item.kind === "clone" ? "本人克隆" : "系统"} · {item.name}</option>)}</select></Field></div><p className="task-help">{lastUsed ? `上次使用：${lastUsed.name} · ${lastUsed.last_used_at} · 已使用 ${lastUsed.use_count} 次` : "还没有使用记录；系统和本人克隆共用最近使用推荐。"}</p><Field label="用于 TTS 的文本（可编辑）"><Textarea value={ttsText} disabled={Boolean(busy)} onChange={event => setTtsText(event.target.value)} /></Field><Button variant="primary" disabled={Boolean(busy) || !voice || !voiceReady || !ttsText.trim()} title={disabledReason(Boolean(busy), !voice ? "尚无可用音色" : !voiceReady ? `${voiceKind === "clone" ? "OpenVoice" : "系统语音"}尚未通过真实生成测试` : !ttsText.trim() ? "请填写朗读文本" : "生成真实 WAV")} onClick={generateAudio}>{busy === "generate-audio" ? "正在生成并验证 WAV…" : "生成 AI 录音"}</Button></section>
     <section className="task-subpanel"><div className="task-section-head"><div><h3>本人音色记忆库</h3><p>样本独立保存；只有授权样本且 OpenVoice 真实测试成功才可生成。</p></div><Badge tone={voices.capabilities.clone_ready ? "green" : "orange"}>{voices.capabilities.clone_status || "未就绪"}</Badge></div><div className="task-form-grid"><Field label="档案名"><Input maxLength={100} value={sampleName} disabled={Boolean(busy)} onChange={event => setSampleName(event.target.value)} placeholder="例如：本人安静环境样本" /></Field><Field label="本人语音样本" hint="WAV / MP3 / M4A / AAC，建议 10 秒到 5 分钟"><Input type="file" accept=".wav,.mp3,.m4a,.aac" disabled={Boolean(busy)} onChange={event => setSampleFile(event.target.files?.[0] || null)} /></Field></div><label className="task-check"><input type="checkbox" checked={authorized} disabled={Boolean(busy)} onChange={event => setAuthorized(event.target.checked)} />我确认这是本人声音，并授权用于音色克隆</label><Button size="small" disabled={Boolean(busy) || !sampleFile || !sampleName.trim() || !authorized} title={disabledReason(Boolean(busy), !sampleFile ? "请选择本人语音样本" : !sampleName.trim() ? "请填写档案名" : !authorized ? "必须明确确认本人声音与授权" : "保存真实样本")} onClick={saveSample}>{busy === "voice-sample" ? "正在检查并保存样本…" : "保存本人样本"}</Button><div className="task-clone-grid">{(voices.clone_profiles || []).map((profile: Json) => <article key={profile.id}><strong>{profile.name}</strong><span>{profile.duration_seconds} 秒 · {profile.created_at}</span><small>{profile.clone_status}</small></article>)}{!(voices.clone_profiles || []).length && <p className="task-help">尚未保存本人样本。保存样本不代表克隆已可用。</p>}</div></section>
@@ -153,7 +153,7 @@ function AssetsStage({ task, core, busy, request, action }: StageProps) {
   const assetAI = core.asset_ai || {};
   return <>
     <StageHead title="素材清单、来源与授权" description="AI 只生成分镜建议；每一项仍须实际上传、填写来源并由你确认授权。" badge={`素材规划Agent · ${assetAI.status || "未测试"}`} tone={assetAI.ready ? "green" : "orange"} />
-    <section className="task-subpanel"><div className="task-section-head"><div><h3>素材规划Agent分镜建议</h3><p>使用当前任务 SRT、母稿和音频时长，不下载或生成媒体。</p></div><Badge tone={assetAI.ready ? "green" : "orange"}>{assetAI.status || "未测试"}</Badge></div><div className="task-form-grid"><Field label="用于分镜的 SRT"><select value={srtId ?? ""} disabled={Boolean(busy) || !srtFiles.length} onChange={event => setSrtId(Number(event.target.value))}>{srtFiles.map(file => <option key={file.id} value={file.id}>{file.original_name}</option>)}</select></Field><fieldset className="task-fieldset"><legend>允许的素材类型</legend><div className="task-check-grid">{Object.entries(assetTypes).map(([key, name]) => <label key={key}><input type="checkbox" checked={allowed.includes(key)} disabled={Boolean(busy)} onChange={event => setAllowed(current => event.target.checked ? [...current, key] : current.filter(item => item !== key))} />{name}</label>)}</div></fieldset></div><Button variant="primary" disabled={Boolean(busy) || !srtId || !core.ai?.ready || !allowed.length} title={disabledReason(Boolean(busy), !srtId ? "请先准备 SRT" : !core.ai?.ready ? "Kimi 尚未通过真实连接测试" : !allowed.length ? "至少允许一种素材类型" : "生成真实分镜建议")} onClick={() => void request("generate-assets", `/api/tasks/${task.content_id}/generate-asset-plan`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file_id: srtId, allowed_types: allowed }) }, "分镜建议已保存；请上传真实素材并逐项确认授权")}>{busy === "generate-assets" ? "正在生成分镜建议…" : "生成分镜建议"}</Button><p className="task-help">AI 建议不等于素材已下载、已生成或已授权；失败保留原计划。{assetAI.last_error ? ` 最近错误：${assetAI.last_error}` : ""}</p></section>
+    <section className="task-subpanel"><div className="task-section-head"><div><h3>素材规划Agent分镜建议</h3><p>使用当前任务 SRT、母稿和音频时长，不下载或生成媒体。</p></div><Badge tone={assetAI.ready ? "green" : "orange"}>{assetAI.status || "未测试"}</Badge></div><div className="task-form-grid"><Field label="用于分镜的 SRT"><select value={srtId ?? ""} disabled={Boolean(busy) || !srtFiles.length} onChange={event => setSrtId(Number(event.target.value))}>{srtFiles.map(file => <option key={file.id} value={file.id}>{file.original_name}</option>)}</select></Field><fieldset className="task-fieldset"><legend>允许的素材类型</legend><div className="task-check-grid">{Object.entries(assetTypes).map(([key, name]) => <label key={key}><input type="checkbox" checked={allowed.includes(key)} disabled={Boolean(busy)} onChange={event => setAllowed(current => event.target.checked ? [...current, key] : current.filter(item => item !== key))} />{name}</label>)}</div></fieldset></div><Button variant="primary" disabled={Boolean(busy) || !srtId || !core.ai?.ready || !allowed.length} title={disabledReason(Boolean(busy), !srtId ? "请先准备 SRT" : !core.ai?.ready ? "Kimi 尚未通过真实连接测试" : !allowed.length ? "至少允许一种素材类型" : "生成真实分镜建议")} onClick={() => void request("generate-assets", `/api/tasks/${task.content_id}/generate-asset-plan`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file_id: srtId, allowed_types: allowed }) }, "素材规划已提交；真实分镜返回并保存后会显示，仍需逐项确认授权")}>{busy === "generate-assets" ? "正在生成分镜建议…" : "生成分镜建议"}</Button><p className="task-help">AI 建议不等于素材已下载、已生成或已授权；失败保留原计划。{assetAI.last_error ? ` 最近错误：${assetAI.last_error}` : ""}</p></section>
     <section className="task-subpanel"><h3>上传真实素材与授权凭证</h3><p>图片、视频、音频或授权凭证；文件仅保存到此任务的素材目录。</p><Input type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.mp3,.wav,.m4a,.pdf,.txt" disabled={Boolean(busy)} onChange={event => setAssetFile(event.target.files?.[0] || null)} /><Button size="small" disabled={Boolean(busy) || !assetFile} title={disabledReason(Boolean(busy), assetFile ? "上传真实素材" : "请先选择素材或授权凭证")} onClick={() => { if (assetFile) void request("upload-asset", `/api/tasks/${task.content_id}/files?kind=asset&filename=${encodeURIComponent(assetFile.name)}`, { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: assetFile }, `${assetFile.name} 已上传并通过检查`); }}>{busy === "upload-asset" ? "正在上传并检查…" : "上传素材"}</Button>{files.map(file => <div className="task-download-row" key={file.id}><span>{file.original_name}<small>{formatSize(file.size)}{file.media_info.duration_seconds ? ` · ${file.media_info.duration_seconds}s` : ""}</small></span><a className="button button-small" href={file.download_url} download>下载</a></div>)}</section>
     <div className="task-section-head"><div><h3>分镜与素材清单</h3><p>{plan.length} 项 · 保存后再确认或跳过未完成项</p></div><Button size="small" disabled={Boolean(busy)} onClick={() => setPlan(current => [...current, blankAsset()])}><Plus size={14} />添加一项</Button></div>
     <div className="task-asset-list">{plan.map((item, index) => <article className="task-asset-row" key={item.id || `new-${index}`}><div className="task-asset-number">{String(index + 1).padStart(2, "0")}</div><div className="task-asset-fields"><div className="task-form-grid task-form-grid-three"><Field label="素材名称 / 用途"><Input value={item.name || ""} disabled={Boolean(busy)} onChange={event => update(index, "name", event.target.value)} placeholder="例如：片头实拍" /></Field><Field label="来源"><Input value={item.source || ""} disabled={Boolean(busy)} onChange={event => update(index, "source", event.target.value)} placeholder="自己拍摄 / 已购素材库及订单" /></Field><Field label="关联上传文件"><select value={item.file_id ?? ""} disabled={Boolean(busy)} onChange={event => update(index, "file_id", event.target.value ? Number(event.target.value) : null)}><option value="">请选择文件</option>{files.map(file => <option key={file.id} value={file.id}>{file.original_name}</option>)}</select></Field></div><div className="task-form-grid task-form-grid-three"><Field label="开始秒"><Input type="number" min="0" step="0.1" value={item.start_seconds ?? ""} disabled={Boolean(busy)} onChange={event => update(index, "start_seconds", event.target.value)} /></Field><Field label="结束秒"><Input type="number" min="0" step="0.1" value={item.end_seconds ?? ""} disabled={Boolean(busy)} onChange={event => update(index, "end_seconds", event.target.value)} /></Field><Field label="素材类型"><select value={item.asset_type || "own"} disabled={Boolean(busy)} onChange={event => update(index, "asset_type", event.target.value)}>{Object.entries(assetTypes).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></Field></div><Field label="画面与口播关系"><Textarea value={item.description || ""} disabled={Boolean(busy)} onChange={event => update(index, "description", event.target.value)} /></Field><div className="task-form-grid"><Field label="搜索词"><Input value={item.search_query || ""} disabled={Boolean(busy)} onChange={event => update(index, "search_query", event.target.value)} placeholder="素材库检索或录屏规划" /></Field><Field label="授权风险"><Input value={item.license_risk || ""} disabled={Boolean(busy)} onChange={event => update(index, "license_risk", event.target.value)} placeholder="授权、隐私、商标或客户数据风险" /></Field></div><Field label="AI 生成提示词"><Textarea value={item.generation_prompt || ""} disabled={Boolean(busy)} onChange={event => update(index, "generation_prompt", event.target.value)} /></Field><Field label="授权或备注"><Input value={item.note || ""} disabled={Boolean(busy)} onChange={event => update(index, "note", event.target.value)} placeholder="授权范围、凭证位置或使用限制" /></Field><div className="task-asset-footer"><label className="task-check"><input type="checkbox" checked={Boolean(item.licensed)} disabled={Boolean(busy)} onChange={event => update(index, "licensed", event.target.checked)} />我确认此素材来源明确且已取得所需授权</label><Button size="small" variant="danger" disabled={Boolean(busy)} onClick={() => setPlan(current => current.filter((_, itemIndex) => itemIndex !== index))}><Trash2 size={13} />移除</Button></div></div></article>)}</div>
@@ -163,8 +163,8 @@ function AssetsStage({ task, core, busy, request, action }: StageProps) {
 
 const activeJobStatuses = ["queued", "leased", "running", "retry_wait", "cancel_requested"];
 
-function useProductionJob(contentId: string) {
-  const [productionJob, setProductionJob] = useState<Json | null>(null);
+function useProductionJob(contentId: string, refreshKey = "") {
+  const [jobs, setJobs] = useState<Json[]>([]);
   useEffect(() => {
     let current = true;
     let timer = 0;
@@ -172,14 +172,15 @@ function useProductionJob(contentId: string) {
       const response = await fetch(`/api/tasks/${contentId}/jobs`, { credentials: "same-origin" });
       if (!response.ok) return;
       const data = await response.json();
-      const job = data.jobs?.[0] || null;
-      if (current) setProductionJob(job);
-      if (current && job && activeJobStatuses.includes(job.status)) timer = window.setTimeout(load, 3000);
+      const nextJobs = (data.jobs || []) as Json[];
+      if (current) setJobs(nextJobs);
+      if (current && nextJobs.some(job => activeJobStatuses.includes(job.status))) timer = window.setTimeout(load, 1000);
     };
     void load();
     return () => { current = false; window.clearTimeout(timer); };
-  }, [contentId, productionJob?.status]);
-  return { productionJob, productionActive: Boolean(productionJob && activeJobStatuses.includes(productionJob.status)) };
+  }, [contentId, refreshKey]);
+  const productionJob = jobs.find(job => job.kind === "video.produce") || null;
+  return { jobs, productionJob, productionActive: Boolean(productionJob && activeJobStatuses.includes(productionJob.status)) };
 }
 
 function startProduction(request: TaskRequest, contentId: string, payload: Json) {
@@ -287,9 +288,10 @@ function ProduceStage({ task, busy, request, action, onNavigateGroup }: StagePro
   const previewFile = videoFiles.find(file => file.id === previewFileId) || videoFiles[0];
   const { productionJob, productionActive } = useProductionJob(task.content_id);
   const timings = productionJob?.result?.stage_timings || [];
+  const productionHasNumericProgress = productionJob && (productionJob.stage === "render" || productionJob.stage === "completed" || productionJob.status === "succeeded");
   return <>
     <StageHead title="自动生产" description="一次点击后后台完成全链路；页面可刷新、任务可恢复，失败可单独重试。" badge="视频构建Agent" tone={productionActive ? "orange" : renderRuns.length ? "green" : "neutral"} />
-    {productionJob && <section className="task-production-progress" aria-live="polite"><div className="task-section-head"><div><h3>视频生成 Agent · {productionJob.stage}</h3><p>任务 {productionJob.id} · 进度 {Math.round((productionJob.progress || 0) * 100)}%</p></div><Badge tone={productionJob.status === "failed" ? "red" : productionJob.status === "succeeded" ? "green" : productionActive ? "orange" : "blue"}>{productionJob.status}</Badge></div>{productionJob.error?.message && <p className="task-help">{productionJob.error.message}</p>}{timings.length > 0 && <table className="task-metric-table"><thead><tr><th>阶段</th><th>耗时</th></tr></thead><tbody>{timings.map((item: Json) => <tr key={item.stage}><th>{item.stage}</th><td>{item.seconds ?? "--"} 秒</td></tr>)}</tbody></table>}<div className="button-row">{productionActive && <Button size="small" variant="danger" onClick={() => void request("cancel-production", `/api/tasks/${task.content_id}/jobs/${productionJob.id}/cancel`, { method: "POST" }, "已请求取消生产")}>取消生产</Button>}{["failed", "cancelled"].includes(productionJob.status) && <Button size="small" onClick={() => void request("retry-production", `/api/tasks/${task.content_id}/jobs/${productionJob.id}/retry`, { method: "POST" }, "失败生产已重新排队")}>重试生产</Button>}</div></section>}
+    {productionJob && <section className="task-production-progress" aria-live="polite"><div className="task-section-head"><div><h3>视频生成 Agent · {productionJob.stage}</h3><p>任务 {productionJob.id} · {productionHasNumericProgress ? `真实渲染进度 ${Math.round((productionJob.progress || 0) * 100)}%` : "当前阶段执行中，不估算百分比"}</p></div><Badge tone={productionJob.status === "failed" ? "red" : productionJob.status === "succeeded" ? "green" : productionActive ? "orange" : "blue"}>{productionJob.status}</Badge></div>{productionJob.error?.message && <p className="task-help">{productionJob.error.message}</p>}{timings.length > 0 && <table className="task-metric-table"><thead><tr><th>阶段</th><th>耗时</th></tr></thead><tbody>{timings.map((item: Json) => <tr key={item.stage}><th>{item.stage}</th><td>{typeof item.duration_ms === "number" ? (item.duration_ms / 1000).toFixed(3) : "--"} 秒</td></tr>)}</tbody></table>}<div className="button-row">{productionActive && <Button size="small" variant="danger" onClick={() => void request("cancel-production", `/api/tasks/${task.content_id}/jobs/${productionJob.id}/cancel`, { method: "POST" }, "已请求取消生产")}>取消生产</Button>}{["failed", "cancelled"].includes(productionJob.status) && <Button size="small" onClick={() => void request("retry-production", `/api/tasks/${task.content_id}/jobs/${productionJob.id}/retry`, { method: "POST" }, "失败生产已重新排队")}>重试生产</Button>}</div></section>}
     {!productionJob && !renderRuns.length && <div className="task-inline-empty">尚未开始生产。{onNavigateGroup && <Button size="small" onClick={() => onNavigateGroup(2)}>前往制作方案选择风格</Button>}</div>}
     <VideoPreview task={task} file={previewFile} />
     {(task.visual_previews || []).length > 0 && <details className="tasks-history task-preview-history"><summary>视觉预览历史（{(task.visual_previews || []).length}）</summary>{(task.visual_previews || []).map((item: Json) => <article key={item.id}><div><strong>{item.template_key}{item.is_current ? " · 当前" : ""}</strong><p>{item.created_at} · {item.status}{item.error ? ` · ${item.error}` : ""}</p></div><Badge tone={item.approved ? "green" : item.status === "failed" ? "red" : "neutral"}>{item.approved ? "已确认" : item.status}</Badge>{item.video_url && <a className="button button-small" href={item.video_url} target="_blank" rel="noreferrer">查看预览</a>}</article>)}</details>}
@@ -308,8 +310,8 @@ function CoverSection({ task, busy, request }: StageProps) {
     <div className="task-section-head"><div><h3>发布封面</h3><p>文案确认后，封面可按模板风格 AI 生成，也可从成片抽帧或手动上传；每个平台发布时使用。</p></div>{latest && <Badge tone="green">已有封面</Badge>}</div>
     {latest && <div className="task-cover-preview"><img src={latest.url} alt="当前封面预览" /><div className="task-file-meta"><div><strong>{latest.original_name}</strong><p>{latest.media_info.width}×{latest.media_info.height} · {formatSize(latest.size)}</p></div><a className="button button-small" href={latest.download_url} download>下载</a></div></div>}
     <div className="button-row">
-      <Button size="small" disabled={Boolean(busy)} onClick={() => void request("cover-ai", `/api/tasks/${task.content_id}/cover`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "ai" }) }, "AI 封面已生成")}>{busy === "cover-ai" ? "正在渲染封面…" : "AI 生成封面"}</Button>
-      <Button size="small" disabled={Boolean(busy) || !hasVideo} title={hasVideo ? "从最新成片抽取封面帧" : "还没有成片，可先 AI 生成或上传"} onClick={() => void request("cover-frame", `/api/tasks/${task.content_id}/cover`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "frame" }) }, "已从成片抽取封面")}>{busy === "cover-frame" ? "正在抽帧…" : "从成片抽帧"}</Button>
+      <Button size="small" disabled={Boolean(busy)} onClick={() => void request("cover-ai", `/api/tasks/${task.content_id}/cover`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "ai" }) }, "AI 封面渲染已提交；真实图片检查通过后显示")}>{busy === "cover-ai" ? "正在提交封面任务…" : "AI 生成封面"}</Button>
+      <Button size="small" disabled={Boolean(busy) || !hasVideo} title={hasVideo ? "从最新成片抽取封面帧" : "还没有成片，可先 AI 生成或上传"} onClick={() => void request("cover-frame", `/api/tasks/${task.content_id}/cover`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source: "frame" }) }, "成片抽帧已提交；真实图片检查通过后显示")}>{busy === "cover-frame" ? "正在提交抽帧任务…" : "从成片抽帧"}</Button>
     </div>
     <div className="task-form-grid"><Input type="file" accept=".png,.jpg,.jpeg,.webp" disabled={Boolean(busy)} onChange={event => setCoverFile(event.target.files?.[0] || null)} /><Button size="small" disabled={Boolean(busy) || !coverFile} title={coverFile ? "上传封面图片" : "请先选择图片"} onClick={() => { if (coverFile) void request("upload-cover", `/api/tasks/${task.content_id}/files?kind=cover&filename=${encodeURIComponent(coverFile.name)}`, { method: "POST", headers: { "Content-Type": "application/octet-stream" }, body: coverFile }, "封面已上传"); }}>{busy === "upload-cover" ? "正在上传…" : "上传封面"}</Button></div>
   </section>;
@@ -374,13 +376,39 @@ function QualityStage({ task, busy, request, action, ...controlled }: StageProps
     setChecks(initialChecks(currentQuality));
     setNote(String(currentQuality.note || ""));
   }
-  const previewFile = task.files.find(file => file.id === currentVariant?.file_id);
+  const previewFile = currentVariant ? task.files.find(file => file.id === currentVariant.file_id) : task.files.find(file => file.kind === "video");
+  const navigate = useNavigate();
+  const [reviewBusy, setReviewBusy] = useState(false);
+  const [reviewError, setReviewError] = useState("");
+  const openTechnicalReview = async () => {
+    if (!previewFile) return;
+    setReviewBusy(true);
+    setReviewError("");
+    try {
+      const revision = Number(task.source?.yingxu?.revision || 0);
+      await api(`/api/tasks/${task.content_id}/yingxu-handoff`, jsonOptions("POST", { file_id: previewFile.id, revision }));
+      const batch = await api(`/api/review/yingxu/${task.content_id}`, jsonOptions("POST"));
+      try {
+        await api(`/api/review/batches/${batch.id}/start`, jsonOptions("POST", { rules: { ...(batch.rules || {}), ai_risk: false } }));
+      } catch (error) {
+        if (!(error instanceof ApiError && ["REVIEW_ALREADY_RUNNING", "REVIEW_NOTHING_TO_SCAN", "REVIEW_ALREADY_APPROVED"].includes(error.code || ""))) throw error;
+      }
+      navigate(`/review?batch_id=${encodeURIComponent(batch.id)}`);
+    } catch (error) {
+      setReviewError(errorText(error));
+    } finally {
+      setReviewBusy(false);
+    }
+  };
   const save = () => request("save-quality", `/api/tasks/${task.content_id}/quality`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ checks, note, variant_id: currentVariant?.id }) }, "当前视频版本的质检结果已保存");
   const submit = async () => { if (Object.values(checks).every(Boolean) && await save()) await action("submit_review", { variant_id: currentVariant?.id }); };
   return <>
-    <StageHead title="成片五项质检" description="每个模板版本独立质检、独立审批；保存未通过结果后必须返修。" badge="质检Agent · 未接入，人工检查" tone="orange" />
+    <StageHead title="成片五项质检" description="本地技术预审提供媒体证据，五项由人工判断；版权、字幕准确性和最终发布仍需本人确认。" badge="本地技术预审已接入 · 人工终审" tone="blue" />
     {variants.length > 0 && <Field label="当前质检版本"><select value={variantId} onChange={event => setVariantId(event.target.value)}>{variants.map(variant => <option key={variant.id} value={variant.id}>{variant.template_id} · v{variant.template_version} · 文件 {variant.file_id}</option>)}</select></Field>}
     <VideoPreview task={task} file={previewFile} />
+    <div className="task-info">当前选中文件 {previewFile ? `#${previewFile.id}` : "未选择"} 将关联到审核中心；只运行本地技术预审，不自动批准或发布，旧审核批次与发布记录保留。</div>
+    <div className="button-row"><Button disabled={Boolean(busy) || reviewBusy || !previewFile} title={previewFile ? "交付当前选中版本，运行本地技术预审并打开原审核批次" : "请先准备真实成片"} onClick={() => void openTechnicalReview()}>{reviewBusy ? "正在交付并启动本地预审…" : "运行本地技术质检并打开审核"}</Button></div>
+    {reviewError && <ErrorBox>{reviewError}</ErrorBox>}
     <div className="task-quality-grid">{Object.entries(qualityItems).map(([key, [name, hint]]) => <label className="task-quality-item" key={key}><input type="checkbox" checked={Boolean(checks[key])} disabled={Boolean(busy)} onChange={event => setChecks(current => ({ ...current, [key]: event.target.checked }))} /><span><strong>{name}</strong><small>{hint}</small></span></label>)}</div>
     <Field label="质检备注 / 返修原因"><Textarea value={note} disabled={Boolean(busy)} onChange={event => setNote(event.target.value)} placeholder="记录发现的问题、时间点或平台规格说明" /></Field>
     {currentQuality.checked_at && <div className="task-info">当前版本上次结果：<strong>{currentQuality.passed ? "通过" : "未通过"}</strong> · {currentQuality.checked_at}</div>}
@@ -423,18 +451,64 @@ function RetroStage({ task, busy, request, action }: StageProps) {
   </>;
 }
 
+const legacyJobNames: Record<string, string> = {
+  "legacy.scripts": "AI 文稿",
+  "legacy.audio": "AI 录音",
+  "legacy.clone_audio": "克隆录音",
+  "legacy.transcribe": "WhisperX 字幕",
+  "legacy.asset_plan": "素材规划",
+  "legacy.cover": "封面",
+};
+const legacyBusyKeys: Record<string, string> = {
+  "legacy.scripts": "generate-scripts",
+  "legacy.audio": "generate-audio",
+  "legacy.clone_audio": "generate-audio",
+  "legacy.transcribe": "transcribe",
+  "legacy.asset_plan": "generate-assets",
+  "legacy.cover": "cover-ai",
+};
+const transcribeStages: Record<string, string> = {
+  model_loading: "正在加载本地转写模型",
+  model_ready: "模型已就绪，准备转写",
+  transcribing: "正在按音频实际完成时长转写",
+  writing: "正在写入并校验 SRT",
+};
+
 export default function VideoStages(props: StageProps & { group: number; readOnly?: boolean; onNavigateGroup?: (group: number) => void }) {
   const { group, readOnly = false } = props;
+  const { jobs } = useProductionJob(props.task.content_id, props.busy);
+  const legacyJobs = jobs.filter(job => job.kind?.startsWith("legacy."));
+  const activeLegacy = legacyJobs.find(job => activeJobStatuses.includes(job.status));
+  const latestLegacy = activeLegacy || legacyJobs[0];
+  const completedTask = legacyJobs.find(job => job.status === "succeeded" && job.result?.task)?.result.task;
+  const task = completedTask && completedTask.updated_at >= props.task.updated_at ? completedTask : props.task;
+  const activeBusy = activeLegacy?.kind === "legacy.cover" && activeLegacy.input?.source === "frame" ? "cover-frame" : activeLegacy ? legacyBusyKeys[activeLegacy.kind] : "";
+  const effectiveProps = { ...props, task, busy: props.busy || activeBusy };
+  const numericTranscribe = latestLegacy?.kind === "legacy.transcribe" && Boolean(transcribeStages[latestLegacy.stage]);
   const content = (() => {
-    if (group === 0) return <><ContentStage {...props} /><ScriptsStage {...props} /></>;
-    if (group === 1) return <AudioStage {...props} />;
+    if (group === 0) return <><ContentStage {...effectiveProps} /><ScriptsStage {...effectiveProps} /></>;
+    if (group === 1) return <AudioStage {...effectiveProps} />;
     if (group === 2) return <>
-      <details className="tasks-history"><summary>素材清单（可选；全部 Remotion 模板无需素材，混合/上传模式在此管理）</summary><AssetsStage {...props} /></details>
-      <TemplatePlan {...props} />
-      <ProduceStage {...props} />
-      <ResultStage {...props} />
+      <details className="tasks-history"><summary>素材清单（可选；全部 Remotion 模板无需素材，混合/上传模式在此管理）</summary><AssetsStage {...effectiveProps} /></details>
+      <TemplatePlan {...effectiveProps} />
+      <ProduceStage {...effectiveProps} />
+      <ResultStage {...effectiveProps} />
     </>;
     return <div className="task-inline-empty">当前选题尚未进入视频工作流，请先在选题库确认。</div>;
   })();
-  return <fieldset className="task-stage-readonly" disabled={readOnly}>{content}</fieldset>;
+  return <fieldset className="task-stage-readonly" disabled={readOnly}>
+    {latestLegacy && <section className="task-production-progress" aria-live="polite">
+      <div className="task-section-head"><div>
+        <h3>{legacyJobNames[latestLegacy.kind] || "旧版视频操作"} · {transcribeStages[latestLegacy.stage] || latestLegacy.stage}</h3>
+        <p>任务 {latestLegacy.id}{numericTranscribe ? ` · 真实进度 ${Math.round((latestLegacy.progress || 0) * 100)}%` : latestLegacy.status === "succeeded" ? " · 真实结果已保存" : " · 不估算百分比"}</p>
+      </div><Badge tone={latestLegacy.status === "failed" ? "red" : latestLegacy.status === "succeeded" ? "green" : activeJobStatuses.includes(latestLegacy.status) ? "orange" : "blue"}>{latestLegacy.status}</Badge></div>
+      {latestLegacy.error?.message && <p className="task-preview-error" role="alert">{latestLegacy.error.message}</p>}
+      {activeLegacy && <p className="task-help">{activeLegacy.kind === "legacy.transcribe" ? "可请求取消；转写进程在进度事件边界停止，未完成的 SRT 不会保存。" : "当前外部生成步骤不可安全中断；可离开页面，最终结果或错误会持续保存。"}</p>}
+      <div className="button-row">
+        {activeLegacy?.kind === "legacy.transcribe" && <Button size="small" variant="danger" onClick={() => void props.request("cancel-transcribe", `/api/tasks/${task.content_id}/jobs/${activeLegacy.id}/cancel`, { method: "POST" }, "已请求取消转写")}>取消转写</Button>}
+        {["failed", "cancelled"].includes(latestLegacy.status) && <Button size="small" onClick={() => void props.request("retry-legacy", `/api/tasks/${task.content_id}/jobs/${latestLegacy.id}/retry`, { method: "POST" }, "操作已重新排队")}>重试此操作</Button>}
+      </div>
+    </section>}
+    {content}
+  </fieldset>;
 }

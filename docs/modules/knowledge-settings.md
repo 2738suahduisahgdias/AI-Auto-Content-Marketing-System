@@ -44,3 +44,11 @@
 - Playwright/OCR、Demucs、OpenVoice、构建工具和缓存均安装在 APFS 的 `/Volumes/EXTERNAL_USB/kimi/storage/YingxuTools/` 隔离目录；正式 8848 配置未改。
 - 现有 26 个独立 Agent；16 个生成型 Agent 均支持跟随系统或独立选择 Kimi CLI、Codex CLI、模型 API，并可分别填写模型名称。选择会传入实际 CLI/API 调用，历史明确配置不因默认值调整而重置。
 - 新客户端内置可迁移 Python、Whisper、OCR、Demucs、OpenVoice、Playwright 和模型缓存，高级路径覆盖仅作兼容选项。完整 APP 的文件与运行结果分开验收，详见 `desktop/README.md` 和本次交接记录。
+
+
+## 2026-11-17 媒体能力与工作区维护
+
+- OpenVoice 页面已显示已连接；系统语音、Remotion、WhisperX 和 OpenVoice 都通过实际媒体生成与检查更新状态。更换 WhisperX/OpenVoice 路径后旧就绪状态失效，必须重新实测。
+- 媒体测试使用后台任务，WhisperX/Remotion 仅在有真实事件时显示百分比，其他阶段明确不估算百分比。
+- P20-C04 导出和恢复按真实文件数/字节数显示阶段，可取消并清理临时目录，不覆盖当前工作区。实测各 148 个文件、565,979,335 字节，147 个非数据库文件 SHA-256 一致，恢复库完整性和外键检查通过；取消后无目标目录或 `.partial`。
+- 全仓 ESLint 仍有 319 errors、21 warnings 旧债；本轮负责文件为 0 errors / 0 warnings，不写成全仓 lint 或全系统绝对全部可用。

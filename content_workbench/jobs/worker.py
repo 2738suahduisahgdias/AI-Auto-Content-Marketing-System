@@ -1,13 +1,22 @@
-import os
 import logging
+import os
 import signal
 import subprocess
 import threading
 import time
+import traceback
 import uuid
 
 from content_workbench.domain.errors import DomainError
+
 from .store import JobStore
+
+
+def safe_traceback(error):
+    return [
+        {"file": frame.filename, "line": frame.lineno, "function": frame.name}
+        for frame in traceback.extract_tb(error.__traceback__)
+    ]
 
 
 class UnknownRemote(Exception):
@@ -131,7 +140,7 @@ class Worker:
             executor = self.executors.get(job["kind"])
             if not executor:
                 raise DomainError("EXECUTOR_NOT_FOUND", "没有任务执行器：" + job["kind"], 500)
-            context.progress("running", 0.05)
+            context.progress("running")
             result = executor(job, context)
             self.store.assert_lease(job["id"], self.owner, job["fencing_token"])
             self.store.finish(job["id"], self.owner, job["fencing_token"], result=result)
@@ -149,7 +158,9 @@ class Worker:
                               error={"code": error.code, "message": error.message, "field": error.field,
                                      "action": error.action, "trace_id": error.trace_id})
         except Exception as error:
+            frames = safe_traceback(error)
+            logging.error("Worker job failed: job_id=%s kind=%s traceback=%s", job["id"], job["kind"], frames)
             job_now = self.store.get(job["id"])
             status = "retry_wait" if job_now["attempt_count"] < job_now["max_attempts"] else "failed"
             self.store.finish(job["id"], self.owner, job["fencing_token"], status=status,
-                              error={"code": "WORKER_ERROR", "message": str(error)[:1000], "retryable": status == "retry_wait"})
+                              error={"code": "WORKER_ERROR", "message": str(error)[:1000], "retryable": status == "retry_wait", "traceback": frames})

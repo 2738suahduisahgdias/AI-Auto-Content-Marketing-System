@@ -137,7 +137,34 @@ class TopicCase(unittest.TestCase):
         after = datetime(2026, 10, 26, 1, 0, tzinfo=UTC)
         self.assertEqual("2026-10-27T01:00:00.000Z", next_due("09:00", after))
 
-    def test_xhs_login_uses_kimi_collector_without_playwright_bridge(self):
+    def test_douyin_login_uses_playwright_worker(self):
+        from content_workbench.topics.executors import TopicExecutors
+
+        executor = TopicExecutors(self.service)
+        context = mock.Mock()
+        context.run_process.return_value = ('{"status":"ready"}', "")
+        with (
+            mock.patch(
+                "content_workbench.topics.executors.require_agent_enabled",
+                return_value={"timeout_seconds": 600},
+            ),
+            mock.patch(
+                "content_workbench.topics.kimi_browser.KimiBrowserCollector.collect"
+            ) as collector,
+        ):
+            result = executor.login({"input": {}}, context)
+        self.assertEqual(result["status"], "ready")
+        arguments = context.run_process.call_args.args[0]
+        self.assertEqual(arguments[1], "-m")
+        self.assertEqual(arguments[2], "content_workbench.topics.browser_worker")
+        self.assertEqual(arguments[arguments.index("--action") + 1], "login")
+        self.assertEqual(
+            context.run_process.call_args.kwargs["cwd"],
+            Path(__file__).resolve().parents[1],
+        )
+        collector.assert_not_called()
+
+    def test_xhs_login_uses_shared_playwright_browser(self):
         from content_workbench.topics.executors import TopicExecutors
 
         executor = TopicExecutors(self.service)
@@ -146,19 +173,17 @@ class TopicCase(unittest.TestCase):
                 "content_workbench.topics.xiaohongshu_browser.XHSBrowserCollector"
             ) as collector,
             mock.patch(
-                "content_workbench.accounts.existing_browser.run"
-            ) as old_browser,
+                "content_workbench.accounts.existing_browser.run",
+                return_value={"status": "ok", "login_verified": True},
+            ) as browser,
             mock.patch.object(
                 executor, "xhs_sync", return_value={"status": "succeeded"}
             ),
         ):
-            collector.return_value.login.return_value = {
-                "status": "ok",
-                "login_verified": True,
-            }
             result = executor.xhs_login({"input": {}}, DummyContext())
         self.assertTrue(result["login"]["login_verified"])
-        old_browser.assert_not_called()
+        browser.assert_called_once_with("xhs_personal_login")
+        collector.assert_not_called()
 
     def test_xhs_collections_sync_once_and_recommend_real_sources(self):
         from content_workbench.topics.executors import TopicExecutors
@@ -255,6 +280,45 @@ class TopicCase(unittest.TestCase):
         self.assertNotIn("xhs_hot", collector.collect_favorites.call_args.args[0])
         self.assertEqual(0, result["stats"]["xhs_hot"])
         self.assertEqual("succeeded", result["status"])
+
+    def test_xhs_cover_http_403_does_not_abort_collection_sync(self):
+        import urllib.error
+
+        from content_workbench.topics.executors import TopicExecutors
+
+        executor = TopicExecutors(self.service)
+        item = {
+            "title": "封面受限但作品有效",
+            "canonical_url": "https://www.xiaohongshu.com/explore/cover403",
+            "metadata": {
+                "source_key": "xhs_featured",
+                "cover_url": "https://sns-webpic-qc.xhscdn.com/cover403",
+            },
+        }
+        with (
+            mock.patch(
+                "content_workbench.topics.xiaohongshu_browser.XHSBrowserCollector"
+            ) as browser,
+            mock.patch.object(
+                self.service,
+                "cache_cover",
+                side_effect=urllib.error.HTTPError(
+                    item["metadata"]["cover_url"], 403, "Forbidden", {}, None
+                ),
+            ),
+            mock.patch.object(executor, "enrich_many", return_value={"errors": []}),
+        ):
+            collector = browser.return_value
+            collector.collect_hot.return_value = {"items": [], "errors": []}
+            collector.collect_favorites.return_value = {"items": [item], "errors": []}
+            result = executor.xhs_sync({"input": {}}, DummyContext())
+        self.assertEqual("partial", result["status"])
+        self.assertEqual(1, result["stats"]["xhs_featured"])
+        self.assertEqual("cover", result["stats"]["errors"][0]["source"].split(":", 1)[0])
+        saved = self.service.bootstrap()["sources"]["xhs_featured"][0]
+        self.assertEqual("封面受限但作品有效", saved["title"])
+        self.assertIn("403", saved["metadata"]["cover_error"])
+        self.assertEqual("partial", self.service.bootstrap()["xhs_last_sync"]["status"])
 
     def test_xhs_token_change_reuses_existing_real_work(self):
         self.service.save_settings({"xhs_featured_collection": "精选选题"})

@@ -158,7 +158,18 @@ class MediaReviewCase(unittest.TestCase):
             "box": [[0, 610], [200, 610], [200, 639], [0, 639]],
             "text": "越界字幕", "confidence": 0.98,
         }]}]
-        with mock.patch.object(reviewer, "_ocr", return_value=(ocr, False)):
+        coverage = {
+            "execution_status": "completed",
+            "coverage_status": "full_timeline_sampling",
+            "resource_limited": False,
+            "sampled_frames": 1,
+            "expected_frames": 1,
+            "effective_interval_seconds": 1.0,
+            "duration_seconds": 2.0,
+            "covered_through_seconds": 2.0,
+            "time_coverage_ratio": 1.0,
+        }
+        with mock.patch.object(reviewer, "_ocr", return_value=(ocr, coverage)):
             report = reviewer.review(self.sources["normal"], check_ocr=True)
         issue = next(item for item in report["issues"] if item["type"] == "subtitle_out_of_bounds")
         self.assertEqual(1.0, issue["timestamp_seconds"])
@@ -194,6 +205,31 @@ class MediaReviewCase(unittest.TestCase):
         self.assertNotIn("ocr_unavailable", issue_types(report), report["issues"])
         self.assertIn(report["checks"]["subtitle_bounds"], ("passed", "warning"))
         self.assertTrue(any("OCR" in value for value in report["limitations"]))
+
+    def test_long_video_ocr_covers_full_timeline_with_explicit_partial_sampling(self):
+        reviewer = self.reviewer(ocr_max_frames=60)
+        temp = self.root / "ocr-long"
+        temp.mkdir()
+
+        def run(command, timeout=None):
+            if command[0] == "ffmpeg":
+                output = Path(command[-1])
+                for index in range(60):
+                    (output.parent / ("frame-%04d.png" % (index + 1))).write_bytes(b"")
+                return mock.Mock(stdout="")
+            return mock.Mock(stdout="[" + ",".join(['{"lines":[]}'] * 60) + "]")
+
+        with mock.patch.object(reviewer, "_run", side_effect=run) as run_mock:
+            data, coverage = reviewer._ocr("ffmpeg", self.sources["normal"], temp, 240.0, {})
+        self.assertEqual(60, len(data))
+        self.assertTrue(coverage["resource_limited"])
+        self.assertEqual("partial_sampling", coverage["coverage_status"])
+        self.assertEqual(240.0, coverage["duration_seconds"])
+        self.assertEqual(240.0, coverage["covered_through_seconds"])
+        self.assertEqual(1.0, coverage["time_coverage_ratio"])
+        self.assertEqual(4.0, coverage["effective_interval_seconds"])
+        self.assertEqual(60, coverage["sampled_frames"])
+        self.assertTrue(any("fps=0.25" in value for value in run_mock.call_args_list[0].args[0]))
 
 
 if __name__ == "__main__":

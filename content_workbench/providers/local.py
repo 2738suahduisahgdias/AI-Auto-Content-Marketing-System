@@ -105,7 +105,7 @@ class LocalExecutors:
         }[job["kind"]]
         config = require_agent_enabled(self.workbench.db_path, agent_id)
         item = self.workbench.get_item(job["aggregate_id"])
-        context.progress("model_generate", 0.15)
+        context.progress("model_generate")
         from content_workbench.agents.writing import writing_context
 
         try:
@@ -401,7 +401,7 @@ class LocalExecutors:
         return generate_image(self.workbench, job, context)
 
     def export(self, job, context):
-        context.progress("article_export", 0.4)
+        context.progress("article_export")
         item, revision = self.workbench.export_article(
             job["aggregate_id"],
             job["input"]["revision_id"],
